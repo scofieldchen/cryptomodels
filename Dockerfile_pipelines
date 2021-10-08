@@ -1,0 +1,19 @@
+FROM python:3.8-slim-buster
+
+# 安装Python dagster开发环境
+# 核心开发库：dagit, dagster, dagster-postgres, dagster-docker
+# TODO: 部分库无法安装，考虑简化环境？
+COPY requirements.txt .
+RUN python -m pip install -r requirements.txt
+
+# 创建工作目录，将仓库和数据管道脚本复制到镜像
+WORKDIR /app
+COPY pipeline /app
+
+EXPOSE 4000
+
+# 创建用户
+RUN adduser -u 5678 --disabled-password --gecos "" appuser && chown -R appuser /app
+USER appuser
+
+CMD ["dagster", "api", "grpc", "-h", "0.0.0.0", "-p", "4000", "-f", "repos.py"]

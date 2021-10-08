@@ -1,7 +1,9 @@
+# 官方参考：https://github.com/dagster-io/dagster/tree/0.12.14/examples/deploy_docker
+
 version: "3.7"
 
 services:
-  # 数据库服务，存储后端程序数据
+  # 数据库服务，存储所有后端程序数据
   postgresql:
     image: postgres:12
     container_name: postgresql
@@ -13,7 +15,8 @@ services:
     networks:
       - dagit_network
   
-  # 加载并运行数据管道
+  # 加载工作区和仓库，仓库是数据管道的集合
+  # Dagster使用单独的进程加载数据管道
   pipelines:
     build:
       context: .
@@ -25,6 +28,7 @@ services:
       DAGSTER_POSTGRES_USER: "dagit"
       DAGSTER_POSTGRES_PASSWORD: "dagit"
       DAGSTER_POSTGRES_DB: "dagit"
+      # 使用这个镜像启动并运行数据管道
       DAGSTER_CURRENT_IMAGE: "pipelines_image"
     networks:
       - dagit_network
