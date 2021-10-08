@@ -1,0 +1,16 @@
+# 工作区配置文件，可包含多个仓库，仓库是数据管道的集合
+# Dagster使用独立的进程加载仓库和管道脚本，方便用户组织和管理
+# workspace
+#   repo1:
+#     pipeline1.py, pipeline2.py, schedule1.py, sensor1.py
+#   repo2:
+#     pipeline1.py, pipeline2.py, schedule1.py, sensor1.py
+
+load_from:
+  - python_file:
+      # 仓库脚本的相对路径，一般命名为repos.py
+      relative_path: pipeline/repos.py
+      # 仓库脚本中返回仓库对象的函数名，作为仓库ID
+      attribute: crypto_repository
+      # 工作目录，解决相对引入
+      working_directory: /home/scofieldchen0011/cryptomodels/pipeline
