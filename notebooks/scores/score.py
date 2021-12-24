@@ -1,5 +1,5 @@
 import math
-from typing import Optional, List
+from typing import List, Optional
 
 import numpy as np
 import pandas as pd
@@ -30,7 +30,7 @@ def scale(series: pd.Series, period: int = 100) -> pd.Series:
 
 
 class IndicatorScore:
-    """使用不同指标，使用统一算法进行评分"""
+    """用户可选择不同的指标，然后使用统一算法进行评分"""
     COLUMNS = ["open", "high", "low", "close"]
 
     def __init__(self,
@@ -83,12 +83,12 @@ class IndicatorScore:
     def _analyze(self, score: float) -> None:
         self.score = score
         if score <= 10:
-            self.signal = "extreme oversold"
+            self.signal = "extreme bearish"
         elif score > 10 and score <= 40:
-            self.signal = "oversold"
+            self.signal = "bearish"
         elif score > 40 and score <= 60:
             self.signal = "neutral"
         elif score > 60 and score <= 90:
-            self.signal = "overbought"
+            self.signal = "bullish"
         else:
-            self.signal = "extreme overbought"
+            self.signal = "extreme bullish"

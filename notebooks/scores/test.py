@@ -3,6 +3,7 @@ import pandas as pd
 
 import indicators
 from score import IndicatorScore
+from system import ScoreSystem
 
 
 # 生成测试数据
@@ -22,10 +23,17 @@ ohlcv = pd.DataFrame(np.random.randn(periods, 4),
 
 
 # 测试IndicatorScore
-score = IndicatorScore(indicators.Stoch())
-print(score)
-res = score.calculate(ohlcv)
+# score = IndicatorScore(indicators.AROONOSC())
+# print(score.indicator)
+# res = score.calculate(ohlcv)
+# print(res.info())
+# print(res)
+# print(score.score)
+# print(score.signal)
+
+
+# 测试ScoreSystem
+system = ScoreSystem()
+res = system.calculate(ohlcv)
 print(res.info())
 print(res)
-print(score.score)
-print(score.signal)
