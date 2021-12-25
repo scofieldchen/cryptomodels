@@ -4,7 +4,7 @@ from typing import List, Optional
 import numpy as np
 import pandas as pd
 
-from indicators import Indicator
+from scores.indicators import Indicator
 
 
 def supersmoother(series: pd.Series, period: int = 10) -> pd.Series:
@@ -30,7 +30,7 @@ def scale(series: pd.Series, period: int = 100) -> pd.Series:
 
 
 class IndicatorScore:
-    """用户可选择不同的指标，然后使用统一算法进行评分"""
+    """选择不同的指标，使用统一算法计算评分"""
     COLUMNS = ["open", "high", "low", "close"]
 
     def __init__(self,
@@ -54,19 +54,16 @@ class IndicatorScore:
     def indicator(self, indicator: Indicator) -> None:
         self._indicator = indicator
     
-    def calculate(self, ohlcv: pd.DataFrame) -> pd.DataFrame:
+    def calculate(self, ohlcv: pd.DataFrame) -> pd.Series:
         self._verify_fields(ohlcv.columns)
         self._verify_lookback(len(ohlcv))
 
         values = self._indicator.calculate(ohlcv)
         smooth_values = supersmoother(values, self.smooth_period)
         scaled_values = scale(smooth_values, self.scale_period)
-        joined = pd.concat([values, smooth_values, scaled_values], axis=1)
-        joined.columns = ["indicator", "smooth", "scaled"]
-
         self._analyze(scaled_values.iloc[-1])
-
-        return joined
+        
+        return scaled_values
 
     def _verify_fields(self, columns: List[str]) -> None:
         """检查输入是否包含ohlcv"""
