@@ -9,7 +9,7 @@ from scores import indicators
 from scores.score import IndicatorScore
 
 
-@dataclass
+@dataclass(repr=False)
 class ScoreResults:
     signals: Dict[str, str]
     scores: pd.Series
