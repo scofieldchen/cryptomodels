@@ -10,7 +10,7 @@
 
 分析角度：
 
+* 恐慌和贪婪指数，能否预测中短期价格波动？
 * Coingecko热门搜索，能否衡量社媒情绪？ 
-* DefiLlama，TVL变化能否判断资金流向和热点领域？
-* LunarCrush，Altrank，如何获取数据，能否预测价格？
-* 贪婪和恐慌指数，是否有预测作用？
+* DefiLlama，监控区块链和平台的TVL，能否提前判断资金流动？
+* LunarCrush，Altrank，能否捕捉市场热点？
