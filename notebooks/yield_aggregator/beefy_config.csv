@@ -1,0 +1,1501 @@
+lp_id,lp_name,farm,deposits_paused,farm_category,created_at,chain
+arbi-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-11-13 00:56:12+00:00,arbitrum
+sushi-arb-magic-weth,MAGIC-ETH,Sushi,False,SushiSwap,2021-12-10 14:29:51+00:00,arbitrum
+sushi-arb-weth-gohm,gOHM-ETH,Sushi,False,SushiSwap,2021-12-10 14:25:42+00:00,arbitrum
+spell-mim-crv,MIM/USDC/USDT,Curve (MIM),False,MIM,2021-10-03 15:51:13+00:00,arbitrum
+sushi-arb-spell-weth,SPELL-ETH,Sushi,False,SushiSwap,2021-09-21 19:56:19+00:00,arbitrum
+sushi-arb-weth-mim,MIM-ETH,Sushi,False,SushiSwap,2021-09-21 19:58:21+00:00,arbitrum
+sushi-arb-weth-link,LINK-ETH,Sushi,False,SushiSwap,2021-09-21 18:41:54+00:00,arbitrum
+sushi-arb-eth-usdc,USDC-ETH,Sushi,False,SushiSwap,2021-09-21 16:59:52+00:00,arbitrum
+curve-arb-tricrypto,TriCrypto,Curve,False,Curve,2021-09-21 09:04:20+00:00,arbitrum
+curve-arb-2pool,USDC/USDT,Curve,False,Curve,2021-09-21 11:43:59+00:00,arbitrum
+curve-arb-ren,WBTC/renBTC,Curve,False,Curve,2021-09-21 12:16:30+00:00,arbitrum
+sushi-arb-wbtc-weth,WBTC-ETH,Sushi,False,SushiSwap,2021-09-20 20:23:17+00:00,arbitrum
+sushi-arb-sushi-eth,SUSHI-ETH,Sushi,False,SushiSwap,2021-09-20 21:36:20+00:00,arbitrum
+sushi-arb-weth-usdt,USDT-ETH,Sushi,False,SushiSwap,2021-09-20 21:28:36+00:00,arbitrum
+aurora-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2022-02-12 20:47:49+00:00,aurora
+tri-mecha-near,MECHA-NEAR,Trisolaris,False,Trisolaris,2022-02-12 13:57:22+00:00,aurora
+tri-near-flx,FLX-NEAR,Trisolaris,False,Trisolaris,2022-02-12 13:53:56+00:00,aurora
+tri-avax-near,AVAX-NEAR,Trisolaris,False,Trisolaris,2022-02-12 13:48:53+00:00,aurora
+tri-matic-near,MATIC-NEAR,Trisolaris,False,Trisolaris,2022-02-12 13:44:52+00:00,aurora
+tri-bnb-near,BNB-NEAR,Trisolaris,False,Trisolaris,2022-02-12 13:40:28+00:00,aurora
+solace-solace,SOLACE,Solace,False,Other,2022-02-09 19:54:17+00:00,aurora
+tri-solace-near,SOLACE-NEAR,Trisolaris,False,Trisolaris,2022-02-09 20:28:38+00:00,aurora
+tri-atust-near,atUST-NEAR,Trisolaris,False,Trisolaris,2022-02-04 18:53:14+00:00,aurora
+tri-near-atluna,atLUNA-NEAR,Trisolaris,False,Trisolaris,2022-02-04 16:48:03+00:00,aurora
+tri-aurora-tri,AURORA-TRI,Trisolaris,False,Trisolaris,2022-02-03 15:17:20+00:00,aurora
+tri-aurora-weth,AURORA-ETH,Trisolaris,False,Trisolaris,2022-02-03 12:22:29+00:00,aurora
+trisolaris-near-tri,NEAR-TRI,Trisolaris,False,Trisolaris,2022-02-01 19:15:34+00:00,aurora
+trisolaris-near-wbtc,NEAR-WBTC,Trisolaris,False,Trisolaris,2022-02-01 18:23:05+00:00,aurora
+trisolaris-usdt-usdc,USDT-USDC,Trisolaris,False,Trisolaris,2022-02-01 17:41:47+00:00,aurora
+trisolaris-usdt-near,NEAR-USDT,Trisolaris,False,Trisolaris,2022-02-01 18:38:11+00:00,aurora
+trisolaris-usdc-near,NEAR-USDC,Trisolaris,False,Trisolaris,2022-02-01 18:42:33+00:00,aurora
+trisolaris-near-weth,NEAR-ETH,Trisolaris,False,Trisolaris,2022-02-01 18:45:53+00:00,aurora
+avax-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-08-18 17:18:25+00:00,avalanche
+curve-avax-atricrypto,aTriCrypto,Curve,False,Curve,2021-10-13 08:22:57+00:00,avalanche
+joe-wavax-fief,FIEF-AVAX,Trader Joe,False,Trader Joe,2022-03-01 15:22:02+00:00,avalanche
+ripae-pavax-wavax,pAVAX-AVAX,TraderJoe (Ripae),False,Ripae,2022-02-28 10:45:01+00:00,avalanche
+ripae-pae-wavax,PAE-AVAX,TraderJoe (Ripae),False,Ripae,2022-02-28 10:45:01+00:00,avalanche
+aave-wavax,AVAX,Aave,False,Aave,2021-10-06 12:05:27+00:00,avalanche
+png-acre-wavax,ACRE-AVAX,Pangolin,False,Pangolin,2022-02-26 15:04:42+00:00,avalanche
+png-bribe-wavax,BRIBE-AVAX,Pangolin,False,Pangolin,2022-02-27 14:33:47+00:00,avalanche
+png-tus-wavax,TUS-AVAX,Pangolin,False,Pangolin,2022-02-27 14:33:47+00:00,avalanche
+png-fire-wavax,FIRE-AVAX,Pangolin,False,Pangolin,2022-02-18 15:19:35+00:00,avalanche
+curve-avax-ren,WBTC/renBTC,Curve,False,Curve,2022-02-21 09:17:14+00:00,avalanche
+joe-wavax-savax,sAVAX-AVAX,Trader Joe,False,Trader Joe,2022-02-16 18:35:00+00:00,avalanche
+png-luna-wavax,LUNA-AVAX,Pangolin,False,Pangolin,2022-02-10 09:10:39+00:00,avalanche
+joe-wavax-domi,DOMI-AVAX,Trader Joe,False,Trader Joe,2022-02-09 11:50:28+00:00,avalanche
+joe-wavax-ime,IME-AVAX,Trader Joe,False,Trader Joe,2022-01-31 22:42:47+00:00,avalanche
+joe-wavax-pefi2,PEFI-AVAX,Trader Joe,False,Trader Joe,2022-02-04 11:46:10+00:00,avalanche
+joe-link.e-usdc.e,Link.e-USDC.e,Trader Joe,False,Trader Joe,2022-02-04 11:48:37+00:00,avalanche
+png-mim-usdc.e,MIM-USDC.e,Pangolin,False,Pangolin,2022-01-29 14:03:58+00:00,avalanche
+png-ust-wavax,UST-AVAX,Pangolin,False,Pangolin,2022-02-02 21:16:25+00:00,avalanche
+png-ust-usdc,UST-USDC,Pangolin,False,Pangolin,2022-02-02 22:07:54+00:00,avalanche
+grape-grape-mim,GRAPE-MIM,Trader Joe (Grape),False,Other,2022-02-01 12:05:00+00:00,avalanche
+grape-wine-mim,WINE-MIM,Trader Joe (Grape),False,Other,2022-02-01 12:32:43+00:00,avalanche
+png-usdc.e-wavax,USDC.e-AVAX,Pangolin,False,Pangolin,2022-01-29 12:14:15+00:00,avalanche
+png-png-usdc.e,PNG-USDC.e,Pangolin,False,Pangolin,2022-01-29 15:17:05+00:00,avalanche
+png-png-wavax,PNG-AVAX,Pangolin,False,Pangolin,2022-01-29 14:16:03+00:00,avalanche
+joe-wavax-xava,XAVA-AVAX,Trader Joe,False,Trader Joe,2022-01-28 17:30:49+00:00,avalanche
+joe-wavax-cook,COOK-AVAX,Trader Joe,False,Trader Joe,2022-01-28 15:00:32+00:00,avalanche
+joe-wavax-dcau,DCAU-AVAX,Trader Joe,False,Trader Joe,2022-01-28 16:23:53+00:00,avalanche
+joe-wavax-hec,HEC-AVAX,Trader Joe,False,Trader Joe,2022-01-28 16:55:39+00:00,avalanche
+png-wavax-frax,FRAX-AVAX,Pangolin,False,Pangolin,2022-01-29 07:57:43+00:00,avalanche
+png-link.e-wavax,LINK.e-AVAX,Pangolin,False,Pangolin,2022-01-29 07:50:18+00:00,avalanche
+png-jewel-wavax,JEWEL-AVAX,Pangolin,False,Pangolin,2022-01-29 04:49:48+00:00,avalanche
+joe-ust-wavax,UST-AVAX,Trader Joe,False,Trader Joe,2022-01-27 20:12:17+00:00,avalanche
+joe-wavax-more,MORE-AVAX,Trader Joe,False,Trader Joe,2022-01-27 20:18:24+00:00,avalanche
+joe-gmx-wavax,GMX-AVAX,Trader Joe,False,Trader Joe,2022-01-27 20:21:43+00:00,avalanche
+png-png,PNG,Pangolin,False,Pangolin,2022-01-20 19:26:27+00:00,avalanche
+mai-avax-mai-crv,MAI/DAI/USDC/USDT,Curve (Mai),False,Other,2021-12-26 21:19:36+00:00,avalanche
+joe-usdc.e-usdc,USDC-USDC.e,Trader Joe,False,Trader Joe,2021-12-17 15:51:26+00:00,avalanche
+joe-usdt-usdt.e,USDT-USDT.e,Trader Joe,False,Trader Joe,2022-01-26 21:52:00+00:00,avalanche
+joe-wavax-frax,FRAX-AVAX,Trader Joe,False,Trader Joe,2022-01-27 19:15:08+00:00,avalanche
+joe-wavax-cly,CLY-AVAX,Trader Joe,False,Trader Joe,2021-12-17 15:05:16+00:00,avalanche
+joe-ptp-wavax,PTP-AVAX,Trader Joe,False,Trader Joe,2021-12-17 14:29:12+00:00,avalanche
+joe-awool-wavax-eol,aWOOL-AVAX,Trader Joe,True,Trader Joe,2021-12-13 16:18:25+00:00,avalanche
+joe-klo-wavax,KLO-AVAX,Trader Joe,False,Trader Joe,2021-12-13 16:04:24+00:00,avalanche
+joe-craft-wavax,CRAFT-AVAX,Trader Joe,False,Trader Joe,2021-12-13 15:47:41+00:00,avalanche
+joe-melt-wavax,MELT-AVAX,Trader Joe,False,Trader Joe,2021-12-13 15:29:50+00:00,avalanche
+joe-gohm-wavax,gOHM-AVAX,Trader Joe,False,Trader Joe,2021-12-01 09:29:25+00:00,avalanche
+synapse-nusdlp,nUSD/DAI/USDC/USDT,Synapse,False,Synapse,2021-11-24 15:44:53+00:00,avalanche
+mai-qi-wavax,QI-AVAX,Trader Joe (Mai),False,Other,2021-11-22 15:33:29+00:00,avalanche
+blizz-avax,AVAX,Blizz,False,Blizz,2021-11-22 11:11:59+00:00,avalanche
+blizz-eth,WETH.e,Blizz,False,Blizz,2021-11-22 13:29:14+00:00,avalanche
+blizz-wbtc,WBTC.e,Blizz,False,Blizz,2021-11-22 14:01:04+00:00,avalanche
+blizz-blzz-avax,BLZZ-AVAX,Trader Joe (Blizz),False,Blizz,2021-11-08 10:14:26+00:00,avalanche
+joe-cra-wavax,CRA-AVAX,Trader Joe,False,Trader Joe,2021-11-22 13:50:59+00:00,avalanche
+joe-wavax-boo,BOO-AVAX,Trader Joe,False,Trader Joe,2021-11-18 16:08:14+00:00,avalanche
+spell-avax-mim-crv-eol,MIM/USDC/USDT,Curve (MIM),True,MIM,2021-11-17 10:54:28+00:00,avalanche
+bankerjoe-avax,AVAX,Banker Joe,False,Banker Joe,2021-11-09 15:31:27+00:00,avalanche
+bankerjoe-weth.e,WETH.e,Banker Joe,False,Banker Joe,2021-11-09 14:27:52+00:00,avalanche
+bankerjoe-wbtc.e,WBTC.e,Banker Joe,False,Banker Joe,2021-11-09 12:58:27+00:00,avalanche
+bankerjoe-usdc.e,USDC.e,Banker Joe,False,Banker Joe,2021-11-09 14:42:05+00:00,avalanche
+bankerjoe-usdt.e,USDT.e,Banker Joe,False,Banker Joe,2021-11-09 15:07:29+00:00,avalanche
+bankerjoe-dai.e-eol,DAI.e,Banker Joe,True,Banker Joe,2021-11-09 12:37:04+00:00,avalanche
+bankerjoe-link.e,LINK.e,Banker Joe,False,Banker Joe,2021-11-09 11:50:30+00:00,avalanche
+bankerjoe-mim-eol,MIM,Banker Joe,True,Banker Joe,2021-11-09 11:05:36+00:00,avalanche
+joe-wavax-bifi-eol,BIFI-AVAX,Trader Joe,True,Trader Joe,2021-09-21 13:41:33+00:00,avalanche
+curve-avax-av3crv,DAI/USDC/USDT,Curve,False,Curve,2021-10-13 09:26:54+00:00,avalanche
+joe-mai-wavax-v2,MAI-AVAX,Trader Joe,False,Trader Joe,2021-11-07 18:34:13+00:00,avalanche
+joe-ampl-wavax-eol,AMPL-AVAX,Trader Joe,True,Trader Joe,2021-11-07 18:14:09+00:00,avalanche
+sing-usdt.e-sing-eol,SING-USDT.e,TraderJoe (Singular),True,Other,2021-10-08 13:53:00+00:00,avalanche
+aave-dai.e,DAI.e,Aave,False,Aave,2021-10-06 08:30:13+00:00,avalanche
+aave-usdc.e,USDC.e,Aave,False,Aave,2021-10-06 09:27:15+00:00,avalanche
+aave-usdt.e-eol,USDT.e,Aave,True,Aave,2021-10-06 14:11:49+00:00,avalanche
+aave-weth.e,WETH.e,Aave,False,Aave,2021-10-06 07:31:05+00:00,avalanche
+aave-wbtc.e,WBTC.e,Aave,False,Aave,2021-10-06 09:44:52+00:00,avalanche
+aave-aave.e,AAVE.e,Aave,False,Aave,2021-10-06 12:42:30+00:00,avalanche
+joe-joe,JOE,Trader Joe (xJoe),False,Trader Joe,2021-09-07 10:37:03+00:00,avalanche
+joe-joe-usdc.e,JOE-USDC.e,Trader Joe,False,Trader Joe,2021-09-28 16:17:08+00:00,avalanche
+joe-wavax-aave.e,AAVE.e-AVAX,Trader Joe,False,Trader Joe,2021-09-28 16:38:11+00:00,avalanche
+joe-mai-wavax-eol,miMatic-AVAX,Trader Joe,False,Trader Joe,2021-09-28 16:54:22+00:00,avalanche
+joe-weth.e-usdc.e,WETH.e-USDC.e,Trader Joe,False,Trader Joe,2021-09-28 17:10:37+00:00,avalanche
+joe-wbtc.e-usdc.e,WBTC.e-USDC.e,Trader Joe,False,Trader Joe,2021-09-28 17:37:49+00:00,avalanche
+joe-bnb-wavax,BNB-AVAX,Trader Joe,False,Trader Joe,2021-09-21 13:48:59+00:00,avalanche
+joe-usdc.e-usdt.e-eol,USDC.e-USDT.e,Trader Joe,True,Trader Joe,2021-09-20 16:08:01+00:00,avalanche
+joe-usdt.e-dai.e-eol,USDT.e-DAI.e,Trader Joe,True,Trader Joe,2021-09-20 10:22:25+00:00,avalanche
+joe-wavax-usdt.e,USDT.e-AVAX,Trader Joe,False,Trader Joe,2021-09-20 09:15:13+00:00,avalanche
+joe-link.e-wavax,LINK.e-AVAX,Trader Joe,False,Trader Joe,2021-09-20 08:14:58+00:00,avalanche
+joe-wavax-spell,SPELL-AVAX,Trader Joe,False,Trader Joe,2021-09-17 16:33:19+00:00,avalanche
+joe-frax-wavax-eol,FRAX-AVAX,Trader Joe,True,Trader Joe,2021-09-14 16:11:43+00:00,avalanche
+joe-time-wavax-eol,TIME-AVAX,Trader Joe,True,Trader Joe,2021-09-14 15:39:48+00:00,avalanche
+pangolin-png-pause-eol,PNG,Pangolin,True,Pangolin,2021-09-11 11:57:19+00:00,avalanche
+joe-mai-usdc.e-eol,MAI-USDC.e,Trader Joe,True,Trader Joe,2021-09-10 20:22:59+00:00,avalanche
+joe-joe-wavax,JOE-AVAX,Trader Joe,False,Trader Joe,2021-09-08 16:42:15+00:00,avalanche
+joe-joe-usdt.e,JOE-USDT.e,Trader Joe,False,Trader Joe,2021-09-08 16:46:43+00:00,avalanche
+joe-mim-wavax,MIM-AVAX,Trader Joe,False,Trader Joe,2021-09-03 11:57:53+00:00,avalanche
+joe-qi-wavax,QI-AVAX,Trader Joe,False,Trader Joe,2021-09-03 11:55:33+00:00,avalanche
+joe-syn-wavax-eol,SYN-AVAX,Trader Joe,True,Trader Joe,2021-09-03 12:04:50+00:00,avalanche
+joe-wbtc.e-usdt.e-eol,WBTC.e-USDT.e,Trader Joe,True,Trader Joe,2021-09-01 11:40:47+00:00,avalanche
+joe-wbtc.e-wavax,WBTC.e-AVAX,Trader Joe,False,Trader Joe,2021-09-01 11:44:10+00:00,avalanche
+joe-weth.e-wavax,WETH.e-AVAX,Trader Joe,False,Trader Joe,2021-09-01 11:46:31+00:00,avalanche
+joe-usdc.e-dai.e-eol,USDC.e-DAI.e,Trader Joe,True,Trader Joe,2021-08-27 17:27:44+00:00,avalanche
+joe-usdc.e-wavax,USDC.e-AVAX,Trader Joe,False,Trader Joe,2021-08-27 17:25:24+00:00,avalanche
+joe-wavax-dai.e-eol,DAI.e-AVAX,Trader Joe,True,Trader Joe,2021-08-27 14:23:20+00:00,avalanche
+pangolin-usdc.e-wavax-eol,USDC.e-AVAX,Pangolin,True,Pangolin,2021-08-29 20:40:26+00:00,avalanche
+olive-dai.e-usdt.e,DAI.e-USDT.e,OliveSwap,False,OliveSwap,2021-08-27 09:38:34+00:00,avalanche
+olive-busd.e-usdt.e,BUSD.e-USDT.e,OliveSwap,False,OliveSwap,2021-08-27 08:56:36+00:00,avalanche
+pangolin-png-qi-eol,QI-PNG,Pangolin,True,Pangolin,2021-08-20 13:31:56+00:00,avalanche
+pangolin-qi-wavax-eol,QI-AVAX,Pangolin,True,Pangolin,2021-08-20 13:29:54+00:00,avalanche
+pangolin-uni.e-wavax-eol,UNI.e-AVAX,Pangolin,True,Pangolin,2021-08-20 13:28:01+00:00,avalanche
+pangolin-aave.e-wavax-eol,AAVE.e-AVAX,Pangolin,True,Pangolin,2021-08-20 13:23:09+00:00,avalanche
+pangolin-wavax-xava-eol,XAVA-AVAX,Pangolin,True,Pangolin,2021-08-18 16:50:19+00:00,avalanche
+pangolin-png-usdt.e-eol,USDT.e-PNG,Pangolin,True,Pangolin,2021-08-18 17:02:36+00:00,avalanche
+pangolin-weth.e-png-eol,WETH.e-PNG,Pangolin,True,Pangolin,2021-08-18 17:00:38+00:00,avalanche
+pangolin-wavax-dai.e-eol,DAI.e-AVAX,Pangolin,True,Pangolin,2021-08-18 16:55:58+00:00,avalanche
+pangolin-link.e-wavax-eol,LINK.e-AVAX,Pangolin,True,Pangolin,2021-08-18 16:53:52+00:00,avalanche
+pangolin-weth.e-wavax-eol,WETH.e-AVAX,Pangolin,True,Pangolin,2021-08-18 16:44:15+00:00,avalanche
+pangolin-wavax-usdt.e-eol,USDT.e-AVAX,Pangolin,True,Pangolin,2021-08-18 16:41:53+00:00,avalanche
+pangolin-wbtc.e-wavax-eol,WBTC.e-AVAX,Pangolin,True,Pangolin,2021-08-18 14:41:41+00:00,avalanche
+png-bnb-avax-eol,BNB-AVAX,Pangolin,True,Pangolin,2021-07-21 15:34:23+00:00,avalanche
+gondola-usdt-zusdt-eol,zUSDT-USDT,Gondola,True,Other,2021-05-15 12:09:11+00:00,avalanche
+lyd-lyd-usdt-eol,LYD-USDT,Lydia,True,Lydia,2021-04-29 14:35:54+00:00,avalanche
+lyd-lyd-avax,LYD-AVAX,Lydia,False,Lydia,2021-04-29 14:35:22+00:00,avalanche
+olive-olive-avax-eol,OLIVE-AVAX,OliveSwap,True,OliveSwap,2021-04-08 07:05:15+00:00,avalanche
+olive-olive-usdt-eol,OLIVE-USDT,OliveSwap,True,OliveSwap,2021-04-08 07:36:30+00:00,avalanche
+snob-3pool-eol,USDT/BUSD/DAI,Snowball,True,Other,2021-04-06 15:31:14+00:00,avalanche
+com-eth-avax-eol,ETH-AVAX,Complus,True,Other,2021-03-20 08:20:00+00:00,avalanche
+com-png-avax-eol,PNG-AVAX,Complus,True,Other,2021-03-20 08:20:54+00:00,avalanche
+snob-snob-avax-eol,SNOB-AVAX,Pangolin,True,Other,2021-03-18 15:56:10+00:00,avalanche
+com-com-avax-eol,COM-AVAX,Complus,True,Other,2021-03-18 15:41:36+00:00,avalanche
+png-sushi-avax-eol,SUSHI-AVAX,Pangolin,True,Pangolin,2021-03-16 18:27:57+00:00,avalanche
+png-wbtc-avax-eol,WBTC-AVAX,Pangolin,True,Pangolin,2021-03-16 18:04:25+00:00,avalanche
+png-link-avax-eol,LINK-AVAX,Pangolin,True,Pangolin,2021-03-16 18:24:18+00:00,avalanche
+png-uni-avax-eol,UNI-AVAX,Pangolin,True,Pangolin,2021-03-16 18:31:24+00:00,avalanche
+png-usdt-png-eol,USDT-PNG,Pangolin,True,Pangolin,2021-03-16 18:34:30+00:00,avalanche
+png-eth-avax-eol,ETH-AVAX,Pangolin,True,Pangolin,2021-03-14 17:22:44+00:00,avalanche
+png-usdt-avax-eol,USDT-AVAX,Pangolin,True,Pangolin,2021-03-14 17:25:03+00:00,avalanche
+png-png-avax-eol,PNG-AVAX,Pangolin,True,Pangolin,2021-03-14 17:19:47+00:00,avalanche
+bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2020-11-27 21:15:57+00:00,bsc
+cakev2-raca-busd,RACA-BUSD,PancakeSwap,False,PancakeSwap,2022-02-26 16:01:22+00:00,bsc
+baby-avax-usdt,AVAX-USDT,BabySwap,False,Other,2022-02-14 05:36:06+00:00,bsc
+charge-static-busd-eol,Static-BUSD,Pancake (Charge),True,Other,2021-12-02 06:31:24+00:00,bsc
+charge-charge-busd,Charge-BUSD,Pancake (Charge),False,Other,2021-12-02 06:17:49+00:00,bsc
+baby-ftm-usdt,FTM-USDT,BabySwap,False,Other,2022-01-31 21:23:04+00:00,bsc
+banana-sushi-eth,SUSHI-ETH,ApeSwap,False,ApeSwap,2022-01-29 03:36:06+00:00,bsc
+cakev2-cake-bnb,CAKE-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 21:13:14+00:00,bsc
+cakev2-ertha-wbnb,ERTHA-BNB,PancakeSwap,False,PancakeSwap,2022-01-27 09:24:04+00:00,bsc
+cakev2-fuse-wbnb,FUSE-BNB,PancakeSwap,False,PancakeSwap,2022-01-21 19:39:09+00:00,bsc
+baby-aot-usdt-eol,A.O.T-USDT,BabySwap,True,Other,2022-01-03 13:42:18+00:00,bsc
+mdex-lac-busd,LAC-BUSD,Mdex,False,Mdex,2022-01-15 13:25:02+00:00,bsc
+dibs-dibs-bnb,DIBS-BNB,Pancake (Dibs),False,Other,2022-01-10 08:49:54+00:00,bsc
+dibs-dshare-bnb,DSHARE-BNB,Pancake (Dibs),False,Other,2022-01-10 08:58:24+00:00,bsc
+banana-nfty-wbnb,NFTY-BNB,ApeSwap,False,ApeSwap,2021-10-11 14:16:45+00:00,bsc
+cakev2-insur-wbnb,INSUR-BNB,PancakeSwap,False,PancakeSwap,2022-01-07 16:18:09+00:00,bsc
+cakev2-wbnb-gm,GM-BNB,PancakeSwap,False,PancakeSwap,2022-01-07 16:14:03+00:00,bsc
+cakev2-woop-wbnb,WOOP-BNB,PancakeSwap,False,PancakeSwap,2022-01-07 16:11:06+00:00,bsc
+cakev2-high-busd,HIGH-BUSD,PancakeSwap,False,PancakeSwap,2022-01-07 16:08:06+00:00,bsc
+cakev2-ccar-wbnb-eol,CCAR-BNB,PancakeSwap,True,PancakeSwap,2022-01-07 16:01:33+00:00,bsc
+cakev2-wbnb-dpt,DPT-BNB,PancakeSwap,False,PancakeSwap,2022-01-07 15:59:03+00:00,bsc
+cakev2-thg-wbnb,THG-BNB,PancakeSwap,False,PancakeSwap,2022-01-07 15:55:51+00:00,bsc
+baby-usdt-milk,MILK-USDT,BabySwap,False,Other,2021-12-21 14:40:22+00:00,bsc
+ellipsis-renbtc,renBTC/BTCB,Ellipsis,False,Ellipsis,2021-04-17 12:16:26+00:00,bsc
+banana-banana-busd,BANANA-BUSD,ApeSwap,False,ApeSwap,2021-03-03 10:10:09+00:00,bsc
+banana-crush-wbnb-eol,CRUSH-BNB,ApeSwap,True,ApeSwap,2021-12-17 10:01:58+00:00,bsc
+banana-bnb-stars,STARS-BNB,ApeSwap,False,ApeSwap,2021-07-30 03:44:10+00:00,bsc
+bison-bison-bnb-eol,BISON-BNB,ApeSwap (BiShares),True,Other,2021-11-23 15:47:42+00:00,bsc
+cakev2-nabox-busd-eol,NABOX-BUSD,PancakeSwap,True,PancakeSwap,2021-12-06 15:10:17+00:00,bsc
+cakev2-santos-wbnb,SANTOS-BNB,PancakeSwap,False,PancakeSwap,2021-12-06 15:17:59+00:00,bsc
+cakev2-quidd-wbnb,QUIDD-BNB,PancakeSwap,False,PancakeSwap,2021-12-06 15:33:20+00:00,bsc
+cakev2-zoo-wbnb-eol,Zoo-BNB,PancakeSwap,True,PancakeSwap,2021-12-06 16:14:21+00:00,bsc
+banana-wbnb-ceek,CEEK-BNB,ApeSwap,False,ApeSwap,2021-10-15 09:24:44+00:00,bsc
+belt-beltbtc,beltBTC,Belt,False,Belt,2021-04-28 10:33:23+00:00,bsc
+banana-bananav2,BANANA,ApeSwap,False,ApeSwap,2021-08-13 11:23:27+00:00,bsc
+banana-banana-bnb,BANANA-BNB,ApeSwap,False,ApeSwap,2021-03-03 09:45:49+00:00,bsc
+alpaca-ibalpaca-eol,ibALPACA,Alpaca,True,Other,2021-08-12 10:55:45+00:00,bsc
+1inch-1inch-eol,1INCH,1Inch,True,Other,2021-03-28 07:22:07+00:00,bsc
+banana-oasis-wbnb,OASIS-BNB,ApeSwap,False,ApeSwap,2021-11-17 08:27:40+00:00,bsc
+bison-bison-eol,BISON,BiShares,True,Other,2021-11-26 09:09:59+00:00,bsc
+blockmine-nugget-goldcoin-eol,NUGGET-GOLDCOIN,ApeSwap (BlockMine),True,Other,2021-11-25 13:31:26+00:00,bsc
+cakev2-qi-wbnb,QI-BNB,PancakeSwap,False,PancakeSwap,2021-11-21 14:47:31+00:00,bsc
+cakev2-kart-wbnb-eol,KART-BNB,PancakeSwap,True,PancakeSwap,2021-11-21 15:13:22+00:00,bsc
+cakev2-porto-wbnb,PORTO-BNB,PancakeSwap,False,PancakeSwap,2021-11-21 14:54:44+00:00,bsc
+cakev2-wbnb-eternal-eol,ETERNAL-BNB,PancakeSwap,True,PancakeSwap,2021-11-21 14:08:03+00:00,bsc
+cakev2-xwg-usdc,XWG-USDC,PancakeSwap,False,PancakeSwap,2021-11-21 14:00:17+00:00,bsc
+banana-frax-busd,FRAX-BUSD,ApeSwap,False,ApeSwap,2021-11-18 17:39:53+00:00,bsc
+banana-wbnb-fxs,FXS-BNB,ApeSwap,False,ApeSwap,2021-11-17 17:37:38+00:00,bsc
+betu-betu,BETU,BETU,False,Other,2021-11-16 13:22:08+00:00,bsc
+cakev2-dar-wbnb,DAR-BNB,PancakeSwap,False,PancakeSwap,2021-11-13 02:13:10+00:00,bsc
+nfty-nfty,NFTY,NFTY,False,Other,2021-11-10 08:37:23+00:00,bsc
+banana-exp-wbnb-eol,EXP-BNB,ApeSwap,True,ApeSwap,2021-11-04 10:11:05+00:00,bsc
+cakev2-lazio-wbnb,LAZIO-BNB,PancakeSwap,False,PancakeSwap,2021-11-01 15:50:37+00:00,bsc
+cakev2-dkt-wbnb-eol,DKT-BNB,PancakeSwap,True,PancakeSwap,2021-11-01 15:47:56+00:00,bsc
+cakev2-rusd-busd,rUSD-BUSD,PancakeSwap,False,PancakeSwap,2021-08-22 12:34:48+00:00,bsc
+cakev2-bmon-wbnb,BMON-BNB,PancakeSwap,False,PancakeSwap,2021-08-03 21:43:49+00:00,bsc
+belt-beltbnb,beltBNB,Belt,False,Belt,2021-04-27 16:51:03+00:00,bsc
+belt-belteth,beltETH,Belt,False,Belt,2021-04-28 10:37:29+00:00,bsc
+banana-bifi-bnb,BIFI-BNB,ApeSwap,False,ApeSwap,2021-04-13 04:06:15+00:00,bsc
+wsg-wsg,WSG,WSG,False,Other,2021-10-25 10:15:08+00:00,bsc
+wsg-wsg-bnb,WSG-BNB,PancakeSwap (WSG),False,Other,2021-10-25 10:02:10+00:00,bsc
+mdex-bsc-bifi-usdt,BIFI-USDT,Mdex,False,Mdex,2021-05-13 12:04:32+00:00,bsc
+banana-tusd-busd-eol,TUSD-BUSD,ApeSwap,True,ApeSwap,2021-10-24 11:10:33+00:00,bsc
+banana-fil-wbnb,FIL-BNB,ApeSwap,False,ApeSwap,2021-10-24 10:50:23+00:00,bsc
+banana-wbnb-dep,DEP-BNB,ApeSwap,False,ApeSwap,2021-10-18 08:28:56+00:00,bsc
+wex-wusd-dep-eol,DEP-WUSD WLP,WaultFinance,True,Other,2021-10-18 14:50:42+00:00,bsc
+cakev2-rpg-busd-eol,RPG-BUSD,PancakeSwap,True,PancakeSwap,2021-10-17 23:35:49+00:00,bsc
+cakev2-mcb-wbnb-eol,MCB-BNB,PancakeSwap,True,PancakeSwap,2021-10-17 23:32:40+00:00,bsc
+baby-baby,BABY,BabySwap,False,Other,2021-10-12 09:18:40+00:00,bsc
+baby-baby-usdt,BABY-USDT,BabySwap,False,Other,2021-10-12 09:06:58+00:00,bsc
+baby-baby-bnb,BABY-BNB,BabySwap,False,Other,2021-10-12 08:57:46+00:00,bsc
+cakev2-wbnb-beta,BETA-BNB,PancakeSwap,False,PancakeSwap,2021-10-10 13:27:43+00:00,bsc
+sing-sing-busd-eol,SING-BUSD,ApeSwap (Singular),True,Other,2021-10-08 09:23:52+00:00,bsc
+cafev2-brew-bnb-eol,BREW-BNB,CafeSwap,True,Other,2021-10-08 10:58:46+00:00,bsc
+cafev2-brew-busd-eol,BREW-BUSD,CafeSwap,True,Other,2021-10-08 11:07:37+00:00,bsc
+cakev2-nft-wbnb-eol,NFT-BNB,PancakeSwap,True,PancakeSwap,2021-09-26 15:02:08+00:00,bsc
+banana-ong-bnb-eol,ONG-BNB ALP,ApeSwap,True,ApeSwap,2021-09-25 18:40:36+00:00,bsc
+pacoca-pacoca-bnb,PACOCA-BNB,Pacoca (ApeSwap),False,Other,2021-09-24 10:44:38+00:00,bsc
+pacoca-pacoca,PACOCA,Pacoca,False,Other,2021-09-24 10:38:50+00:00,bsc
+annex-ann-busd-eol,ANN-BUSD,Annex,True,Other,2021-09-22 08:46:50+00:00,bsc
+annex-ann-eol,ANN,Annex,True,Other,2021-09-22 08:50:32+00:00,bsc
+belt-4belt,BUSD/USDT/USDC/DAI,Belt,False,Belt,2021-04-27 05:54:42+00:00,bsc
+pearzap-pear-bnb-eol,PEAR-BNB,ApeSwap (PearZap),True,Other,2021-09-15 09:28:13+00:00,bsc
+pearzap-pear-busd-eol,PEAR-BUSD,ApeSwap (PearZap),True,Other,2021-09-15 09:38:01+00:00,bsc
+czf-czf-bnb,CZF-BNB,PancakeSwap (CZodiac),False,Other,2021-09-15 08:33:25+00:00,bsc
+czf-czf-busd-eol,CZF-BUSD,PancakeSwap (CZodiac),True,Other,2021-09-15 07:43:38+00:00,bsc
+long-long-wbnb-eol,LONG-BNB,PancakeSwap (Longdrink),True,Other,2021-09-13 11:19:45+00:00,bsc
+cakev2-dvi-wbnb-eol,DVI-BNB,PancakeSwap,True,PancakeSwap,2021-07-06 22:45:27+00:00,bsc
+cakev2-mcrn-wbnb-eol,MCRN-BNB,PancakeSwap,True,PancakeSwap,2021-08-03 21:48:13+00:00,bsc
+banana-pots-bnb,POTS-BNB ALP,ApeSwap,False,ApeSwap,2021-08-04 08:30:58+00:00,bsc
+cakev2-pots-busd-eol,POTS-BUSD,PancakeSwap,True,PancakeSwap,2021-08-09 18:20:57+00:00,bsc
+cakev2-tlos-wbnb-eol,TLOS-BNB,PancakeSwap,True,PancakeSwap,2021-09-09 14:04:00+00:00,bsc
+honeyfarm-moon-bnb-eol,MOON-BNB,PancakeSwap (HoneyFarm),True,Other,2021-09-09 11:24:22+00:00,bsc
+honeyfarm-moon-busd-eol,MOON-BUSD,PancakeSwap (HoneyFarm),True,Other,2021-09-09 11:31:12+00:00,bsc
+mdex-usdt-btcb,USDT-BTCB,Mdex,False,Mdex,2021-09-03 15:22:46+00:00,bsc
+mdex-bsc-rabbit-busd-eol,RABBIT-BUSD,Mdex,True,Mdex,2021-09-03 15:00:48+00:00,bsc
+cakev2-bscdefi-wbnb-eol,BSCDEFI-BNB,PancakeSwap,True,PancakeSwap,2021-09-03 12:12:24+00:00,bsc
+cakev2-bp-wbnb,BP-BNB,PancakeSwap,False,PancakeSwap,2021-08-22 12:41:18+00:00,bsc
+cakev2-qbt-wbnb-eol,QBT-BNB,PancakeSwap,True,PancakeSwap,2021-08-31 23:31:51+00:00,bsc
+auro-auro-busd-eol,AURO-BUSD,Viralata,True,Other,2021-08-27 12:52:33+00:00,bsc
+auro-auro-bnb-eol,AURO-BNB,Viralata,True,Other,2021-08-27 12:58:29+00:00,bsc
+elk-elk-bnb-eol,ELK-BNB ELP,ElkFinance,True,Other,2021-08-29 09:35:24+00:00,bsc
+elk-elk-dai-eol,ELK-DAI ELP,ElkFinance,True,Other,2021-08-29 12:45:16+00:00,bsc
+wex-wusd-wex-eol,WUSD-WEX WLP,WaultFinance,True,Other,2021-08-27 18:05:49+00:00,bsc
+cakev2-naos-wbnb-eol,NAOS-BNB,PancakeSwap,True,PancakeSwap,2021-08-27 11:29:43+00:00,bsc
+cakev2-pha-busd-eol,PHA-BUSD,PancakeSwap,True,PancakeSwap,2021-08-27 11:33:37+00:00,bsc
+omnifarm-usdo-busd-ot,BUSD-USDO OCP,Omnifarm (Omnitrade),False,Omnifarms,2021-08-29 23:15:52+00:00,bsc
+omnifarm-usdo-busd-eol,USDO-BUSD,Omnifarm (PancakeSwap),True,Omnifarms,2021-08-26 08:54:25+00:00,bsc
+omnifarm-usdo-wbnb,USDO-BNB,Omnifarm (PancakeSwap),False,Omnifarms,2021-08-26 06:41:34+00:00,bsc
+omnifarm-usdo-bdp-eol,USDO-BDP,Omnifarm (PancakeSwap),True,Omnifarms,2021-08-26 09:09:25+00:00,bsc
+omnifarm-usdo-popen-eol,USDO-pOPEN,Omnifarm (PancakeSwap),True,Omnifarms,2021-08-26 09:44:01+00:00,bsc
+omnifarm-usdo-anymtlx-eol,USDO-anyMTLX,Omnifarm (PancakeSwap),True,Omnifarms,2021-08-26 10:17:01+00:00,bsc
+omnifarm-fet-usdo,USDO-FET,Omnifarm (PancakeSwap),False,Omnifarms,2021-08-26 10:47:55+00:00,bsc
+omnifarm-ocp-usdo-eol,OCP-USDO,Omnifarm (PancakeSwap),True,Omnifarms,2021-08-26 11:14:09+00:00,bsc
+tosdisbsc-dis-wbnb-eol,DIS-BNB,TosDis (PancakeSwap),True,Other,2021-08-24 20:09:37+00:00,bsc
+banana-ont-bnb,ONT-BNB,ApeSwap,False,ApeSwap,2021-04-28 17:46:57+00:00,bsc
+wex-bnb-ont-eol,ONT-BNB WLP,WaultFinance,True,Other,2021-07-27 15:48:51+00:00,bsc
+cake-cakev2,CAKE,PancakeSwap,False,PancakeSwap,2021-06-11 12:29:57+00:00,bsc
+yel-yel,YEL,YEL,False,Other,2021-08-24 09:38:19+00:00,bsc
+yel-yel-wbnb,YEL-BNB ALP,YEL (ApeSwap),False,Other,2021-08-24 10:58:47+00:00,bsc
+banana-bhc-bnb-eol,BHC-BNB,ApeSwap,True,ApeSwap,2021-08-20 11:17:54+00:00,bsc
+banana-caps-bnb-eol,CAPS-BNB,ApeSwap,True,ApeSwap,2021-08-19 10:47:34+00:00,bsc
+honeyfarm-bear-bnb-eol,BEAR-BNB,PancakeSwap (HoneyFarm),True,Other,2021-08-16 13:39:08+00:00,bsc
+honeyfarm-bear-busd-eol,BEAR-BUSD,PancakeSwap (HoneyFarm),True,Other,2021-08-16 13:29:54+00:00,bsc
+honeyfarm-honey-bnb-eol2,HONEY-BNB,PancakeSwap (HoneyFarm),True,Other,2021-08-16 13:20:42+00:00,bsc
+honeyfarm-honey-busd-eol2,HONEY-BUSD,PancakeSwap (HoneyFarm),True,Other,2021-08-16 13:15:06+00:00,bsc
+banana-hotcross-busd,HOTCROSS-BUSD,ApeSwap,False,ApeSwap,2021-08-16 14:43:57+00:00,bsc
+banana-eth-bnb,ETH-BNB,ApeSwap,False,ApeSwap,2021-08-15 14:26:54+00:00,bsc
+banana-busd-bnb,BUSD-BNB,ApeSwap,False,ApeSwap,2021-08-15 14:31:00+00:00,bsc
+banana-sxp-bnb,SXP-BNB,ApeSwap,False,ApeSwap,2021-08-15 14:33:42+00:00,bsc
+banana-bake-bnb-eol,BAKE-BNB,ApeSwap,True,ApeSwap,2021-08-15 14:36:03+00:00,bsc
+wex-wusd-busd-eol,WUSD-BUSD WLP,WaultFinance,True,Other,2021-08-03 17:03:55+00:00,bsc
+banana-cake-bnb,CAKE-BNB,ApeSwap,False,ApeSwap,2021-08-13 16:22:59+00:00,bsc
+banana-btcb-bnb,BTCB-BNB,ApeSwap,False,ApeSwap,2021-08-13 16:19:29+00:00,bsc
+banana-banana-eol,BANANA,ApeSwap,True,ApeSwap,2021-03-08 09:36:41+00:00,bsc
+banana-guard-bnb-eol,GUARD-BNB,ApeSwap,True,ApeSwap,2021-08-04 21:00:11+00:00,bsc
+banana-land-bnb,LAND-BNB ALP,ApeSwap,False,ApeSwap,2021-08-08 08:46:10+00:00,bsc
+honeyfarm-honey-busd-eol,HONEY-BUSD,PancakeSwap (HoneyFarm),True,Other,2021-08-06 12:00:03+00:00,bsc
+honeyfarm-honey-bnb-eol,HONEY-BNB,PancakeSwap (HoneyFarm),True,Other,2021-08-06 11:59:24+00:00,bsc
+banana-cyt-bnb,CYT-BNB ALP,ApeSwap,False,ApeSwap,2021-08-08 14:24:18+00:00,bsc
+cakev2-btt-busd,BTT-BUSD,PancakeSwap,False,PancakeSwap,2021-08-05 10:49:32+00:00,bsc
+cakev2-trx-busd,TRX-BUSD,PancakeSwap,False,PancakeSwap,2021-08-05 10:48:05+00:00,bsc
+cakev2-win-busd,WIN-BUSD,PancakeSwap,False,PancakeSwap,2021-08-05 10:46:14+00:00,bsc
+cakev2-revv-bnb-eol,REVV-BNB,PancakeSwap,True,PancakeSwap,2021-08-02 16:54:39+00:00,bsc
+cakev2-wsg-wbnb-eol,WSG-BNB,PancakeSwap,True,PancakeSwap,2021-08-03 21:45:37+00:00,bsc
+banana-bnb-sista-eol,SISTA-BNB,ApeSwap,True,ApeSwap,2021-08-02 14:42:11+00:00,bsc
+wex-bnb-dep-eol,DEP-BNB WLP,WaultFinance,True,Other,2021-07-30 17:19:52+00:00,bsc
+jetswap-btcb-bnb,BTCB-BNB,JetSwap,False,JetSwap,2021-08-02 13:45:30+00:00,bsc
+pera-pera-bnb,PERA-BNB,PancakeSwap (Pera),False,Other,2021-07-28 16:42:58+00:00,bsc
+banana-tape-bnb-eol,TAPE-BNB,ApeSwap,True,ApeSwap,2021-07-30 13:03:03+00:00,bsc
+banana-axs-bnb,AXS-BNB,ApeSwap,False,ApeSwap,2021-07-29 16:02:30+00:00,bsc
+cakev2-if-busd-eol,IF-BUSD,PancakeSwap,True,PancakeSwap,2021-07-29 06:10:12+00:00,bsc
+cakev2-skill-wbnb-eol,SKILL-BNB,PancakeSwap,True,PancakeSwap,2021-07-30 06:42:46+00:00,bsc
+farmhero-pancake-hero-wbnb-eol,HERO-BNB,FarmHero (Pancakeswap),True,Other,2021-07-28 05:02:33+00:00,bsc
+farmhero-pancake-hero-busd-eol,HERO-BUSD,FarmHero (Pancakeswap),True,Other,2021-07-28 05:09:01+00:00,bsc
+cakev2-sps-wbnb,SPS-BNB,PancakeSwap,False,PancakeSwap,2021-07-27 22:37:03+00:00,bsc
+cakev2-c98-wbnb,C98-BNB,PancakeSwap,False,PancakeSwap,2021-07-23 16:10:33+00:00,bsc
+mdex-bsc-mdx,MDX,Mdex,False,Mdex,2021-05-20 14:09:30+00:00,bsc
+wex-tusd-usdt-eol,TUSD-USDT WLP,WaultFinance,True,Other,2021-07-25 18:49:38+00:00,bsc
+cakev2-axs-wbnb,AXS-BNB,PancakeSwap,False,PancakeSwap,2021-07-22 10:12:17+00:00,bsc
+ellipsis-usdn-eol,BUSD/USDT/USDC/USDN,Ellipsis,True,Ellipsis,2021-07-20 12:39:10+00:00,bsc
+fruit-fruit-cake-eol,FRUIT-CAKE,ApeSwap (Fruit),True,Other,2021-07-20 09:41:40+00:00,bsc
+fruit-fruit-xvs-eol,FRUIT-XVS,ApeSwap (Fruit),True,Other,2021-07-20 09:48:25+00:00,bsc
+banana-fruit-bnb-eol,FRUIT-BNB,ApeSwap,True,ApeSwap,2021-07-19 12:30:48+00:00,bsc
+stablequant-quant-busd-eol,QUANT-BUSD,PancakeSwap (QUANT),True,Other,2021-08-01 20:29:03+00:00,bsc
+rabbit-carrot-busd,CARROT-BUSD,Mdex (RabbitFinance),True,Other,2021-07-16 11:47:19+00:00,bsc
+wex-krown-bnb-eol,KRW-BNB WLP,WaultFinance,True,Other,2021-07-16 16:12:49+00:00,bsc
+kingdefi-krown-bnb,KRW-BNB,PancakeSwap (KingDefi),False,Other,2021-07-14 15:31:40+00:00,bsc
+kingdefi-krown-eol,KRW,KingDefi,True,Other,2021-07-14 16:27:13+00:00,bsc
+ooe-ooe-bnb,OOE-BNB,OpenOcean,False,Other,2021-07-12 16:54:09+00:00,bsc
+ooe-ooe-busd,OOE-BUSD,OpenOcean,False,Other,2021-07-12 16:33:54+00:00,bsc
+banana-yfi-bnb,YFI-BNB,ApeSwap,False,ApeSwap,2021-07-11 17:26:39+00:00,bsc
+wex-wex-btcb-eol,WEX-BTCB WLP,WaultFinance,True,Other,2021-07-09 16:11:19+00:00,bsc
+cakev2-chess-usdc,CHESS-USDC,PancakeSwap,False,PancakeSwap,2021-07-12 07:56:41+00:00,bsc
+cakev2-mask-wbnb-eol,MASK-BNB,PancakeSwap,True,PancakeSwap,2021-07-07 22:03:44+00:00,bsc
+ellipsis-pbtc-eol,pBTC/renBTC/BTCB,Ellipsis,True,Ellipsis,2021-07-06 17:10:26+00:00,bsc
+banana-sfp-bnb,SFP-BNB,ApeSwap,False,ApeSwap,2021-07-06 16:01:17+00:00,bsc
+banana-eps-bnb-eol,EPS-BNB,ApeSwap,True,ApeSwap,2021-07-06 16:05:02+00:00,bsc
+banana-xvs-bnb,XVS-BNB,ApeSwap,False,ApeSwap,2021-07-06 16:08:05+00:00,bsc
+banana-twt-bnb,TWT-BNB,ApeSwap,False,ApeSwap,2021-07-06 16:11:35+00:00,bsc
+cakev2-titan-busd-eol,TITAN-BUSD,PancakeSwap,True,PancakeSwap,2021-07-09 11:18:54+00:00,bsc
+cakev2-one-wbnb,ONE-BNB,PancakeSwap,False,PancakeSwap,2021-07-09 10:46:24+00:00,bsc
+wex-watch-bnb-eol,WATCH-BNB WLP,WaultFinance,True,Other,2021-06-29 13:54:07+00:00,bsc
+cakev2-form-busd-eol,FORM-BUSD,PancakeSwap,True,PancakeSwap,2021-07-07 04:26:58+00:00,bsc
+cakev2-busd-orbs-eol,BUSD-ORBS,PancakeSwap,True,PancakeSwap,2021-07-06 20:45:44+00:00,bsc
+cakev2-bscpad-wbnb,BSCPAD-BNB,PancakeSwap,False,PancakeSwap,2021-07-05 22:17:12+00:00,bsc
+cakev2-adx-busd-eol,ADX-BUSD,PancakeSwap,True,PancakeSwap,2021-06-30 21:38:12+00:00,bsc
+cakev2-usdt-usdc,USDT-USDC,PancakeSwap,False,PancakeSwap,2021-06-28 23:11:06+00:00,bsc
+cakev2-cake-usdt,CAKE-USDT,PancakeSwap,False,PancakeSwap,2021-06-28 23:02:46+00:00,bsc
+merlin-merlin-eol,MERL,Merlin,True,Other,2021-06-16 12:13:05+00:00,bsc
+cakev2-rabbit-wbnb-eol,RABBIT-BNB,PancakeSwap,True,PancakeSwap,2021-06-24 21:37:54+00:00,bsc
+cakev2-htb-bnb-eol,HTB-BNB,PancakeSwap,True,PancakeSwap,2021-06-21 15:53:19+00:00,bsc
+cakev2-wex-wbnb-eol,WEX-BNB,PancakeSwap,True,PancakeSwap,2021-06-24 20:14:24+00:00,bsc
+cakev2-waultx-wbnb-eol,WAULTx-BNB,PancakeSwap,True,PancakeSwap,2021-06-24 20:11:51+00:00,bsc
+cakev2-woo-bnb,WOO-BNB,PancakeSwap,False,PancakeSwap,2021-06-21 15:53:37+00:00,bsc
+ica-zbtc-eol,ZBTC,Icarus,True,Other,2021-06-19 08:57:04+00:00,bsc
+ica-zeth-eol,ZETH,Icarus,True,Other,2021-06-18 13:28:41+00:00,bsc
+cakev2-boring-bn-eol,BORING-BNB,PancakeSwap,True,PancakeSwap,2021-06-17 20:07:19+00:00,bsc
+cakev2-marsh-bnb-eol,MARSH-BNB,PancakeSwap,True,PancakeSwap,2021-06-17 20:07:49+00:00,bsc
+cakev2-hai-bnb-eol,HAI-BNB,PancakeSwap,True,PancakeSwap,2021-06-17 20:07:01+00:00,bsc
+cakev2-o3-busd-eol,O3-BUSD,PancakeSwap,True,PancakeSwap,2021-06-17 20:10:08+00:00,bsc
+wex-eth-beth-eol,ETH-BETH WLP,WaultFinance,True,Other,2021-06-15 11:03:20+00:00,bsc
+iron-steel-iron,STEEL-IRON,PancakeSwap (Iron),True,Other,2021-05-14 12:35:42+00:00,bsc
+iron-steel,STEEL,Iron Finance,True,Other,2021-06-14 16:50:07+00:00,bsc
+memefarmv2-ape-bnb-eol,APE-BNB,PancakeSwap (MemeFarm),True,Other,2021-06-15 11:31:50+00:00,bsc
+cakev2-ampl-bsc-mp-busd-eol,AMPL-BSC-mp-BUSD,PancakeSwap,True,PancakeSwap,2021-06-14 10:38:02+00:00,bsc
+wex-eth-bnb-eol,ETH-BNB WLP,WaultFinance,True,Other,2021-06-09 15:58:44+00:00,bsc
+wex-usdt-alpaca-eol,USDT-ALPACA WLP,WaultFinance,True,Other,2021-06-09 15:27:38+00:00,bsc
+wex-usdt-matic-eol,USDT-MATIC WLP,WaultFinance,True,Other,2021-06-09 15:24:44+00:00,bsc
+wex-ada-busd-eol,ADA-BUSD WLP,WaultFinance,True,Other,2021-06-11 22:40:05+00:00,bsc
+wex-xrp-busd-eol,XRP-BUSD WLP,WaultFinance,True,Other,2021-06-11 22:08:32+00:00,bsc
+wex-alpaca-bnb-eol,ALPACA-BNB WLP,WaultFinance,True,Other,2021-06-09 12:12:49+00:00,bsc
+wex-usdt-wex-eol,USDT-WEX WLP,WaultFinance,True,Other,2021-06-09 12:08:24+00:00,bsc
+wex-wex-bnb-eol,WEX-BNB WLP,WaultFinance,True,Other,2021-06-09 16:02:29+00:00,bsc
+cakev2-btcb-eth,BTCB-ETH,PancakeSwap,False,PancakeSwap,2021-06-10 21:32:34+00:00,bsc
+cakev2-eth-usdc,ETH-USDC,PancakeSwap,False,PancakeSwap,2021-06-10 23:09:37+00:00,bsc
+banana-typh-bnb-eol,TYPH-BNB,ApeSwap,True,ApeSwap,2021-06-10 06:20:07+00:00,bsc
+tenfi-tenfi-bnb,TENFI-BNB,PancakeSwap (Ten),False,Other,2021-06-09 12:00:43+00:00,bsc
+tenfi-tenfi-busd,TENFI-BUSD,PancakeSwap (Ten),False,Other,2021-06-09 12:07:00+00:00,bsc
+cakev2-mbox-bnb-eol,MBOX-BNB,PancakeSwap,True,PancakeSwap,2021-06-08 15:17:17+00:00,bsc
+banana-celr-bnb,CELR-BNB,ApeSwap,False,ApeSwap,2021-06-07 20:25:37+00:00,bsc
+banana-shib-bnb,SHIB-BNB,ApeSwap,False,ApeSwap,2021-06-07 20:05:25+00:00,bsc
+cakev2-ata-bnb-eol,ATA-BNB,PancakeSwap,True,PancakeSwap,2021-06-07 11:10:19+00:00,bsc
+panther-panther-busd,PANTHER-BUSD,PantherSwap,False,Other,2021-06-04 09:06:26+00:00,bsc
+panther-panther-bnb,PANTHER-BNB,PantherSwap,False,Other,2021-06-04 09:30:50+00:00,bsc
+garuda-garuda-bnb,GARUDA-BNB,PancakeSwap,True,Other,2021-05-14 11:47:27+00:00,bsc
+cakev2-mtrg-busd-eol,MTRG-BUSD,PancakeSwap,True,PancakeSwap,2021-06-04 12:05:56+00:00,bsc
+cakev2-qkc-busd-eol,QKC-BUSD,PancakeSwap,True,PancakeSwap,2021-06-04 12:01:47+00:00,bsc
+cakev2-mx-busd-eol,MX-BUSD,PancakeSwap,True,PancakeSwap,2021-06-04 10:06:14+00:00,bsc
+cakev2-ktn-bnb-eol,KTN-BNB,PancakeSwap,True,PancakeSwap,2021-06-02 11:27:03+00:00,bsc
+ellipsis-eps-eol,EPS,Ellipsis,True,Ellipsis,2021-05-31 20:24:51+00:00,bsc
+dopple-dop-lp,BUSD/USDT/USDC/DAI,Dopple,True,Other,2021-05-24 10:51:45+00:00,bsc
+cakev2-tusd-busd-eol,TUSD-BUSD,PancakeSwap,True,PancakeSwap,2021-06-01 20:35:35+00:00,bsc
+mdex-bsc-bnb-usdt-eol,BNB-USDT,Mdex,True,Mdex,2021-05-31 14:05:17+00:00,bsc
+mdex-bsc-fil-usdt,FIL-USDT,Mdex,False,Mdex,2021-05-29 12:21:07+00:00,bsc
+cakev2-vrt-bnb-eol,VRT-BNB,PancakeSwap,True,PancakeSwap,2021-05-29 12:00:28+00:00,bsc
+cakev2-ez-bnb-eol,EZ-BNB,PancakeSwap,True,PancakeSwap,2021-05-29 11:57:37+00:00,bsc
+cakev2-kalm-bnb-eol,KALM-BNB,PancakeSwap,True,PancakeSwap,2021-05-29 12:01:10+00:00,bsc
+jetswap-wings-eol,WINGS,JetSwap,True,JetSwap,2021-05-21 10:06:03+00:00,bsc
+dopple-ust-lp,UST/BUSD/USDT,Dopple,True,Other,2021-05-28 08:08:24+00:00,bsc
+cakev2-bifi-bnb,BIFI-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 07:22:56+00:00,bsc
+banana-sushi-bnb,SUSHI-BNB,ApeSwap,False,ApeSwap,2021-05-27 18:03:52+00:00,bsc
+banana-dot-bnb,DOT-BNB,ApeSwap,False,ApeSwap,2021-05-27 17:42:10+00:00,bsc
+banana-xrp-bnb,XRP-BNB,ApeSwap,False,ApeSwap,2021-05-27 17:01:08+00:00,bsc
+banana-snx-bnb,SNX-BNB,ApeSwap,False,ApeSwap,2021-05-27 14:42:55+00:00,bsc
+banana-blz-bnb-eol,BLZ-BNB,ApeSwap,True,ApeSwap,2021-05-27 16:45:53+00:00,bsc
+banana-ltc-bnb,LTC-BNB,ApeSwap,False,ApeSwap,2021-05-25 11:22:20+00:00,bsc
+cakev2-cake-busd,CAKE-BUSD,PancakeSwap,False,PancakeSwap,2021-05-24 12:52:30+00:00,bsc
+cakev2-chr-busd,CHR-BUSD,PancakeSwap,False,PancakeSwap,2021-05-26 02:32:29+00:00,bsc
+cakev2-deri-busd-eol,DERI-BUSD,PancakeSwap,True,PancakeSwap,2021-05-26 01:08:45+00:00,bsc
+hps-hps,HPS,BillionHappiness,True,Other,2021-03-29 11:07:55+00:00,bsc
+dopple-dolly-lp,DOLLY/BUSD/USDT,Dopple,True,Other,2021-05-24 10:12:00+00:00,bsc
+cakev2-xend-bnb-eol,XEND-BNB,PancakeSwap,True,PancakeSwap,2021-05-24 15:02:50+00:00,bsc
+cakev2-cyc-bnb-eol,CYC-BNB,PancakeSwap,True,PancakeSwap,2021-05-24 15:02:29+00:00,bsc
+banana-near-bnb,NEAR-BNB,ApeSwap,False,ApeSwap,2021-05-24 14:56:53+00:00,bsc
+banana-coti-bnb,COTI-BNB,ApeSwap,False,ApeSwap,2021-05-24 14:56:32+00:00,bsc
+banana-etc-bnb-eol,ETC-BNB,ApeSwap,True,ApeSwap,2021-05-24 14:56:08+00:00,bsc
+banana-zec-bnb,ZEC-BNB,ApeSwap,False,ApeSwap,2021-05-24 14:55:53+00:00,bsc
+garuda-garuda-usdc,GARUDA-USDC,PancakeSwap (Garuda),True,Other,2021-05-24 06:50:42+00:00,bsc
+jetswap-wings-bnb,WINGS-BNB,JetSwap,False,JetSwap,2021-05-21 06:36:23+00:00,bsc
+jetswap-wings-busd-eol,WINGS-BUSD,JetSwap,True,JetSwap,2021-05-21 07:36:58+00:00,bsc
+jetswap-busd-bnb,BUSD-BNB,JetSwap,False,JetSwap,2021-05-21 07:49:40+00:00,bsc
+grand-grand-eol,GRAND,Grand,True,Other,2021-05-21 12:22:20+00:00,bsc
+grand-grand-bnb-eol,GRAND-BNB,PancakeSwap (Grand),True,Other,2021-05-21 11:29:05+00:00,bsc
+dumpling-sdump-bnb-eol,SDUMP-BNB,PancakeSwap (Dumpling),True,Other,2021-05-21 08:33:37+00:00,bsc
+dumpling-sdump-busd-eol,SDUMP-BUSD,PancakeSwap (Dumpling),True,Other,2021-05-21 08:39:13+00:00,bsc
+satis-xsat-busd-eol,xSAT-BUSD,PancakeSwap (Satis),True,Other,2021-05-20 11:37:33+00:00,bsc
+satis-xsat-bnb-eol,xSAT-BNB,PancakeSwap (Satis),True,Other,2021-05-20 11:50:03+00:00,bsc
+iron-dnd,DND,Iron Finance,True,Other,2021-05-19 11:16:14+00:00,bsc
+iron-dnd-bnb,DND-BNB,PancakeSwap (Iron),True,Other,2021-05-19 10:56:44+00:00,bsc
+cakev2-hotcross-bnb,HOTCROSS-BNB,PancakeSwap,False,PancakeSwap,2021-05-20 23:48:31+00:00,bsc
+cakev2-rfox-bnb-eol,RFOX-BNB,PancakeSwap,True,PancakeSwap,2021-05-21 02:05:41+00:00,bsc
+cakev2-wmass-busd-eol,WMASS-BUSD,PancakeSwap,True,PancakeSwap,2021-05-19 09:22:10+00:00,bsc
+cakev2-ubxt-busd-eol,UBXT-BUSD,PancakeSwap,True,PancakeSwap,2021-05-19 09:22:43+00:00,bsc
+cakev2-btr-busd-eol,BTR-BUSD,PancakeSwap,True,PancakeSwap,2021-05-19 09:23:19+00:00,bsc
+cakev2-pmon-busd-eol,PMON-BUSD,PancakeSwap,True,PancakeSwap,2021-05-19 09:23:58+00:00,bsc
+cakev2-one-busd-eol,ONE-BUSD,PancakeSwap,True,PancakeSwap,2021-05-19 09:24:31+00:00,bsc
+cakev2-oin-busd-eol,OIN-BUSD,PancakeSwap,True,PancakeSwap,2021-05-19 09:25:07+00:00,bsc
+cakev2-tdoge-bnb-eol,tDOGE-BNB,PancakeSwap,True,PancakeSwap,2021-05-19 09:27:22+00:00,bsc
+cakev2-fine-bnb-eol,FINE-BNB,PancakeSwap,True,PancakeSwap,2021-05-19 09:27:58+00:00,bsc
+cakev2-doge-bnb,DOGE-BNB,PancakeSwap,False,PancakeSwap,2021-05-19 09:28:34+00:00,bsc
+cakev2-hyfi-bnb-eol,HYFI-BNB,PancakeSwap,True,PancakeSwap,2021-05-19 09:29:13+00:00,bsc
+banana-avax-bnb,AVAX-BNB,ApeSwap,False,ApeSwap,2021-05-18 17:09:26+00:00,bsc
+garuda-garuda-usdt,GARUDA-USDT,PancakeSwap (Garuda),True,Other,2021-05-16 11:17:17+00:00,bsc
+banana-ftm-bnb,FTM-BNB,ApeSwap,False,ApeSwap,2021-05-15 13:15:10+00:00,bsc
+banana-comp-bnb,COMP-BNB,ApeSwap,False,ApeSwap,2021-05-15 10:46:27+00:00,bsc
+banana-aave-bnb,AAVE-BNB,ApeSwap,False,ApeSwap,2021-05-15 10:15:33+00:00,bsc
+banana-link-bnb,LINK-BNB,ApeSwap,False,ApeSwap,2021-05-15 08:46:02+00:00,bsc
+banana-ada-bnb,ADA-BNB,ApeSwap,False,ApeSwap,2021-05-14 18:42:41+00:00,bsc
+iron-iron-busd,IRON-BUSD,PancakeSwap (Iron),True,Other,2021-05-14 12:28:35+00:00,bsc
+iron-steel-bnb,STEEL-BNB,PancakeSwap (Iron),True,Other,2021-05-14 12:34:17+00:00,bsc
+bhc-bhc-eol,BHC,BillionHappiness,True,Other,2021-01-20 05:43:13+00:00,bsc
+banana-matic-bnb,MATIC-BNB,ApeSwap,False,ApeSwap,2021-05-12 15:20:22+00:00,bsc
+bunny-bunny-v2-eol,BUNNY,Pancakebunny,True,Other,2021-05-12 14:07:03+00:00,bsc
+tofy-tofy-eol,TOFY,Marshmallow,True,Other,2021-05-12 13:49:17+00:00,bsc
+tofy-tofy-mash-eol,TOFY-MASH,Marshmallow,True,Other,2021-05-12 13:11:58+00:00,bsc
+tofy-tofy-bnb-eol,TOFY-BNB,Marshmallow,True,Other,2021-05-12 12:55:33+00:00,bsc
+goal-goal-busd-eol,GOAL-BUSD,PancakeSwap,True,PancakeSwap,2021-05-11 09:30:03+00:00,bsc
+cakev2-kun-busd-eol,KUN-BUSD,PancakeSwap,True,PancakeSwap,2021-05-11 08:48:06+00:00,bsc
+cakev2-mcoin-ust-eol,mCOIN-UST,PancakeSwap,True,PancakeSwap,2021-05-10 05:15:30+00:00,bsc
+banana-watch-bnb,WATCH-BNB,ApeSwap,False,ApeSwap,2021-05-09 09:00:35+00:00,bsc
+jetfuel-fts-bnb-eol,FTS-BNB,PancakeSwap,True,Other,2021-05-09 08:11:46+00:00,bsc
+banana-bxbtc-bnb-eol,BXBTC-BNB,ApeSwap,True,ApeSwap,2021-05-07 06:48:36+00:00,bsc
+cakev2-btt-bnb,BTT-BNB,PancakeSwap,True,PancakeSwap,2021-05-07 07:49:59+00:00,bsc
+cakev2-trx-bnb,TRX-BNB,PancakeSwap,True,PancakeSwap,2021-05-07 07:50:32+00:00,bsc
+cakev2-win-bnb,WIN-BNB,PancakeSwap,True,PancakeSwap,2021-05-07 07:51:08+00:00,bsc
+banana-naut-bnb,NAUT-BNB,ApeSwap,False,ApeSwap,2021-05-07 06:47:51+00:00,bsc
+cakev2-pnt-pbtc-eol,PNT-pBTC,PancakeSwap,True,PancakeSwap,2021-05-06 09:19:18+00:00,bsc
+ica-ica-btcb-eol,ICA-BTCB,PancakeSwap (Icarus),True,Other,2021-05-05 08:43:14+00:00,bsc
+ica-ica-eth-eol,ICA-ETH,PancakeSwap (Icarus),True,Other,2021-05-05 08:31:50+00:00,bsc
+zefiv2-zefi-bnb-eol,ZEFI-BNB,PancakeSwap (ZCore),True,Other,2021-05-04 15:56:25+00:00,bsc
+zefiv2-zefi-busd-eol,ZEFI-BUSD,PancakeSwap (ZCore),True,Other,2021-05-04 15:51:40+00:00,bsc
+satis-sat-bnb-eol,SAT-BNB,PancakeSwap (Satis),True,Other,2021-05-03 12:51:00+00:00,bsc
+satis-sat-busd-eol,SAT-BUSD,PancakeSwap (Satis),True,Other,2021-05-03 12:45:24+00:00,bsc
+banana-busd-usdc,BUSD-USDC,ApeSwap,False,ApeSwap,2021-05-03 16:39:38+00:00,bsc
+banana-doge-bnb,DOGE-BNB,ApeSwap,False,ApeSwap,2021-04-30 11:58:04+00:00,bsc
+cakev2-btcb-busd,BTCB-BUSD,PancakeSwap,False,PancakeSwap,2021-04-29 16:24:32+00:00,bsc
+banana-keyfi-bnb-eol,KEYFI-BNB,ApeSwap,True,ApeSwap,2021-04-28 17:47:41+00:00,bsc
+cakev2-lmt-bnb-eol,LMT-BNB,PancakeSwap,True,PancakeSwap,2021-04-28 07:57:11+00:00,bsc
+swampv2-cake-bnb-eol,CAKE-BNB,PancakeSwap (Swamp),True,Other,2021-04-26 14:14:24+00:00,bsc
+beltv2-belt-bnb,BELT-BNB,PancakeSwap (Belt),False,Belt,2021-04-27 04:52:20+00:00,bsc
+cakev2-dfd-busd-eol,DFD-BUSD,PancakeSwap,True,PancakeSwap,2021-04-27 08:50:56+00:00,bsc
+cakev2-alpaca-busd,ALPACA-BUSD,PancakeSwap,False,PancakeSwap,2021-04-27 04:23:47+00:00,bsc
+swampv2-swamp-bnb-eol,SWAMP-BNB,PancakeSwap (Swamp),True,Other,2021-04-26 14:13:30+00:00,bsc
+swampv2-swamp-busd-eol,SWAMP-BUSD,PancakeSwap (Swamp),True,Other,2021-04-26 14:13:51+00:00,bsc
+cakev2-bunny-bnb-eol,BUNNY-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 11:40:57+00:00,bsc
+cakev2-eos-bnb-eol,EOS-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 07:52:38+00:00,bsc
+cakev2-xrp-bnb,XRP-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 07:53:23+00:00,bsc
+cakev2-uni-bnb,UNI-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 07:53:59+00:00,bsc
+cakev2-sxp-bnb,SXP-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 07:54:47+00:00,bsc
+cakev2-blk-bnb-eol,BLK-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 07:55:20+00:00,bsc
+cakev2-jgn-bnb-eol,JGN-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 06:48:32+00:00,bsc
+cakev2-eps-bnb,EPS-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 06:49:11+00:00,bsc
+cakev2-nrv-bnb-eol,NRV-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 06:49:44+00:00,bsc
+cakev2-bfi-bnb,BFI-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 06:50:56+00:00,bsc
+cakev2-bdo-bnb-eol,BDO-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 06:51:32+00:00,bsc
+cakev2-for-busd-eol,FOR-BUSD,PancakeSwap,True,PancakeSwap,2021-04-26 06:27:29+00:00,bsc
+cakev2-vai-busd-eol,VAI-BUSD,PancakeSwap,True,PancakeSwap,2021-04-26 06:28:02+00:00,bsc
+cakev2-usdt-busd,USDT-BUSD,PancakeSwap,False,PancakeSwap,2021-04-26 08:39:48+00:00,bsc
+cakev2-alpha-bnb,ALPHA-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 05:35:02+00:00,bsc
+cakev2-inj-bnb,INJ-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 05:35:35+00:00,bsc
+cakev2-twt-bnb,TWT-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 05:36:08+00:00,bsc
+cakev2-xvs-bnb,XVS-BNB,PancakeSwap,False,PancakeSwap,2021-04-26 05:36:41+00:00,bsc
+cakev2-unfi-bnb-eol,UNFI-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 05:31:26+00:00,bsc
+cakev2-reef-bnb-eol,REEF-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 05:31:59+00:00,bsc
+cakev2-yfi-bnb-eol,YFI-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 05:32:32+00:00,bsc
+cakev2-band-bnb-eol,BAND-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 05:33:38+00:00,bsc
+cakev2-atom-bnb-eol,ATOM-BNB,PancakeSwap,True,PancakeSwap,2021-04-26 05:34:26+00:00,bsc
+cakev2-hget-bnb-eol,HGET-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 22:10:32+00:00,bsc
+cakev2-cgg-bnb-eol,CGG-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 22:03:44+00:00,bsc
+cakev2-xed-bnb-eol,XED-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 22:03:11+00:00,bsc
+cakev2-link-bnb,LINK-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 22:01:14+00:00,bsc
+cakev2-usdt-bnb,USDT-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 22:01:29+00:00,bsc
+cakev2-busd-bnb,BUSD-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 22:01:56+00:00,bsc
+cakev2-eth-bnb,ETH-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 22:02:26+00:00,bsc
+cakev2-btcb-bnb,BTCB-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 22:02:47+00:00,bsc
+cakev2-hakka-busd-eol,HAKKA-BUSD,PancakeSwap,True,PancakeSwap,2021-04-25 16:53:32+00:00,bsc
+cakev2-hoo-busd-eol,HOO-BUSD,PancakeSwap,True,PancakeSwap,2021-04-25 16:51:44+00:00,bsc
+cakev2-txl-busd,TXL-BUSD,PancakeSwap,True,PancakeSwap,2021-04-25 16:52:14+00:00,bsc
+cakev2-ust-busd,UST-BUSD,PancakeSwap,False,PancakeSwap,2021-04-25 16:53:05+00:00,bsc
+cakev2-mnflx-ust-eol,MNFLX-UST,PancakeSwap,True,PancakeSwap,2021-04-25 23:33:36+00:00,bsc
+cakev2-mir-ust-eol,MIR-UST,PancakeSwap,True,PancakeSwap,2021-04-25 16:11:29+00:00,bsc
+cakev2-tbtc-btcb-eol,tBTC-BTCB,PancakeSwap,True,PancakeSwap,2021-04-25 14:40:16+00:00,bsc
+cakev2-bbadger-btcb-eol,bBADGER-BTCB,PancakeSwap,True,PancakeSwap,2021-04-25 14:42:01+00:00,bsc
+cakev2-bdigg-btcb,bDIGG-BTCB,PancakeSwap,True,PancakeSwap,2021-04-25 14:41:10+00:00,bsc
+cakev2-ramp-busd,RAMP-BUSD,PancakeSwap,False,PancakeSwap,2021-04-25 13:23:01+00:00,bsc
+cakev2-dexe-busd-eol,DEXE-BUSD,PancakeSwap,True,PancakeSwap,2021-04-25 13:22:22+00:00,bsc
+cakev2-tpt-busd-eol,TPT-BUSD,PancakeSwap,True,PancakeSwap,2021-04-25 13:21:49+00:00,bsc
+cakev2-xmark-busd-eol,XMARK-BUSD,PancakeSwap,True,PancakeSwap,2021-04-25 13:21:16+00:00,bsc
+cakev2-iotx-busd,IOTX-BUSD,PancakeSwap,False,PancakeSwap,2021-04-25 13:20:46+00:00,bsc
+cakev2-lina-busd,LINA-BUSD,PancakeSwap,False,PancakeSwap,2021-04-25 13:20:16+00:00,bsc
+cakev2-usdc-busd,USDC-BUSD,PancakeSwap,False,PancakeSwap,2021-04-25 13:19:43+00:00,bsc
+cakev2-dai-busd,DAI-BUSD,PancakeSwap,False,PancakeSwap,2021-04-25 12:41:28+00:00,bsc
+cakev2-sushi-eth-eol,SUSHI-ETH,PancakeSwap,True,PancakeSwap,2021-04-25 11:40:04+00:00,bsc
+cakev2-dego-bnb-eol,DEGO-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 07:25:02+00:00,bsc
+cakev2-gum-bnb-eol,GUM-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 07:24:20+00:00,bsc
+cakev2-pbtc-bnb-eol,pBTC-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 07:23:32+00:00,bsc
+cakev2-belt-bnb-eol,BELT-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 07:22:20+00:00,bsc
+cakev2-bel-bnb-eol,BEL-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 07:21:47+00:00,bsc
+cakev2-bmxx-bnb-eol,BMXX-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 07:21:17+00:00,bsc
+cakev2-swgb-bnb-eol,SWGB-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 06:14:01+00:00,bsc
+cakev2-lit-bnb-eol,LIT-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 06:12:49+00:00,bsc
+cakev2-ditto-bnb,DITTO-BNB,PancakeSwap,True,PancakeSwap,2021-04-25 06:10:40+00:00,bsc
+cakev2-sfp-bnb,SFP-BNB,PancakeSwap,False,PancakeSwap,2021-04-25 06:09:25+00:00,bsc
+cakev2-wsote-bn-eolb,WSOTE-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:33:28+00:00,bsc
+cakev2-front-bnb-eol,FRONT-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:32:43+00:00,bsc
+cakev2-btcst-bnb,BTCST-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 17:31:04+00:00,bsc
+cakev2-ltc-bnb,LTC-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 16:56:33+00:00,bsc
+cakev2-ada-bnb,ADA-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 16:30:24+00:00,bsc
+cakev2-dot-bnb,DOT-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 16:55:33+00:00,bsc
+cakev2-zil-bnb-eol,ZIL-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:15:21+00:00,bsc
+cakev2-lto-bnb-eol,LTO-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:15:54+00:00,bsc
+cakev2-trade-bnb,TRADE-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:16:51+00:00,bsc
+cakev2-dusk-bnb-eol,DUSK-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:17:21+00:00,bsc
+cakev2-cos-bnb-eol,COS-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:17:48+00:00,bsc
+cakev2-watch-bnb-eol,WATCH-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:18:18+00:00,bsc
+cakev2-bry-bnb,BRY-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:18:36+00:00,bsc
+cakev2-zee-bnb-eol,ZEE-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:19:00+00:00,bsc
+cakev2-dodo-bnb,DODO-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 22:19:27+00:00,bsc
+cakev2-swingby-bnb-eol,SWINGBY-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 22:20:00+00:00,bsc
+cakev2-apys-bnb-eol,APYS-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:27:12+00:00,bsc
+cakev2-oddz-bnb-eol,ODDZ-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:28:06+00:00,bsc
+cakev2-bondly-bnb-eol,BONDLY-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:28:39+00:00,bsc
+cakev2-itam-bnb-eol,ITAM-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:29:03+00:00,bsc
+cakev2-arpa-bnb=eol,ARPA-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:29:31+00:00,bsc
+cakev2-dft-bnb-eol,DFT-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:29:55+00:00,bsc
+cakev2-swth-bnb,SWTH-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:30:25+00:00,bsc
+cakev2-lien-bnb-eol,LIEN-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 17:31:01+00:00,bsc
+cakev2-broobee-bnb,bROOBEE-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 16:03:15+00:00,bsc
+cakev2-tko-bnb,TKO-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 16:03:54+00:00,bsc
+cakev2-tlm-bnb,TLM-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 16:04:09+00:00,bsc
+cakev2-perl-bnb=eol,PERL-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 16:04:30+00:00,bsc
+cakev2-alpa-bnb-eol,ALPA-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 16:05:03+00:00,bsc
+cakev2-hzn-bnb-eol,HZN-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 16:05:42+00:00,bsc
+cakev2-suter-bnb-eol,SUTER-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 16:06:12+00:00,bsc
+cakev2-ten-bnb-eol,TEN-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 15:50:28+00:00,bsc
+cakev2-bscx-bnb-eol,BSCX-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 15:52:04+00:00,bsc
+cakev2-ctk-bnb-eol,CTK-BNB,PancakeSwap,True,PancakeSwap,2021-04-24 14:11:06+00:00,bsc
+bunny-bunny-eol,BUNNY,Pancakebunny,True,Other,2021-04-20 16:53:32+00:00,bsc
+auto-eth-v2-eol,ETH,Venus (Autofarm),True,Other,2021-04-11 18:27:56+00:00,bsc
+belt-venus-blp-eol,BUSD/USDT/USDC/DAI,Belt,True,Belt,2021-03-11 13:59:50+00:00,bsc
+mdex-bsc-mdx-bnb,MDX-BNB,Mdex,False,Mdex,2021-04-10 08:49:16+00:00,bsc
+auto-btc-v2-eol,BTCB,Venus (Autofarm),True,Other,2021-04-11 18:27:02+00:00,bsc
+cake-broobee-bnb-eol,bROOBEE-BNB,PancakeSwap,True,PancakeSwap,2021-04-19 14:10:36+00:00,bsc
+banana-ada-eth,ADA-ETH,ApeSwap,False,ApeSwap,2021-04-19 13:55:15+00:00,bsc
+banana-iota-bnb,IOTA-BNB,ApeSwap,False,ApeSwap,2021-04-19 13:57:21+00:00,bsc
+banana-bat-bnb,BAT-BNB,ApeSwap,False,ApeSwap,2021-04-19 13:56:33+00:00,bsc
+ellipsis-fusdt-3eps,fUSDT/BUSD/USDT/USDC,Ellipsis,False,Ellipsis,2021-04-17 11:27:20+00:00,bsc
+cake-apys-bnb-eol,APYS-BNB,PancakeSwap,True,PancakeSwap,2021-04-12 12:26:46+00:00,bsc
+auto-eth-beth,BETH-ETH,Mdex,False,Mdex,2021-04-14 14:04:50+00:00,bsc
+auto-eth-usdt,ETH-USDT,Mdex,False,Mdex,2021-04-14 13:58:11+00:00,bsc
+auto-btcb-usdt,BTCB-USDT,Mdex,False,Mdex,2021-04-14 13:57:41+00:00,bsc
+auto-btcb-eth,BTCB-ETH,Mdex,False,Mdex,2021-04-14 14:04:14+00:00,bsc
+auto-usdt-busd,USDT-BUSD,Mdex,False,Mdex,2021-04-14 13:34:11+00:00,bsc
+mash-mash-busd-eol,MASH-BUSD,Marshmallow,True,Other,2021-04-15 11:00:16+00:00,bsc
+mash-mash-bnb-eol,MASH-BNB,Marshmallow,True,Other,2021-04-15 10:59:13+00:00,bsc
+mash-mash-eol,MASH,Marshmallow,True,Other,2021-04-15 10:55:52+00:00,bsc
+mdex-bsc-mdx-busd,MDX-BUSD,Mdex,False,Mdex,2021-04-13 12:48:58+00:00,bsc
+palm-palm-eol,PALM,YieldBay,True,Other,2021-04-13 13:13:40+00:00,bsc
+cake-hoo-busd-eol,HOO-BUSD,PancakeSwap,True,PancakeSwap,2021-04-12 12:36:43+00:00,bsc
+cake-itam-bnb-eol,ITAM-BNB,PancakeSwap,True,PancakeSwap,2021-04-12 12:25:28+00:00,bsc
+mdex-xvs-eol,XVS,Mdex,True,Mdex,2021-04-12 11:58:52+00:00,bsc
+mdex-uni-eol,UNI,Mdex,True,Mdex,2021-04-12 12:00:07+00:00,bsc
+auto-sxp-v2-eol,SXP,Venus (Autofarm),True,Other,2021-04-12 12:49:13+00:00,bsc
+auto-ada-v2-eol,ADA,Venus (Autofarm),True,Other,2021-04-12 12:57:43+00:00,bsc
+auto-wbnb-v2-eol,WBNB,Venus (Autofarm),True,Other,2021-02-16 12:39:29+00:00,bsc
+auto-busd-v2-eol,BUSD,Venus (Autofarm),True,Other,2021-04-10 17:49:31+00:00,bsc
+auto-usdt-v2-eol,USDT,Venus (Autofarm),True,Other,2021-04-11 18:25:32+00:00,bsc
+auto-usdc-v2-eol,USDC,Venus (Autofarm),True,Other,2021-04-11 18:26:14+00:00,bsc
+blizzard-xblzd-bnb-eol,xBLZD-BNB,PancakeSwap,True,Other,2021-04-25 01:50:43+00:00,bsc
+blizzard-xblzd-busd-eol,xBLZD-BUSD,PancakeSwap,True,Other,2021-04-25 01:44:01+00:00,bsc
+blizzard-xblzd-bnb-old-eol,xBLZD-BNB,PancakeSwap,True,Other,2021-04-09 04:58:15+00:00,bsc
+blizzard-xblzd-busd-old-eol,xBLZD-BUSD,PancakeSwap,True,Other,2021-04-09 05:14:03+00:00,bsc
+blizzard-xblzd-eol2,xBLZDv2,Blizzard,True,Other,2021-10-05 14:38:40+00:00,bsc
+blizzard-xblzd-eol,xBLZD,Blizzard,True,Other,2021-04-09 05:17:36+00:00,bsc
+blizzard-blzd-bnb-eol,BLZD-BNB,PancakeSwap,True,Other,2021-03-20 04:02:01+00:00,bsc
+blizzard-blzd-busd-eol,BLZD-BUSD,PancakeSwap,True,Other,2021-03-20 04:43:31+00:00,bsc
+blizzard-blzd,BLZD,Blizzard,True,Other,2021-03-21 05:03:04+00:00,bsc
+auto-cake-bnb-eol,CAKE-BNB,PancakeSwap (Autofarm),True,Other,2021-03-08 13:02:38+00:00,bsc
+mdex-bsc-eth-usdt,ETH-USDT,Mdex,False,Mdex,2021-04-10 08:37:22+00:00,bsc
+auto-auto-bnb-eol,AUTO-BNB,PancakeSwap (Autofarm),True,Other,2021-03-09 12:48:42+00:00,bsc
+typh-typh-bnb,TYPH-BNB,PancakeSwap (Typhoon),True,Other,2021-04-09 09:56:11+00:00,bsc
+biti-biti-bnb,BITI-BNB,PancakeSwap (Biti),False,Other,2021-04-08 12:19:28+00:00,bsc
+palm-palm-busd-eol,PALM-BUSD,YieldBay,True,Other,2021-04-07 12:24:58+00:00,bsc
+palm-palm-bnb-eol,PALM-BNB,YieldBay,True,Other,2021-04-07 12:24:07+00:00,bsc
+swamp-cake-eol,CAKE,PancakeSwap (Swamp),True,Other,2021-04-07 14:36:13+00:00,bsc
+swamp-swamp,SWAMP,Swamp,False,Other,2021-04-07 16:03:56+00:00,bsc
+auto-cake-eol,CAKE,PancakeSwap (Autofarm),True,Other,2021-02-12 15:34:17+00:00,bsc
+swamp-cake-bnb-eol,CAKE-BNB,PancakeSwap (Swamp),True,Other,2021-04-06 15:06:12+00:00,bsc
+bingo-bgo-busd,BGO-BUSD,PancakeSwap (Bingo),False,Other,2021-04-05 12:38:48+00:00,bsc
+bingo-sbgo-busd,sBGO-BUSD,PancakeSwap (Bingo),False,Other,2021-04-05 12:54:09+00:00,bsc
+ellipsis-3eps,BUSD/USDT/USDC,Ellipsis,False,Ellipsis,2021-03-27 13:25:06+00:00,bsc
+tndr-tndr-busd-eol,TNDR-BUSD,ThunderSwap,True,Other,2021-04-02 11:04:35+00:00,bsc
+tndr-tndr-bnb-eol,TNDR-BNB,ThunderSwap,True,Other,2021-04-02 11:22:16+00:00,bsc
+swamp-swamp-bnb,SWAMP-BNB,PancakeSwap,True,Other,2021-04-01 17:39:56+00:00,bsc
+swamp-swamp-busd,SWAMP-BUSD,PancakeSwap,True,Other,2021-04-01 17:54:17+00:00,bsc
+swirl-swirl-bnb,SWIRL-BNB,PancakeSwap (Swirl),False,Other,2021-03-31 11:36:05+00:00,bsc
+cake-dft-bnb,DFT-BNB,PancakeSwap,True,PancakeSwap,2021-03-30 13:49:09+00:00,bsc
+cake-swth-bnb,SWTH-BNB,PancakeSwap,True,PancakeSwap,2021-03-30 13:49:57+00:00,bsc
+zefi-zefi-bnb,ZEFI-BNB,PancakeSwap (ZCore),True,Other,2021-03-30 11:55:51+00:00,bsc
+zefi-zefi-busd,ZEFI-BUSD,PancakeSwap (ZCore),True,Other,2021-03-30 11:54:51+00:00,bsc
+hps-hps-bnb-eol,HPS-BNB,JulSwap (BillionHappiness),True,Other,2021-03-29 11:29:55+00:00,bsc
+ellipsis-eps-bnb,EPS-BNB,Ellipsis,False,Ellipsis,2021-03-27 07:06:08+00:00,bsc
+alpaca-salpaca-eol,sALPACA,Alpaca,True,Other,2021-03-25 21:04:43+00:00,bsc
+naut-naut-bnb,NAUT-BNB,ApeSwap,True,ApeSwap,2021-03-26 12:59:52+00:00,bsc
+cake-lto-bnb,LTO-BNB,PancakeSwap,True,PancakeSwap,2021-03-25 17:56:57+00:00,bsc
+cake-trade-bnb,TRADE-BNB,PancakeSwap,True,PancakeSwap,2021-03-25 17:55:54+00:00,bsc
+alpaca-alpaca-bnb,ALPACA-BNB,Alpaca,True,Other,2021-03-24 21:25:26+00:00,bsc
+space-space-bnb-eol,SPACE-BNB,PancakeSwap,True,PancakeSwap,2021-03-24 15:20:12+00:00,bsc
+space-space-busd-eol,SPACE-BUSD,PancakeSwap,True,PancakeSwap,2021-03-24 15:32:51+00:00,bsc
+cake-bdigg-btcb,bDIGG-BTCB,PancakeSwap,True,PancakeSwap,2021-03-23 16:29:26+00:00,bsc
+pumpy-pmp-bnb,PMP-BNB,PancakeSwap (Pumpy),True,Other,2021-03-22 11:52:54+00:00,bsc
+cake-bifi-bnb,BIFI-BNB,PancakeSwap,True,PancakeSwap,2021-03-17 06:02:13+00:00,bsc
+jul-twt-bnb,TWT-BNB,JulSwap,True,Other,2021-03-20 18:15:23+00:00,bsc
+venus-eth-eol,ETH,Venus,True,Venus,2020-12-17 02:45:10+00:00,bsc
+com-com-bnb-eol,COM-BNB,Complus,True,Other,2021-03-19 16:18:46+00:00,bsc
+cake-dusk-bnb,DUSK-BNB,PancakeSwap,True,PancakeSwap,2021-03-18 12:34:23+00:00,bsc
+cake-cos-bnb,COS-BNB,PancakeSwap,True,PancakeSwap,2021-03-18 12:35:05+00:00,bsc
+squirrel-nuts-bnb-eol,NUTS-BNB,PancakeSwap (Squirrel),True,Other,2021-03-17 12:38:10+00:00,bsc
+squirrel-nuts-eol,NUTS,Squirrel,True,Other,2021-03-17 12:59:23+00:00,bsc
+bakery-bat-bake-eol,BAT-BAKE,Bakery,True,Other,2021-03-16 13:24:00+00:00,bsc
+memefarm-ape-bnb,APE-BNB,PancakeSwap (MemeFarm),False,Other,2021-03-15 06:55:11+00:00,bsc
+memefarm-mfrm-bnb,MFRM-BNB,PancakeSwap (MemeFarm),False,Other,2021-03-15 07:03:20+00:00,bsc
+slime-slime-busd,SLME-BUSD,SlimeFinance,False,Other,2021-03-13 12:19:43+00:00,bsc
+slime-slime-bnb,SLME-BNB,SlimeFinance,False,Other,2021-03-13 12:01:01+00:00,bsc
+cakev2-alice-bnb,ALICE-BNB,PancakeSwap,False,PancakeSwap,2021-04-24 22:27:51+00:00,bsc
+cake-alice-bnb,ALICE-BNB,PancakeSwap,True,PancakeSwap,2021-03-15 05:10:29+00:00,bsc
+auto-beth-eth,BETH-ETH,PancakeSwap (Autofarm),True,Other,2021-03-06 11:20:24+00:00,bsc
+belt-belt-bnb,BELT-BNB,PancakeSwap (Belt),False,Belt,2021-03-11 18:00:35+00:00,bsc
+cake-belt-bnb,BELT-BNB,PancakeSwap,True,PancakeSwap,2021-03-10 10:02:27+00:00,bsc
+auto-busd-bnb,BUSD-BNB,PancakeSwap (Autofarm),True,Other,2021-03-08 13:04:53+00:00,bsc
+auto-btc-bnb,BTC-BNB,PancakeSwap (Autofarm),True,Other,2021-03-08 13:05:56+00:00,bsc
+venus-btcb-eol,BTCB,Venus,True,Venus,2020-12-17 02:44:40+00:00,bsc
+cake-dexe-busd,DEXE-BUSD,PancakeSwap,True,PancakeSwap,2021-03-08 09:18:32+00:00,bsc
+jul-bifi-bnb-eol,BIFI-BNB,JulSwap,True,Other,2021-03-03 15:32:34+00:00,bsc
+jul-juld-bnb-eol,JulD-BNB,JulSwap,True,Other,2021-03-05 14:28:19+00:00,bsc
+venus-ada-eol,ADA,Venus,True,Venus,2021-03-02 18:36:40+00:00,bsc
+cake-bel-bnb,BEL-BNB,PancakeSwap,True,PancakeSwap,2021-03-06 15:07:27+00:00,bsc
+cake-tpt-busd,TPT-BUSD,PancakeSwap,True,PancakeSwap,2021-03-06 15:06:03+00:00,bsc
+cake-watch-bnb,WATCH-BNB,PancakeSwap,True,PancakeSwap,2021-03-04 12:47:21+00:00,bsc
+cake-xmark-busd,XMARK-BUSD,PancakeSwap,True,PancakeSwap,2021-03-05 01:15:37+00:00,bsc
+soup-soup-bnb-eol,SOUP-BNB,PancakeSwap (Soup),True,Other,2021-03-04 09:14:16+00:00,bsc
+soup-soups-bnb-eol,SOUPS-BNB,PancakeSwap (Soup),True,Other,2021-03-04 10:20:24+00:00,bsc
+cake-bmxx-bnb,BMXX-BNB,PancakeSwap,True,PancakeSwap,2021-03-02 14:19:52+00:00,bsc
+1inch-1inch-bnb-eol,1INCH-BNB,1Inch,True,Other,2021-03-02 13:04:49+00:00,bsc
+cake-iotx-busd,IOTX-BUSD,PancakeSwap,True,PancakeSwap,2021-03-02 23:27:45+00:00,bsc
+cake-lina-busd,LINA-BUSD,PancakeSwap,True,PancakeSwap,2021-03-02 23:26:30+00:00,bsc
+cake-dai-busd,DAI-BUSD,PancakeSwap,True,PancakeSwap,2021-03-02 23:02:07+00:00,bsc
+sponge-steam-bnb-eol,STEAM-BNB,Sponge,True,Other,2021-02-27 18:47:54+00:00,bsc
+salt-salt-busd-eol,SALT-BUSD,SaltSwap,True,Other,2021-03-02 07:15:16+00:00,bsc
+salt-salt-bnb-eol,SALT-BNB,SaltSwap,True,Other,2021-03-02 08:44:40+00:00,bsc
+cake-sushi-eth,SUSHI-ETH,PancakeSwap,True,PancakeSwap,2021-02-26 16:08:05+00:00,bsc
+crow-crow-busd,CROW-BUSD,PancakeSwap (Crow),False,Other,2021-02-28 16:42:51+00:00,bsc
+crow-crow-bnb,CROW-BNB,PancakeSwap (Crow),False,Other,2021-02-28 16:27:03+00:00,bsc
+ramen-ramen-bnb,RAMEN-BNB,RamenSwap,False,Other,2021-02-24 12:55:11+00:00,bsc
+ramen-ramen-busd-eol,RAMEN-BUSD,RamenSwap,True,Other,2021-02-24 13:31:16+00:00,bsc
+cafe-brew-busd,BREW-BUSD,CafeSwap,True,Other,2021-02-23 07:05:26+00:00,bsc
+cafe-bifi-bnb,BIFI-BNB,CafeSwap,True,Other,2021-02-27 19:02:27+00:00,bsc
+cake-bry-bnb,BRY-BNB,PancakeSwap,True,PancakeSwap,2021-02-16 20:09:07+00:00,bsc
+cake-zee-bnb,ZEE-BNB,PancakeSwap,True,PancakeSwap,2021-02-16 18:19:27+00:00,bsc
+cake-dodo-bnb,DODO-BNB,PancakeSwap,True,PancakeSwap,2021-02-24 19:40:21+00:00,bsc
+cake-swingby-bnb,SWINGBY-BNB,PancakeSwap,True,PancakeSwap,2021-02-24 19:02:08+00:00,bsc
+kebab-usdt-busd,USDT-BUSD,Kebab,True,Kebab,2021-02-26 21:23:18+00:00,bsc
+kebab-eth-btcb,ETH-BTCB,Kebab,False,Kebab,2021-02-24 12:57:20+00:00,bsc
+monster-msc-busd,MSC-BUSD,PancakeSwap (Monster),True,Other,2021-02-03 11:58:03+00:00,bsc
+monster-msc-bnb,MSC-BNB,PancakeSwap (Monster),True,Other,2021-02-22 13:01:51+00:00,bsc
+cake-bts-busd-eol,BTS-BUSD,PancakeSwap (Bolt),True,Other,2021-02-16 00:25:49+00:00,bsc
+cake-btd-busd-eol,BTD-BUSD,PancakeSwap (Bolt),True,Other,2021-02-15 22:52:10+00:00,bsc
+auto-btc-eol,BTCB,Venus (Autofarm),True,Other,2021-02-18 14:39:37+00:00,bsc
+auto-eth-eol,ETH,Venus (Autofarm),True,Other,2021-02-18 14:40:31+00:00,bsc
+auto-busd-eol,BUSD,Venus (Autofarm),True,Other,2021-02-18 14:37:36+00:00,bsc
+auto-usdt-eol,USDT,Venus (Autofarm),True,Other,2021-02-18 14:41:35+00:00,bsc
+kebab-kebab-btc-eol,KEBAB-BTCB,Kebab,True,Kebab,2021-02-17 17:29:46+00:00,bsc
+cake-swgb-bnb,SWGB-BNB,PancakeSwap,True,PancakeSwap,2021-02-13 15:04:20+00:00,bsc
+cake-lit-bnb,LIT-BNB,PancakeSwap,True,PancakeSwap,2021-02-13 15:03:05+00:00,bsc
+kebab-bifi-busd,BIFI-BUSD,Kebab,False,Kebab,2021-02-13 00:27:08+00:00,bsc
+cake-ditto-bnb,DITTO-BNB,PancakeSwap,True,PancakeSwap,2021-02-10 17:35:44+00:00,bsc
+auto-cake-old-eol,CAKE,Venus (Autofarm),True,Other,2021-02-11 14:58:23+00:00,bsc
+auto-busd-old-eol,BUSD,Venus (Autofarm),True,Other,2021-02-11 14:53:17+00:00,bsc
+sponge-sponge-bnb-eol,SPG-BNB,Sponge,True,Other,2021-02-09 00:15:14+00:00,bsc
+sponge-soak-bnb-eol,SOAK-BNB,Sponge,True,Other,2021-02-09 00:05:32+00:00,bsc
+cake-sfp-bnb,SFP-BNB,PancakeSwap,True,PancakeSwap,2021-02-08 17:14:12+00:00,bsc
+nyacash-nyas-usdt,NYAS-USDT NYAN-LP,Nyanswop,True,Other,2021-02-07 15:00:35+00:00,bsc
+monster-mss-busd,MSS-BUSD,PancakeSwap (Monster),True,Other,2021-02-03 12:14:27+00:00,bsc
+jul-juld,JULD,JulSwap,True,Other,2021-02-05 17:15:32+00:00,bsc
+cake-bdo-bnb,BDO-BNB,PancakeSwap,True,PancakeSwap,2021-02-02 15:08:23+00:00,bsc
+kebab-kebab-eol,KEBAB,Kebab,True,Kebab,2021-01-27 15:11:57+00:00,bsc
+kebab-kebab-busd-eol,KEBAB-BUSD,Kebab,True,Kebab,2021-01-27 16:25:41+00:00,bsc
+kebab-kebab-bnb-eol,KEBAB-BNB,Kebab,True,Kebab,2021-01-27 16:33:38+00:00,bsc
+cake-egld-bnb,EGLD-BNB,PancakeSwap,True,PancakeSwap,2021-01-27 15:32:48+00:00,bsc
+cake-mamzn-ust,MAMZN-UST,PancakeSwap,True,PancakeSwap,2021-01-26 20:35:44+00:00,bsc
+cake-mgoogl-ust,MGOOGL-UST,PancakeSwap,True,PancakeSwap,2021-01-26 21:48:17+00:00,bsc
+cake-mnflx-ust,MNFLX-UST,PancakeSwap,True,PancakeSwap,2021-01-26 22:25:14+00:00,bsc
+cake-mtsla-ust,MTSLA-UST,PancakeSwap,True,PancakeSwap,2021-01-26 22:25:59+00:00,bsc
+cake-wsote-bnb,WSOTE-BNB,PancakeSwap,True,PancakeSwap,2021-01-22 14:57:57+00:00,bsc
+cake-front-bnb,FRONT-BNB,PancakeSwap,True,PancakeSwap,2021-01-22 14:45:06+00:00,bsc
+cake-btcst-bnb,BTCST-BNB,PancakeSwap,True,PancakeSwap,2021-01-22 14:31:15+00:00,bsc
+thugs-drugs-btri,DRUGS BTRI,Traphouse,True,Other,2021-01-18 20:03:53+00:00,bsc
+cake-ada-bnb,ADA-BNB,PancakeSwap,True,PancakeSwap,2021-01-17 14:36:17+00:00,bsc
+bakery-bake-busd-eol,BAKE-BUSD BLP,Bakery,True,Other,2020-12-04 05:43:34+00:00,bsc
+jetfuel-vapor-bnb-eol,VAPOR-BNB,PancakeSwap,True,Other,2021-01-16 07:04:43+00:00,bsc
+cake-bdo-bnb-sbdo,BDO-BNB (SBDO),PancakeSwap (bDollar),True,Other,2021-01-15 12:40:37+00:00,bsc
+cake-bdo-bnb-old,BDO-BNB,PancakeSwap (bDollar),True,Other,2021-01-10 02:55:00+00:00,bsc
+cake-sbdo-busd,SBDO-BUSD,PancakeSwap (bDollar),True,Other,2021-01-11 01:02:45+00:00,bsc
+cake-bdo-busd,BDO-BUSD,PancakeSwap (bDollar),True,Other,2021-01-11 00:45:33+00:00,bsc
+venus-beth-eol,BETH,Venus,True,Venus,2021-01-11 05:08:37+00:00,bsc
+venus-dai-eol,DAI,Venus,True,Venus,2021-01-10 13:42:36+00:00,bsc
+venus-fil-eol,FIL,Venus,True,Venus,2021-01-10 14:24:54+00:00,bsc
+cake-balbt-bnb,bALBT-BNB,PancakeSwap,True,PancakeSwap,2021-01-10 08:26:36+00:00,bsc
+bakery-btc-bnb-eol,BTC-BNB BLP,Bakery,True,Other,2021-01-08 10:41:01+00:00,bsc
+street-bhc-bnb,BHC-BNB TLP,Traphouse,True,Other,2021-01-04 15:05:42+00:00,bsc
+cake-reef-bnb,REEF-BNB,PancakeSwap,True,PancakeSwap,2021-01-04 15:30:30+00:00,bsc
+cake-nar-cake,NAR-CAKE,PancakeSwap,True,PancakeSwap,2021-01-04 18:04:01+00:00,bsc
+cake-nya-cake,NYA-CAKE,PancakeSwap,True,PancakeSwap,2021-01-04 18:05:22+00:00,bsc
+thugs-drugs-drugs,DRUGS v2,Traphouse,True,Other,2020-11-24 01:57:36+00:00,bsc
+thugs-drugs-bhc,DRUGS BHC,Traphouse,True,Other,2020-12-31 00:26:24+00:00,bsc
+thugs-drugs-jgn,DRUGS JGN,Traphouse,True,Other,2020-12-31 00:17:57+00:00,bsc
+jetfuel-fuel-bnb-ss-eol,FUEL-BNB TLP,Traphouse,True,Other,2020-12-28 03:35:21+00:00,bsc
+jetfuel-fuel-bnb-pcs-eol,FUEL-BNB,PancakeSwap,True,Other,2020-12-28 03:12:12+00:00,bsc
+jetfuel-bhc-bnb-eol,BHC-BNB,Traphouse,True,Other,2020-12-28 03:36:45+00:00,bsc
+jetfuel-eth-bnb-eol,ETH-BNB,PancakeSwap (Fuel),True,Other,2020-12-28 03:37:18+00:00,bsc
+jetfuel-cake-bnb-eol,CAKE-BNB,PancakeSwap (Fuel),True,Other,2020-12-28 03:37:45+00:00,bsc
+jetfuel-uni-bnb-eol,UNI-BNB,PancakeSwap (Fuel),True,Other,2020-12-28 03:38:15+00:00,bsc
+jetfuel-busd-bnb-eol,BUSD-BNB,PancakeSwap (Fuel),True,Other,2020-12-28 03:39:15+00:00,bsc
+jetfuel-usdt-bnb-eol,USDT-BNB,PancakeSwap (Fuel),True,Other,2020-12-28 03:39:42+00:00,bsc
+cake-smart-eol,CAKE SMART,PancakeSwap,True,PancakeSwap,2020-11-18 19:42:00+00:00,bsc
+venus-dot-eol,DOT,Venus,True,Venus,2020-12-26 19:12:01+00:00,bsc
+venus-link-eol,LINK,Venus,True,Venus,2020-12-26 19:12:48+00:00,bsc
+cake-atom-bnb,ATOM-BNB,PancakeSwap,True,PancakeSwap,2020-12-22 02:51:26+00:00,bsc
+cake-vai-busd,VAI-BUSD,PancakeSwap,True,PancakeSwap,2020-12-22 00:17:26+00:00,bsc
+cake-broobee-cake,BROOBEE-CAKE,PancakeSwap,True,PancakeSwap,2020-12-22 00:18:20+00:00,bsc
+venus-bnb,BNB,Venus,False,Venus,2020-12-15 19:23:21+00:00,bsc
+venus-wbnb,WBNB,Venus,False,Venus,2020-12-15 19:23:21+00:00,bsc
+venus-sxp-eol,SXP,Venus,True,Venus,2020-12-17 02:42:55+00:00,bsc
+venus-usdc-eol,USDC,Venus,True,Venus,2020-12-17 02:43:40+00:00,bsc
+venus-usdt-eol,USDT,Venus,True,Venus,2020-12-17 02:44:13+00:00,bsc
+venus-busd-eol,BUSD,Venus,True,Venus,2020-12-17 02:07:31+00:00,bsc
+venus-ltc-eol,LTC,Venus,True,Venus,2020-12-17 03:05:31+00:00,bsc
+venus-xrp-eol,XRP,Venus,True,Venus,2020-12-17 02:46:13+00:00,bsc
+cake-twt-bnb,TWT-BNB,PancakeSwap,True,PancakeSwap,2020-12-07 23:06:42+00:00,bsc
+cake-xvs-bnb,XVS-BNB,PancakeSwap,True,PancakeSwap,2020-12-07 23:07:39+00:00,bsc
+narwhal-gold-bnb-eol,GOLD-BNB NLP,Narwhal,True,Other,2020-12-08 16:31:37+00:00,bsc
+bakery-bake-eol,BAKE,Bakery,True,Other,2020-12-04 05:38:52+00:00,bsc
+bakery-bake-bnb-eol,BAKE-BNB BLP,Bakery,True,Other,2020-12-04 05:42:07+00:00,bsc
+street-bifi-bnb,BIFI-BNB TLP,Traphouse,True,Other,2020-11-26 20:46:36+00:00,bsc
+street-drugs-bnb,DRUGS-BNB v2,Traphouse,True,Other,2020-11-23 22:15:51+00:00,bsc
+street-thugs-bnb,THUGS-BNB v2,Traphouse,True,Other,2020-11-23 23:21:54+00:00,bsc
+street-cred-bnb,CRED-BNB,Traphouse,True,Other,2020-11-23 23:22:45+00:00,bsc
+street-busd-bnb,BUSD-BNB v2,Traphouse,True,Other,2020-11-23 23:24:27+00:00,bsc
+street-panacakelp-thugs-bnb,THUGS-BNB Pancake v2,Traphouse,True,Other,2020-11-24 04:30:25+00:00,bsc
+street-dai-bnb,DAI-BNB,Traphouse,True,Other,2020-11-23 23:30:27+00:00,bsc
+street-bliq-bnb,BLIQ-BNB,Traphouse,True,Other,2020-11-23 23:33:33+00:00,bsc
+street-drugs-bnb-v1,DRUGS-BNB v1,Please migrate to v2,True,Other,2020-11-18 00:51:04+00:00,bsc
+cake-cake-eol,CAKE,Please use Smart Cake,True,PancakeSwap,2020-11-06 23:16:51+00:00,bsc
+cake-twt,CAKE TWT v2,PancakeSwap,True,PancakeSwap,2020-11-11 15:22:25+00:00,bsc
+cake-hard,CAKE HARD,PancakeSwap,True,PancakeSwap,2020-11-10 21:17:01+00:00,bsc
+cake-cake-bnb-eol,CAKE-BNB,PancakeSwap,True,PancakeSwap,2020-11-07 16:57:24+00:00,bsc
+cake-busd-bnb,BUSD-BNB,PancakeSwap,True,PancakeSwap,2020-11-07 16:59:06+00:00,bsc
+cake-usdt-busd,USDT-BUSD,PancakeSwap,True,PancakeSwap,2020-11-07 17:00:36+00:00,bsc
+fortube-fil,FIL,ForTube,True,Other,2020-10-29 20:29:11+00:00,bsc
+fortube-busd,BUSD,ForTube,True,Other,2020-10-08 22:05:37+00:00,bsc
+fortube-dot,DOT,ForTube,True,Other,2020-10-08 22:18:43+00:00,bsc
+fortube-usdt,USDT,ForTube,True,Other,2020-10-08 22:16:58+00:00,bsc
+fortube-btcb,BTCB,ForTube,True,Other,2020-10-08 22:20:40+00:00,bsc
+fry-burger-v2,BURGER v2,Retired Vault,True,Other,2020-10-22 18:32:44+00:00,bsc
+cake-syrup-twt,CAKE TWT v1,Refunds available,True,PancakeSwap,2020-10-27 18:38:55+00:00,bsc
+fry-burger-v1,BURGER v1,Please migrate to v2,True,Other,2020-10-15 23:14:09+00:00,bsc
+beltv2-4belt,BUSD/USDT/USDC/DAI,Belt,True,Belt,2021-09-22 12:03:23+00:00,bsc
+cakev2-idia-busd,IDIA-BUSD,PancakeSwap,False,PancakeSwap,2021-12-22 23:18:47+00:00,bsc
+cakev2-xcv-busd,XCV-BUSD,PancakeSwap,False,PancakeSwap,2021-12-29 16:30:51+00:00,bsc
+celo-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-11-12 21:40:07+00:00,celo
+sushi-celo-celo-mobi,CELO-MOBI,Sushi,False,SushiSwap,2022-01-02 14:06:29+00:00,celo
+sushi-celo-weth-usdt,USDT-WETH,Sushi,False,SushiSwap,2022-01-02 14:05:54+00:00,celo
+sushi-celo-weth-daiv2,DAI-WETH,Sushi,False,SushiSwap,2022-01-02 14:07:09+00:00,celo
+sushi-celo-cusd-usdc,cUSD-USDC,Sushi,False,SushiSwap,2022-01-02 13:17:04+00:00,celo
+sushi-celo-wethv2-celo,CELO-WETH,Sushi,False,SushiSwap,2022-01-02 14:09:24+00:00,celo
+sushi-celo-wethv2-cusd,cUSD-WETH,Sushi,False,SushiSwap,2022-01-02 14:08:59+00:00,celo
+sushi-celo-cusd-ceurv2,cUSD-cEUR,Sushi,False,SushiSwap,2022-01-02 14:07:44+00:00,celo
+sushi-celo-celo-weth-eol,CELO-WETH,Sushi,True,SushiSwap,2021-10-25 13:24:33+00:00,celo
+sushi-celo-cusd-dai-eol,cUSD-DAI,Sushi,True,SushiSwap,2021-10-25 13:25:43+00:00,celo
+sushi-celo-ceur-weth-eol,cEUR-WETH,Sushi,True,SushiSwap,2021-10-25 13:26:38+00:00,celo
+sushi-celo-cusd-ceur-eol,cUSD-cEUR,Sushi,True,SushiSwap,2021-10-25 13:28:08+00:00,celo
+cronos-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-11-24 18:30:56+00:00,cronos
+vvs-vvs-cro,VVS-CRO,VVS,False,VVS,2021-11-16 06:47:08+00:00,cronos
+dark-dark-cro,DARK-CRO,MMF (DarkCrypto),False,Other,2022-02-15 10:42:04+00:00,cronos
+dark-sky-cro,SKY-CRO,MMF (DarkCrypto),False,Other,2022-02-15 10:42:04+00:00,cronos
+vvs-tonic-cro,TONIC-CRO,VVS,False,VVS,2022-01-07 10:43:39+00:00,cronos
+vvs-cro-btc,CRO-BTC,VVS,False,VVS,2021-11-16 06:44:42+00:00,cronos
+vvs-tonic-usdc,TONIC-USDC,VVS,False,VVS,2021-12-22 08:26:05+00:00,cronos
+liq-liq-cro,LIQ-CRO,CronaSwap (Liquidus),False,Liquidus,2021-12-22 07:45:32+00:00,cronos
+vvs-cro-atom,ATOM-CRO,VVS,False,VVS,2021-12-17 08:49:23+00:00,cronos
+vvs-cro-doge,DOGE-CRO,VVS,False,VVS,2021-12-14 10:04:04+00:00,cronos
+crona-wbtc-eth,WBTC-ETH,CronaSwap,False,CronaSwap,2021-12-13 19:56:51+00:00,cronos
+crona-usdc-eth,ETH-USDC,CronaSwap,False,CronaSwap,2021-12-10 09:39:10+00:00,cronos
+crona-wbtc-usdc,WBTC-USDC,CronaSwap,False,CronaSwap,2021-12-10 09:19:18+00:00,cronos
+vvs-cro-bifi-eol,BIFI-CRO,VVS,True,VVS,2021-12-06 09:27:35+00:00,cronos
+vvs-cro-dai,CRO-DAI,VVS,False,VVS,2021-11-29 08:05:03+00:00,cronos
+crona-crona-usdc,CRONA-USDC,CronaSwap,False,CronaSwap,2021-11-28 01:27:34+00:00,cronos
+crona-usdt-crona,CRONA-USDT,CronaSwap,False,CronaSwap,2021-11-28 01:38:49+00:00,cronos
+crona-usdc-dai,USDC-DAI,CronaSwap,False,CronaSwap,2021-11-28 01:48:40+00:00,cronos
+crona-busd-bnb-eol,BNB-BUSD,CronaSwap,True,CronaSwap,2021-11-28 01:09:43+00:00,cronos
+vvs-cro-usdt,CRO-USDT,VVS,False,VVS,2021-11-25 09:56:00+00:00,cronos
+vvs-cro-usdc,CRO-USDC,VVS,False,VVS,2021-11-23 08:37:27+00:00,cronos
+vvs-cro-shib,SHIB-CRO,VVS,False,VVS,2021-11-22 10:14:18+00:00,cronos
+vvs-vvs-usdt,VVS-USDT,VVS,False,VVS,2021-11-19 11:50:35+00:00,cronos
+vvs-usdt-usdc,USDT-USDC,VVS,False,VVS,2021-11-17 12:19:27+00:00,cronos
+vvs-vvs,VVS,VVS,False,VVS,2021-11-16 09:20:54+00:00,cronos
+vvs-vvs-usdc,VVS-USDC,VVS,False,VVS,2021-11-16 06:47:59+00:00,cronos
+vvs-cro-eth,CRO-ETH,VVS,False,VVS,2021-11-16 06:26:25+00:00,cronos
+crona-crona,CRONA,CronaSwap,False,CronaSwap,2021-11-17 16:34:49+00:00,cronos
+crona-cro-crona,CRONA-CRO,CronaSwap,False,CronaSwap,2021-11-17 08:37:40+00:00,cronos
+crona-cro-usdc,USDC-CRO,CronaSwap,False,CronaSwap,2021-11-17 10:54:30+00:00,cronos
+crona-cro-usdt,USDT-CRO,CronaSwap,False,CronaSwap,2021-11-17 11:17:58+00:00,cronos
+crona-cro-eth-eol,ETH-CRO,CronaSwap,True,CronaSwap,2021-11-17 11:50:38+00:00,cronos
+crona-wbtc-cro-eol,WBTC-CRO,CronaSwap,True,CronaSwap,2021-11-17 12:01:10+00:00,cronos
+crona-cro-dai-eol,DAI-CRO,CronaSwap,True,CronaSwap,2021-11-17 12:31:28+00:00,cronos
+crona-usdt-busd,BUSD-USDT,CronaSwap,False,CronaSwap,2021-11-17 12:55:04+00:00,cronos
+crona-usdt-matic-eol,MATIC-USDT,CronaSwap,True,CronaSwap,2021-11-17 13:28:04+00:00,cronos
+crona-usdt-ftm-eol,FTM-USDT,CronaSwap,True,CronaSwap,2021-11-17 15:21:40+00:00,cronos
+crona-usdt-usdc,USDC-USDT,CronaSwap,False,CronaSwap,2021-11-17 16:00:57+00:00,cronos
+fantom-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-06-01 19:15:35+00:00,fantom
+beefy-beFTM,beFTM,Beefy.Finance,False,Beefy.Finance,2022-03-01 19:22:07+00:00,fantom
+spirit-binspirit-spirit,binSPIRIT-SPIRIT,SpiritSwap,False,SpiritSwap,2022-02-03 16:52:43+00:00,fantom
+beefy-binspirit,binSPIRIT,Beefy.Finance,False,Beefy.Finance,2022-02-01 22:26:53+00:00,fantom
+based-based-tomb,BASED-TOMB,SpookySwap (Based),False,Other,2022-03-04 12:56:05+00:00,fantom
+based-bshare-ftm,BSHARE-FTM,SpookySwap (Based),False,Other,2022-03-04 12:56:05+00:00,fantom
+curve-ftm-geist,fUSDT/DAI/USDC,Curve,False,Curve,2021-10-22 07:36:57+00:00,fantom
+spirit-ftm-atlas,ATLAS-FTM,SpiritSwap,False,SpiritSwap,2022-03-03 10:47:11+00:00,fantom
+spirit-ftm-bifi,BIFI-FTM,SpiritSwap,False,SpiritSwap,2022-03-02 13:53:49+00:00,fantom
+wigo-wigo-ftm,WIGO-FTM,WigoSwap,False,WigoSwap,2022-02-27 09:45:22+00:00,fantom
+wigo-usdc-wigo,WIGO-USDC,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+wigo-solid-wigo,SOLID-WIGO,WigoSwap,False,WigoSwap,2022-02-27 22:38:22+00:00,fantom
+wigo-tomb-ftm,TOMB-FTM,WigoSwap,False,WigoSwap,2022-02-18 03:35:45+00:00,fantom
+wigo-beets-ftm,BEETS-FTM,WigoSwap,False,WigoSwap,2022-02-18 05:23:36+00:00,fantom
+wigo-geist-ftm,GEIST-FTM,WigoSwap,False,WigoSwap,2022-02-18 06:28:46+00:00,fantom
+wigo-treeb-ftm,TREEB-FTM,WigoSwap,False,WigoSwap,2022-02-18 06:26:52+00:00,fantom
+wigo-crv-ftm,CRV-FTM,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+wigo-dai-ftm,DAI-FTM,WigoSwap,False,WigoSwap,2022-02-18 06:34:23+00:00,fantom
+wigo-usdc-ftm,USDC-FTM,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+wigo-fusdt-ftm,fUSDT-FTM,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+wigo-eth-ftm,ETH-FTM,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+wigo-eth-btc,ETH-BTC,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+wigo-usdc-dai,USDC-DAI,WigoSwap,False,WigoSwap,2022-02-18 05:24:25+00:00,fantom
+wigo-usdc-fusdt,USDC-fUSDT,WigoSwap,False,WigoSwap,2022-02-18 06:44:52+00:00,fantom
+wigo-usdc-frax,FRAX-USDC,WigoSwap,False,WigoSwap,2022-02-27 07:43:20+00:00,fantom
+boo-kae-wftm,KAE-FTM,SpookySwap,False,SpookySwap,2022-02-26 14:42:32+00:00,fantom
+beets-beardhemian-brushsody,Beardhemian Brushsody,Beethoven X,False,Beethoven X,2022-02-14 15:44:36+00:00,fantom
+boo-ftm-multi,MULTI-FTM,SpookySwap,False,SpookySwap,2022-02-16 22:10:15+00:00,fantom
+spirit-usdc-dei,DEI-USDC,SpiritSwap,False,SpiritSwap,2022-02-16 17:58:16+00:00,fantom
+spirit-ftm-deus,DEUS-FTM,SpiritSwap,False,SpiritSwap,2022-02-16 17:58:16+00:00,fantom
+spirit-ftm-cre8r,CRE8R-FTM,SpiritSwap,False,SpiritSwap,2022-02-16 17:58:16+00:00,fantom
+beets-multichain-maxi,Multichain Maxi,Beethoven X,False,Beethoven X,2022-02-14 15:44:36+00:00,fantom
+beets-treeb-me-bro,Treeb Me Bro,Beethoven X,False,Beethoven X,2022-02-14 15:44:36+00:00,fantom
+ripae-pftm-ftm,pFTM-FTM,SpookySwap (Ripae),False,Ripae,2022-02-10 09:25:11+00:00,fantom
+ripae-pae-ftm,PAE-FTM,SpookySwap (Ripae),False,Ripae,2022-02-10 09:33:04+00:00,fantom
+boo-mst-wftm,MST-FTM,SpookySwap,False,SpookySwap,2022-02-14 04:33:03+00:00,fantom
+sushi-yfi-eth,YFI-ETH,Sushi,False,SushiSwap,2022-02-08 19:14:52+00:00,fantom
+spirit-ftm-dai,DAI-FTM,SpiritSwap,False,SpiritSwap,2022-02-08 17:22:28+00:00,fantom
+spirit-ftm-wshec,wsHEC-FTM,SpiritSwap,False,SpiritSwap,2022-02-08 16:23:35+00:00,fantom
+spirit-ftm-multi,MULTI-FTM,SpiritSwap,False,SpiritSwap,2022-02-08 16:35:19+00:00,fantom
+sushi-wftm-link,LINK-FTM,Sushi,False,SushiSwap,2022-02-02 11:24:44+00:00,fantom
+spirit-ftm-spell,SPELL-FTM,SpiritSwap,False,SpiritSwap,2022-02-06 17:57:17+00:00,fantom
+spirit-ftm-jewel,JEWEL-FTM,SpiritSwap,False,SpiritSwap,2022-02-06 18:16:06+00:00,fantom
+spirit-ftm-pills,PILLS-FTM,SpiritSwap,False,SpiritSwap,2022-02-07 15:33:36+00:00,fantom
+spirit-ftm-eth,ETH-FTM,SpiritSwap,False,SpiritSwap,2022-02-07 15:46:00+00:00,fantom
+boo-usdc-fs,FS-USDC,SpookySwap,False,SpookySwap,2022-02-07 22:56:16+00:00,fantom
+boo-font-ftm,FONT-FTM,SpookySwap,False,SpookySwap,2022-02-11 21:24:26+00:00,fantom
+spirit-ftm-frax,FRAX-FTM,SpiritSwap,False,SpiritSwap,2022-02-04 18:44:44+00:00,fantom
+spirit-ftm-mai,MAI-FTM,SpiritSwap,False,SpiritSwap,2022-02-04 19:44:51+00:00,fantom
+spirit-ftm-gohm,gOHM-FTM,SpiritSwap,False,SpiritSwap,2022-02-04 21:57:30+00:00,fantom
+2omb-2omb-2share,2OMB-2SHARE,SpookySwap (2omb),False,Other,2022-02-04 20:46:58+00:00,fantom
+spirit-ftm-spirit,SPIRIT-FTM,SpiritSwap,False,SpiritSwap,2022-02-01 20:32:10+00:00,fantom
+beets-demeters-degree,Demeters Degree,Beethoven X,False,Beethoven X,2022-02-03 00:58:25+00:00,fantom
+0xdao-xscream-eol,xSCREAM,0xDAO,True,Other,2022-01-31 07:07:07+00:00,fantom
+0xdao-xboo-eol,xBOO,0xDAO,True,Other,2022-01-25 08:37:08+00:00,fantom
+scream-ftm,FTM,Scream,False,Scream,2021-08-12 02:08:14+00:00,fantom
+0xdao-oxd-eol,OXD,0xDAO,True,Other,2022-01-25 10:00:56+00:00,fantom
+sushi-usdc-wftm,USDC-FTM,Sushi,False,SushiSwap,2022-01-23 13:31:43+00:00,fantom
+sushi-wftm-eth,ETH-FTM,Sushi,False,SushiSwap,2022-01-23 13:44:48+00:00,fantom
+sushi-fusdt-wftm,fUSDT-FTM,Sushi,False,SushiSwap,2022-01-23 13:55:43+00:00,fantom
+sushi-eth-dai,ETH-DAI,Sushi,False,SushiSwap,2022-01-23 14:02:30+00:00,fantom
+sushi-usdc-mim,MIM-USDC,Sushi,False,SushiSwap,2022-01-23 14:06:50+00:00,fantom
+sushi-btc-eth,ETH-BTC,Sushi,False,SushiSwap,2022-01-23 14:11:04+00:00,fantom
+sushi-wftm-sushi,SUSHI-FTM,Sushi,False,SushiSwap,2022-01-23 14:26:46+00:00,fantom
+0xdao-wftm-eol,FTM,0xDAO,True,Other,2022-01-22 21:35:14+00:00,fantom
+0xdao-usdc-eol,USDC,0xDAO,True,Other,2022-01-22 18:46:44+00:00,fantom
+0xdao-dai-eol,DAI,0xDAO,True,Other,2022-01-22 18:50:28+00:00,fantom
+0xdao-mim-eol,MIM,0xDAO,True,Other,2022-01-22 19:47:35+00:00,fantom
+0xdao-tomb-eol,TOMB,0xDAO,True,Other,2022-01-22 15:37:41+00:00,fantom
+0xdao-wbtc-eol,WBTC,0xDAO,True,Other,2022-01-22 18:17:49+00:00,fantom
+0xdao-weth-eol,ETH,0xDAO,True,Other,2022-01-22 14:15:48+00:00,fantom
+oxd-oxd-usdc-eol,OXD-USDC,SpookySwap (0xDAO),True,Other,2022-01-22 00:25:56+00:00,fantom
+beets-spooky-tempered-clavier,The Spooky-Tempered Clavier,Beethoven X,False,Beethoven X,2022-01-20 15:02:41+00:00,fantom
+boo-btc-eth,WBTC-ETH,SpookySwap,False,SpookySwap,2022-01-20 09:51:20+00:00,fantom
+boo-wftm-beets,BEETS-FTM,SpookySwap,False,SpookySwap,2022-01-19 23:13:37+00:00,fantom
+spirit-fusdt-usdc,fUSDT-USDC,SpiritSwap,False,SpiritSwap,2022-01-19 02:01:02+00:00,fantom
+spirit-frax-usdc,FRAX-USDC,SpiritSwap,False,SpiritSwap,2022-01-19 02:43:26+00:00,fantom
+spirit-mim-usdc,MIM-USDC,SpiritSwap,False,SpiritSwap,2022-01-19 02:46:23+00:00,fantom
+2omb-2omb-ftm,2OMB-FTM,SpookySwap (2omb),False,Other,2022-01-14 09:00:05+00:00,fantom
+2omb-2share-ftm,2SHARES-FTM,SpookySwap (2omb),False,Other,2022-01-14 09:25:42+00:00,fantom
+boo-wftm-brush,BRUSH-FTM,SpookySwap,False,SpookySwap,2022-01-16 00:07:42+00:00,fantom
+boo-kek-ftm,KEK-FTM,SpookySwap,False,SpookySwap,2022-01-14 05:52:57+00:00,fantom
+boo-inv-wftm,INV-FTM,SpookySwap,False,SpookySwap,2022-01-13 18:12:11+00:00,fantom
+beets-steady-beets-2,Steady Beets 2,Beethoven X,False,Beethoven X,2022-01-12 10:08:37+00:00,fantom
+beets-two-became-one,When Two Became One (Hundred),Beethoven X,False,Beethoven X,2022-01-05 19:21:24+00:00,fantom
+beets-dante-symphony,Dante Symphony,Beethoven X,False,Beethoven X,2022-01-12 11:56:04+00:00,fantom
+beets-ode-to-joy-eol,Ode To Joy,Beethoven X,True,Beethoven X,2022-01-12 12:19:31+00:00,fantom
+beets-wagmi-index,WAGMI Index,Beethoven X,False,Beethoven X,2022-01-12 13:00:05+00:00,fantom
+boo-hnd-wftm,HND-FTM,SpookySwap,False,SpookySwap,2022-01-07 16:23:51+00:00,fantom
+spartacadabra-lambda-crv,LAMBDA/DAI/USDC,Curve (Spartacadabra),False,Spartacadabra,2022-01-07 09:49:50+00:00,fantom
+spartacadabra-charm-usdc,CHARM-USDC,SpookySwap (Spartacadabra),False,Spartacadabra,2022-01-07 10:17:59+00:00,fantom
+beets-guqin-qi-2,Guqin Qi 2,Beethoven X,False,Beethoven X,2021-10-27 19:33:42+00:00,fantom
+boo-wftm-matic,MATIC-FTM,SpookySwap,False,SpookySwap,2021-12-31 17:55:10+00:00,fantom
+popsicle-ice-ftm,ICE-FTM,SushiSwap (Popsicle),False,Other,2021-12-29 08:37:40+00:00,fantom
+beets-variation-theme,Variations On A Theme By USD Circle,Beethoven X,False,Beethoven X,2021-12-27 18:19:18+00:00,fantom
+scream-spell,SPELL,Scream,False,Scream,2021-12-27 23:10:36+00:00,fantom
+spirit-dai-usdc,DAI-USDC,SpiritSwap,False,SpiritSwap,2021-12-21 07:07:48+00:00,fantom
+spirit-yfi-ftm-eol,YFI-FTM,SpiritSwap,True,SpiritSwap,2021-12-25 00:27:15+00:00,fantom
+geist-mim,MIM,Geist,False,Geist,2021-12-21 13:10:57+00:00,fantom
+beets-battle-bands,Battle Of The Bands,Beethoven X,False,Beethoven X,2021-12-20 16:48:10+00:00,fantom
+geist-crv,CRV,Geist,False,Geist,2021-12-17 10:41:10+00:00,fantom
+boo-wftm-avax,AVAX-FTM,SpookySwap,False,SpookySwap,2021-12-19 14:21:45+00:00,fantom
+boo-wftm-woo,WOO-FTM,SpookySwap,False,SpookySwap,2021-12-19 14:23:31+00:00,fantom
+boo-wftm-ooe,OOE-FTM,SpookySwap,False,SpookySwap,2021-12-13 19:21:25+00:00,fantom
+boo-wftm-wshec,wsHEC-FTM,SpookySwap,False,SpookySwap,2021-12-13 19:19:18+00:00,fantom
+boo-wftm-wsspa,wsSPA-FTM,SpookySwap,False,SpookySwap,2021-12-13 19:16:50+00:00,fantom
+boo-wftm-yoshi,YOSHI-FTM,SpookySwap,False,SpookySwap,2021-12-13 19:14:55+00:00,fantom
+beets-double-dollar-fugue,Double Dollar Fugue,Beethoven X,False,Beethoven X,2021-12-03 13:45:15+00:00,fantom
+beets-solana-sonata,Solana Sonata,Beethoven X,False,Beethoven X,2021-11-29 18:30:32+00:00,fantom
+scream-tusd,TUSD,Scream,False,Scream,2021-11-25 21:16:48+00:00,fantom
+beets-phantom-dai-opera,Phantom Dai Opera,Beethoven X,False,Beethoven X,2021-11-23 21:51:40+00:00,fantom
+boo-usdc-tusd,TUSD-USDC,SpookySwap,False,SpookySwap,2021-11-23 09:05:28+00:00,fantom
+boo-wftm-joe,JOE-FTM,SpookySwap,False,SpookySwap,2021-11-22 13:19:30+00:00,fantom
+spirit-spell-sspell-eol,sSPELL-SPELL,SpiritSwap,True,SpiritSwap,2021-11-17 20:13:13+00:00,fantom
+beets-baron-von-binance,Baron von Binance,Beethoven X,False,Beethoven X,2021-11-18 07:50:10+00:00,fantom
+boo-usdc-mai,USDC-MAI,SpookySwap,False,SpookySwap,2021-11-12 23:12:11+00:00,fantom
+geist-ftm,FTM,Geist,False,Geist,2021-11-05 12:24:41+00:00,fantom
+geist-wbtc,WBTC,Geist,False,Geist,2021-11-05 11:30:32+00:00,fantom
+geist-eth,ETH,Geist,False,Geist,2021-11-05 09:57:23+00:00,fantom
+geist-fusdt,fUSDT,Geist,False,Geist,2021-11-05 10:35:42+00:00,fantom
+geist-usdc,USDC,Geist,False,Geist,2021-11-05 15:38:12+00:00,fantom
+geist-dai-eol,DAI,Geist,True,Geist,2021-11-05 08:29:50+00:00,fantom
+beets-song-ice-fire,Song Of Ice And Fire,Beethoven X,False,Beethoven X,2021-11-04 10:15:55+00:00,fantom
+beets-tubular-bells,Tubular Bells,Beethoven X,False,Beethoven X,2021-11-04 09:57:18+00:00,fantom
+beets-late-quartet,Late Quartet,Beethoven X,False,Beethoven X,2021-10-31 17:43:06+00:00,fantom
+boo-wftm-dola,DOLA-FTM,SpookySwap,False,SpookySwap,2021-10-28 10:03:06+00:00,fantom
+boo-dola-inv-eol,DOLA-INV,SpookySwap,True,SpookySwap,2021-10-28 10:56:53+00:00,fantom
+scream-dola,DOLA,Scream,False,Scream,2021-10-28 21:00:39+00:00,fantom
+beets-fantom-conservatory,Fantom Conservatory Of Music,Beethoven X,False,Beethoven X,2021-10-27 21:14:48+00:00,fantom
+summit-summit-eol,SUMMIT,SummitDefi,True,Other,2021-10-27 12:10:10+00:00,fantom
+summit-summit-ftm-eol,SUMMIT-FTM,SpookySwap (SummitDefi),True,Other,2021-10-27 12:46:06+00:00,fantom
+beets-sound-of-moosic,Sound Of Moosic,Beethoven X,False,Beethoven X,2021-10-22 17:03:03+00:00,fantom
+pearzap-fpear-ftm-eol,PEAR-FTM,SpiritSwap (PearZap),True,Other,2021-10-22 06:38:23+00:00,fantom
+pearzap-fpear-usdc-eol,PEAR-USDC,SpiritSwap (PearZap),True,Other,2021-10-22 06:46:32+00:00,fantom
+beets-ftm-sonata,FTM Sonata,Beethoven X,False,Beethoven X,2021-10-22 15:41:32+00:00,fantom
+beets-dance-of-degens-eol,Dance Of The Degens,Beethoven X,True,Beethoven X,2021-10-22 16:30:35+00:00,fantom
+beets-magic-touch-daniele,The Magic Touch By Daniele,Beethoven X,False,Beethoven X,2021-10-22 16:53:07+00:00,fantom
+beets-classic-trio,Classic Trio,Beethoven X,False,Beethoven X,2021-10-22 13:14:40+00:00,fantom
+beets-e-major,E Major,Beethoven X,False,Beethoven X,2021-10-22 13:59:13+00:00,fantom
+beets-b-major,B Major,Beethoven X,False,Beethoven X,2021-10-22 15:00:10+00:00,fantom
+beets-ziggy-mim,Ziggy Stardust & Magic Internet Money,Beethoven X,False,Beethoven X,2021-10-22 15:22:51+00:00,fantom
+beets-fidelio-duetto,Fidelio Duetto,Beethoven X,False,Beethoven X,2021-10-21 09:49:36+00:00,fantom
+beets-symphony-nr-10-eol,Symphony Nr 10. Opus 138,Beethoven X,True,Beethoven X,2021-10-21 10:30:49+00:00,fantom
+beets-grand-orchestra,The Grand Orchestra,Beethoven X,False,Beethoven X,2021-10-20 14:35:57+00:00,fantom
+beets-fantom-of-opera,Fantom of the Opera,Beethoven X,False,Beethoven X,2021-10-21 08:34:40+00:00,fantom
+beets-steady-beets-eol,Steady Beets,Beethoven X,True,Beethoven X,2021-10-21 09:04:09+00:00,fantom
+scream-frax,FRAX,Scream,False,Scream,2021-10-17 19:59:17+00:00,fantom
+scream-mim,MIM,Scream,False,Scream,2021-10-17 06:53:58+00:00,fantom
+spirit-wmemo-mim,wMEMO-MIM,SpiritSwap,False,SpiritSwap,2021-10-15 15:45:17+00:00,fantom
+spell-ftm-mim-crv,MIM/USDC/fUSDT,Curve (MIM),False,MIM,2021-10-10 15:32:38+00:00,fantom
+geist-geist-ftm,GEIST-FTM,SpookySwap (Geist),False,Geist,2021-10-07 11:46:28+00:00,fantom
+boo-wftm-spell,SPELL-FTM,SpookySwap,False,SpookySwap,2021-10-13 09:41:32+00:00,fantom
+spirit-link-ftm,LINK-FTM,SpiritSwap,False,SpiritSwap,2021-10-04 08:35:26+00:00,fantom
+spirit-any-ftm-eol,ANY-FTM,SpiritSwap,True,SpiritSwap,2021-10-04 08:39:56+00:00,fantom
+curve-ftm-tricrypto,TriCrypto,Curve,False,Curve,2021-10-04 09:57:00+00:00,fantom
+sing-ftm-usdc-sing-eol,SING-USDC,SpookySwap (Singular),True,Other,2021-10-13 09:16:48+00:00,fantom
+spirit-ftm-usdc,USDC-FTM,SpiritSwap,False,SpiritSwap,2021-10-02 13:13:04+00:00,fantom
+spirit-fusdt-ftm-eol,fUSDT-FTM,SpiritSwap,False,SpiritSwap,2021-10-02 13:40:01+00:00,fantom
+spirit-ftm-mim-eol,MIM-FTM,SpiritSwap,True,SpiritSwap,2021-10-02 14:27:56+00:00,fantom
+spirit-crv-ftm,CRV-FTM,SpiritSwap,False,SpiritSwap,2021-10-02 18:33:28+00:00,fantom
+spirit-zoo-ftm-eol,ZOO-FTM,SpiritSwap,True,SpiritSwap,2021-10-02 20:20:54+00:00,fantom
+spirit-ftm-ice-eol,ICE-FTM,SpiritSwap,True,SpiritSwap,2021-10-02 20:12:41+00:00,fantom
+jetswap-fantom-eth-btc-eol,ETH-WBTC,JetSwap,True,JetSwap,2021-09-30 05:43:57+00:00,fantom
+jetswap-fantom-eth-usdc,ETH-USDC,JetSwap,False,JetSwap,2021-09-30 05:47:09+00:00,fantom
+jetswap-fantom-btc-usdc,WBTC-USDC,JetSwap,False,JetSwap,2021-09-30 05:48:37+00:00,fantom
+jetswap-fantom-fusdt-usdc,fUSDT-USDC,JetSwap,False,JetSwap,2021-09-30 05:50:07+00:00,fantom
+jetswap-fantom-fwings-ftm-eol,fWINGS-FTM,JetSwap,True,JetSwap,2021-09-29 09:05:30+00:00,fantom
+jetswap-fantom-fwings-usdc-eol,fWINGS-USDC,JetSwap,True,JetSwap,2021-09-29 09:10:51+00:00,fantom
+jetswap-fantom-fwings-eol,fWINGS,JetSwap,True,JetSwap,2021-09-29 10:29:49+00:00,fantom
+tomb-tshare-ftm,TSHARE-FTM,SpookySwap (Tomb),False,TombFinance,2021-06-14 09:21:12+00:00,fantom
+tomb-tomb-ftm,TOMB-FTM,SpookySwap (Tomb),False,TombFinance,2021-06-14 08:38:11+00:00,fantom
+spirit-ftm-just-eol,JUST-FTM,SpiritSwap,True,SpiritSwap,2021-10-04 10:10:10+00:00,fantom
+spirit-ftm-sushi-eol,SUSHI-FTM,SpiritSwap,False,SpiritSwap,2021-10-04 08:27:27+00:00,fantom
+spirit-fusdt-spell-eol,SPELL-fUSDT,SpiritSwap,True,SpiritSwap,2021-10-04 10:22:39+00:00,fantom
+boo-wftm-shade-eol,SHADE-FTM,SpookySwap,True,SpookySwap,2021-09-17 17:00:51+00:00,fantom
+boo-wftm-treeb,TREEB-FTM,SpookySwap,False,SpookySwap,2021-09-17 16:56:00+00:00,fantom
+scream-crv,CRV,Scream,False,Scream,2021-09-15 17:40:59+00:00,fantom
+scream-link,LINK,Scream,False,Scream,2021-09-15 17:25:29+00:00,fantom
+boo-boo,BOO,SpookySwap,False,SpookySwap,2021-05-14 13:22:54+00:00,fantom
+stakesteak-fusd-usdc-eol,fUSD-USDC sAMM,StakeSteak,True,Other,2021-09-11 10:49:15+00:00,fantom
+boo-steak-wftm-eol,STEAK-FTM,SpookySwap,True,SpookySwap,2021-09-07 22:58:19+00:00,fantom
+boo-wftm-foo,FOO-FTM,SpookySwap,False,SpookySwap,2021-09-07 22:37:28+00:00,fantom
+boo-ftm-scream-eol,SCREAM-FTM,SpookySwap,True,SpookySwap,2021-08-30 19:34:28+00:00,fantom
+boo-zoo-ftm-eol,ZOO-FTM,SpookySwap,True,SpookySwap,2021-08-29 13:22:23+00:00,fantom
+steakhouse-scream-ftm,SCREAM-FTM,SteakHouse,False,Other,2021-08-13 19:02:59+00:00,fantom
+scream-usdc,USDC,Scream,False,Scream,2021-08-10 20:35:57+00:00,fantom
+scream-wbtc,WBTC,Scream,False,Scream,2021-08-12 03:39:32+00:00,fantom
+scream-dai,DAI,Scream,False,Scream,2021-08-12 03:35:18+00:00,fantom
+scream-eth,ETH,Scream,False,Scream,2021-08-12 03:36:57+00:00,fantom
+scream-fusdt,fUSDT,Scream,False,Scream,2021-08-12 03:33:11+00:00,fantom
+boo-yfi-eth,YFI-ETH,SpookySwap,False,SpookySwap,2021-08-05 13:01:54+00:00,fantom
+curve-ftm-2pool,DAI/USDC,Curve,False,Curve,2021-07-22 12:37:57+00:00,fantom
+curve-ftm-fusdt-eol,fUSDT/DAI/USDC,Curve,True,Curve,2021-07-22 14:11:21+00:00,fantom
+curve-ftm-ren,WBTC/renBTC,Curve,False,Curve,2021-07-22 14:37:34+00:00,fantom
+boo-mim-ftm,MIM-FTM,SpookySwap,False,SpookySwap,2021-07-07 17:34:44+00:00,fantom
+boo-boo-ftm,BOO-FTM,SpookySwap,False,SpookySwap,2021-05-07 11:22:54+00:00,fantom
+boo-bifi-ftm,BIFI-FTM,SpookySwap,False,SpookySwap,2021-06-01 17:41:06+00:00,fantom
+boo-ftm-ice,ICE-FTM,SpookySwap,False,SpookySwap,2021-05-31 07:19:51+00:00,fantom
+boo-ftm-sushi,SUSHI-FTM,SpookySwap,False,SpookySwap,2021-05-31 07:35:24+00:00,fantom
+boo-ftm-usdc,USDC-FTM,SpookySwap,False,SpookySwap,2021-05-07 11:22:29+00:00,fantom
+boo-any-ftm,ANY-FTM,SpookySwap,False,SpookySwap,2021-05-27 13:52:19+00:00,fantom
+boo-dai-ftm,DAI-FTM,SpookySwap,False,SpookySwap,2021-05-27 13:52:47+00:00,fantom
+ester-est-ftm-eol,EST-FTM,SpiritSwap,True,Ester,2021-05-20 10:09:44+00:00,fantom
+ester-est-eol,EST,Ester,True,Ester,2021-05-20 11:09:05+00:00,fantom
+boo-woofy-ftm-eol,WOOFY-FTM,SpookySwap,True,SpookySwap,2021-05-17 15:41:27+00:00,fantom
+boo-bnb-ftm,BNB-FTM,SpookySwap,False,SpookySwap,2021-05-13 15:21:00+00:00,fantom
+froyo-3pool-eol,USDT/DAI/USDC,Froyo,True,Froyo,2021-05-10 08:04:20+00:00,fantom
+froyo-froyo-ftm-eol,FROYO-FTM,SushiSwap,True,Froyo,2021-05-10 06:02:05+00:00,fantom
+boo-link-ftm,LINK-FTM,SpookySwap,False,SpookySwap,2021-05-08 19:05:58+00:00,fantom
+boo-cover-ftm-eol,COVER-FTM,SpookySwap,True,SpookySwap,2021-05-08 19:05:33+00:00,fantom
+boo-cream-ftm-eol,CREAM-FTM,SpookySwap,True,SpookySwap,2021-05-08 19:05:10+00:00,fantom
+boo-snx-ftm-eol,SNX-FTM,SpookySwap,True,SpookySwap,2021-05-08 19:04:54+00:00,fantom
+boo-usdt-ftm,fUSDT-FTM,SpookySwap,False,SpookySwap,2021-05-08 19:01:23+00:00,fantom
+boo-btc-ftm,WBTC-FTM,SpookySwap,False,SpookySwap,2021-05-08 19:00:55+00:00,fantom
+boo-eth-ftm,ETH-FTM,SpookySwap,False,SpookySwap,2021-05-07 11:24:26+00:00,fantom
+boo-aave-ftm,AAVE-FTM,SpookySwap,False,SpookySwap,2021-05-07 11:23:53+00:00,fantom
+boo-crv-ftm,CRV-FTM,SpookySwap,False,SpookySwap,2021-05-07 11:23:27+00:00,fantom
+fuse-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2022-02-12 18:30:00+00:00,fuse
+voltage-wfuse-elon,ELON-FUSE,Voltage,False,Voltage,2022-02-11 18:20:05+00:00,fuse
+voltage-wfuse-usdc,USDC-FUSE,Voltage,False,Voltage,2022-01-05 19:01:05+00:00,fuse
+voltage-wfuse-ust,UST-FUSE,Voltage,False,Voltage,2022-02-02 14:04:10+00:00,fuse
+voltage-luna-ust,LUNA-UST,Voltage,False,Voltage,2022-02-02 16:37:30+00:00,fuse
+sushi-wfuse-usdc,FUSE-USDC,SushiSwap,False,SushiSwap,2022-01-29 19:42:00+00:00,fuse
+sushi-wfuse-weth,WETH-FUSE,SushiSwap,False,SushiSwap,2022-01-29 00:01:40+00:00,fuse
+fuse-fuse,FUSE,Beefy Delegator,False,Fuse,2022-01-11 13:45:45+00:00,fuse
+voltage-wfuse-weth,WETH-FUSE,Voltage,False,Voltage,2022-01-05 19:14:25+00:00,fuse
+voltage-wfuse-g$-eol,G$-FUSE,Voltage,True,Voltage,2022-01-05 19:32:00+00:00,fuse
+voltage-fusd-bnb,fUSD-BNB,Voltage,False,Voltage,2022-01-05 19:26:30+00:00,fuse
+voltage-wfuse-busd,BUSD-FUSE,Voltage,False,Voltage,2022-01-05 19:29:35+00:00,fuse
+voltage-wfuse-fusd,fUSD-FUSE,Voltage,False,Voltage,2022-01-05 19:21:00+00:00,fuse
+voltage-wbtc-weth,WETH-WBTC,Voltage,False,Voltage,2022-01-05 19:17:20+00:00,fuse
+one-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-11-11 15:23:18+00:00,harmony
+sushi-one-bifi-wone,BIFI-ONE,Sushi,False,SushiSwap,2022-01-03 14:04:05+00:00,harmony
+sushi-one-wone-1btc,1BTC-ONE,Sushi,False,SushiSwap,2022-01-03 14:01:30+00:00,harmony
+curve-harmony-tricrypto,TriCrypto,Curve,False,Curve,2021-11-30 06:40:07+00:00,harmony
+curve-harmony-3pool,DAI/USDC/USDT,Curve,False,Curve,2021-11-30 06:07:03+00:00,harmony
+sushi-one-1ygg-1eth,1YGG-1ETH,Sushi,False,SushiSwap,2021-09-10 13:07:18+00:00,harmony
+sushi-one-1eth-1aave,1AAVE-1ETH,Sushi,False,SushiSwap,2021-09-10 13:09:17+00:00,harmony
+sushi-one-1axs-1eth,1AXS-1ETH,Sushi,False,SushiSwap,2021-09-10 13:11:14+00:00,harmony
+sushi-one-1eth-1dai-eol,1DAI-1ETH,Sushi,True,SushiSwap,2021-09-10 13:57:26+00:00,harmony
+sushi-one-1usdt-1eth-eol,1USDT-1ETH,Sushi,True,SushiSwap,2021-09-10 14:00:25+00:00,harmony
+sushi-one-1eth-1frax,1FRAX-1ETH,Sushi,False,SushiSwap,2021-09-10 14:02:13+00:00,harmony
+sushi-one-ust-1eth,UST-1ETH,Sushi,False,SushiSwap,2021-09-10 14:05:33+00:00,harmony
+sushi-one-1wbtc-1eth,1WBTC-1ETH,Sushi,False,SushiSwap,2021-09-10 14:10:21+00:00,harmony
+sushi-one-1usdt-1usdc,1USDT-1USDC,Sushi,False,SushiSwap,2021-09-10 14:17:16+00:00,harmony
+sushi-one-1usdt-wone,1USDT-ONE,Sushi,False,SushiSwap,2021-09-10 14:21:13+00:00,harmony
+sushi-one-sushi-one-eol,SUSHI-ONE,Sushi,True,SushiSwap,2021-09-09 14:19:05+00:00,harmony
+sushi-one-busd-one,BUSD-ONE,Sushi,False,SushiSwap,2021-09-09 15:34:25+00:00,harmony
+sushi-one-bscbusd-busd,BUSD-bscBUSD,Sushi,False,SushiSwap,2021-09-09 16:28:53+00:00,harmony
+sushi-one-eth-one,1ETH-ONE,Sushi,False,SushiSwap,2021-09-09 16:31:57+00:00,harmony
+sushi-one-btc-one,1WBTC-ONE,Sushi,False,SushiSwap,2021-09-09 16:39:01+00:00,harmony
+sushi-one-usdc-one,1USDC-ONE,Sushi,False,SushiSwap,2021-09-09 16:41:23+00:00,harmony
+heco-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-05-20 17:55:45+00:00,heco
+lendhub-btc,HBTC,Lendhub,False,Lendhub,2021-06-09 18:49:19+00:00,heco
+lendhub-dot,HDOT,Lendhub,False,Lendhub,2021-06-09 19:54:28+00:00,heco
+lendhub-eth,ETH,Lendhub,False,Lendhub,2021-06-07 00:41:29+00:00,heco
+lendhub-lhb-wht,LHB-WHT,Lendhub,False,Lendhub,2021-06-07 18:39:27+00:00,heco
+lendhub-lhb-usdt,LHB-USDT,Lendhub,False,Lendhub,2021-06-07 19:27:33+00:00,heco
+mdex-mdx,MDX,Mdex,False,Mdex,2021-05-20 14:44:56+00:00,heco
+mdex-shib-usdt,SHIB-USDT,Mdex,False,Mdex,2021-05-17 15:02:03+00:00,heco
+mdex-bifi-usdt,BIFI-USDT,Mdex,False,Mdex,2021-05-13 12:26:01+00:00,heco
+hfi-hfi-ht-eol,HFI-HT,HFI,True,Other,2021-04-28 17:11:12+00:00,heco
+hfi-hfi-husd-eol,HFI-HUSD,HFI,True,Other,2021-04-28 17:11:36+00:00,heco
+lava-lava-eol,LAVA,Lavaswap,True,Other,2021-04-16 18:08:15+00:00,heco
+lava-lava-usdt-eol,LAVA-USDT,Lavaswap,True,Other,2021-04-14 18:48:50+00:00,heco
+lava-lava-wht-eol,LAVA-WHT,Lavaswap,True,Other,2021-04-14 18:38:35+00:00,heco
+mdex-hbtc-wht,HBTC-WHT,Mdex,False,Mdex,2021-03-08 19:43:02+00:00,heco
+mdex-eth-wht,ETH-WHT,Mdex,False,Mdex,2021-03-08 19:45:41+00:00,heco
+mdex-husd-usdt,HUSD-USDT,Mdex,False,Mdex,2021-02-19 18:52:55+00:00,heco
+mdex-hltc-usdt,HLTC-USDT,Mdex,False,Mdex,2021-02-19 19:05:16+00:00,heco
+mdex-hbch-usdt,HBCH-USDT,Mdex,False,Mdex,2021-02-19 19:12:49+00:00,heco
+mdex-hdot-usdt,HDOT-USDT,Mdex,False,Mdex,2021-02-19 20:02:28+00:00,heco
+mdex-hfil-usdt,HFIL-USDT,Mdex,False,Mdex,2021-02-20 23:12:29+00:00,heco
+mdex-hpt-usdt,HPT-USDT,Mdex,False,Mdex,2021-03-08 17:26:05+00:00,heco
+mdex-lhb-usdt,LHB-USDT,Mdex,False,Mdex,2021-03-08 17:27:08+00:00,heco
+mdex-aave-usdt,AAVE-USDT,Mdex,False,Mdex,2021-03-08 17:27:53+00:00,heco
+mdex-snx-usdt,SNX-USDT,Mdex,False,Mdex,2021-03-08 17:28:53+00:00,heco
+mdex-link-usdt,LINK-USDT,Mdex,False,Mdex,2021-03-08 19:25:44+00:00,heco
+mdex-bal-usdt,BAL-USDT,Mdex,False,Mdex,2021-03-08 19:24:47+00:00,heco
+mdex-yfi-usdt,YFI-USDT,Mdex,False,Mdex,2021-03-08 20:28:29+00:00,heco
+mdex-uni-usdt,UNI-USDT,Mdex,False,Mdex,2021-03-08 18:11:20+00:00,heco
+mdex-mdx-usdt,MDX-USDT,Mdex,False,Mdex,2021-02-15 18:16:25+00:00,heco
+mdex-mdx-wht,MDX-WHT,Mdex,False,Mdex,2021-02-15 18:19:04+00:00,heco
+mdex-wht-usdt,WHT-USDT,Mdex,False,Mdex,2021-02-15 18:22:22+00:00,heco
+mdex-hbtc-usdt,HBTC-USDT,Mdex,False,Mdex,2021-02-15 18:27:49+00:00,heco
+mdex-eth-usdt,ETH-USDT,Mdex,False,Mdex,2021-02-15 18:28:25+00:00,heco
+metis-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2022-01-19 13:57:26+00:00,metis
+netswap-wbtc-metis,WBTC-METIS,Netswap,False,Netswap,2022-02-22 12:45:03+00:00,metis
+netswap-wbtc-m.usdt,WBTC-m.USDT,Netswap,False,Netswap,2022-02-22 13:20:38+00:00,metis
+tethys-wbtc-metis,WBTC-METIS,Tethys,False,Tethys,2022-02-22 10:39:56+00:00,metis
+tethys-m.usdc-m.usdt,m.USDC-m.USDT,Tethys,False,Tethys,2022-02-14 20:39:33+00:00,metis
+tethys-tethys-metis,TETHYS-METIS,Tethys,False,Tethys,2022-01-19 20:17:08+00:00,metis
+tethys-m.usdt-metis,m.USDT-METIS,Tethys,False,Tethys,2022-01-19 20:20:39+00:00,metis
+tethys-metis-m.usdc,m.USDC-METIS,Tethys,False,Tethys,2022-01-19 20:24:06+00:00,metis
+tethys-weth-metis,WETH-METIS,Tethys,False,Tethys,2022-01-19 20:27:36+00:00,metis
+netswap-nett-m.usdt,m.USDT-NETT,Netswap,False,Netswap,2022-01-16 18:07:05+00:00,metis
+netswap-nett-metis,METIS-NETT,Netswap,False,Netswap,2022-01-16 19:53:00+00:00,metis
+netswap-nett-m.usdc,m.USDC-NETT,Netswap,False,Netswap,2022-01-16 20:09:48+00:00,metis
+netswap-bnb-nett,BNB-NETT,Netswap,False,Netswap,2022-01-16 20:15:44+00:00,metis
+netswap-weth-nett,WETH-NETT,Netswap,False,Netswap,2022-01-16 20:11:53+00:00,metis
+netswap-weth-metis,WETH-METIS,Netswap,False,Netswap,2022-01-16 20:20:50+00:00,metis
+netswap-m.usdt-metis,m.USDT-METIS,Netswap,False,Netswap,2022-01-16 20:30:41+00:00,metis
+netswap-metis-m.usdc,m.USDC-METIS,Netswap,False,Netswap,2022-01-16 20:34:37+00:00,metis
+netswap-weth-m.usdt,m.USDT-WETH,Netswap,False,Netswap,2022-01-16 20:38:15+00:00,metis
+netswap-weth-m.usdc,m.USDC-WETH,Netswap,False,Netswap,2022-01-16 20:42:57+00:00,metis
+netswap-m.usdt-m.usdc,m.USDC-m.USDT,Netswap,False,Netswap,2022-01-16 20:45:37+00:00,metis
+moonbeam-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2022-02-12 21:18:12+00:00,moonbeam
+solarflare-ust-wglmr,UST-GLMR,Solarflare,False,Solarflare,2022-03-04 18:15:30+00:00,moonbeam
+solarflare-luna-flare,LUNA-FLARE,Solarflare,False,Solarflare,2022-03-04 18:15:30+00:00,moonbeam
+solarflare-wglmr-flare,FLARE-GLMR,Solarflare,False,Solarflare,2022-03-04 18:15:30+00:00,moonbeam
+solarflare-usdc-wglmr,USDC-GLMR,Solarflare,False,Solarflare,2022-03-04 18:15:30+00:00,moonbeam
+beamswap-bifi-wglmr,BIFI-GLMR,Beamswap,False,Beamswap,2022-02-12 22:13:24+00:00,moonbeam
+beamswap-usdc-ftm,FTM-USDC,Beamswap,False,Beamswap,2022-02-12 22:10:24+00:00,moonbeam
+beamswap-usdc-wglmr,USDC-GLMR,Beamswap,False,Beamswap,2022-02-11 16:48:42+00:00,moonbeam
+beamswap-dai-usdc,USDC-DAI,Beamswap,False,Beamswap,2022-02-11 17:00:24+00:00,moonbeam
+beamswap-wglmr-glint,GLINT-GLMR,Beamswap,False,Beamswap,2022-02-11 17:05:00+00:00,moonbeam
+beamswap-busd-bnb,BUSD-BNB,Beamswap,False,Beamswap,2022-02-11 17:14:06+00:00,moonbeam
+beamswap-usdc-busd,USDC-BUSD,Beamswap,False,Beamswap,2022-02-11 17:08:18+00:00,moonbeam
+beamswap-usdc-eth,USDC-ETH,Beamswap,False,Beamswap,2022-02-11 17:17:12+00:00,moonbeam
+beamswap-usdc-usdt,USDC-USDT,Beamswap,False,Beamswap,2022-02-11 17:20:00+00:00,moonbeam
+movr-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-11-11 13:40:42+00:00,moonriver
+finn-usdc.m-usdc,USDC.m-USDC,Huckleberry,False,Huckleberry,2022-02-16 17:06:06+00:00,moonriver
+finn-finn-xcrmrk,xcRMRK-FINN,Huckleberry,False,Huckleberry,2022-01-28 17:42:36+00:00,moonriver
+finn-finn-xcksm,xcKSM-FINN,Huckleberry,False,Huckleberry,2022-01-28 17:46:00+00:00,moonriver
+finn-usdc.m-wmovr,USDC.m-MOVR,Huckleberry,False,Huckleberry,2022-01-28 17:58:48+00:00,moonriver
+sushi-mr-mim-wmovr-eol,MIM-WMOVR,Sushi,True,SushiSwap,2021-12-16 19:32:30+00:00,moonriver
+sushi-mr-frax-usdc,FRAX-USDC,Sushi,False,SushiSwap,2021-12-16 20:56:24+00:00,moonriver
+sushi-mr-eth-wmovr,ETH-WMOVR,Sushi,False,SushiSwap,2021-12-16 21:24:36+00:00,moonriver
+sushi-mr-usdt-usdc,USDT-USDC,Sushi,False,SushiSwap,2021-12-16 21:41:54+00:00,moonriver
+sushi-mr-eth-bnb-eol,ETH-BNB.bsc,Sushi,True,SushiSwap,2021-12-22 02:46:48+00:00,moonriver
+sushi-mr-eth-wbtc-eol,ETH-WBTC,Sushi,True,SushiSwap,2021-12-22 03:11:18+00:00,moonriver
+sushi-mr-eth-dai-eol,ETH-DAI,Sushi,True,SushiSwap,2021-12-22 03:25:48+00:00,moonriver
+solarbeam-mim-wmovr,MIM-MOVR,SolarBeam,False,SolarBeam,2021-12-14 09:20:00+00:00,moonriver
+solarbeam-frax-rome-eol,ROME-FRAX,SolarBeam,True,SolarBeam,2021-12-10 14:18:54+00:00,moonriver
+solarbeam-wmovr-mai,MAI-MOVR,SolarBeam,False,SolarBeam,2021-12-10 16:11:24+00:00,moonriver
+solarbeam-frax-wmovr-2,FRAX-MOVR,SolarBeam,False,SolarBeam,2021-11-19 21:44:42+00:00,moonriver
+finn-wmovr-finn,FINN-MOVR,Huckleberry,False,Huckleberry,2021-11-23 19:49:54+00:00,moonriver
+finn-finn-eol,FINN,Huckleberry,True,Huckleberry,2021-11-27 23:51:54+00:00,moonriver
+finn-wmovr-usdt,MOVR-USDT,Huckleberry,False,Huckleberry,2021-11-26 11:47:06+00:00,moonriver
+finn-eth-wmovr,ETH-MOVR,Huckleberry,False,Huckleberry,2021-11-26 11:12:48+00:00,moonriver
+finn-wbtc-wmovr-eol,WBTC-MOVR,Huckleberry,True,Huckleberry,2021-11-27 20:58:00+00:00,moonriver
+finn-usdc-usdt,USDC-USDT,Huckleberry,False,Huckleberry,2021-11-26 11:59:12+00:00,moonriver
+finn-wan-wmovr-eol,WAN-MOVR,Huckleberry,True,Huckleberry,2021-11-26 10:02:42+00:00,moonriver
+finn-eth-finn-eol,ETH-FINN,Huckleberry,True,Huckleberry,2021-11-27 22:25:00+00:00,moonriver
+finn-wbtc-finn-eol,WBTC-FINN,Huckleberry,True,Huckleberry,2021-11-27 22:08:18+00:00,moonriver
+finn-finn-usdt-eol,FINN-USDT,Huckleberry,True,Huckleberry,2021-11-27 21:48:48+00:00,moonriver
+finn-finn-avax-eol,AVAX-FINN,Huckleberry,True,Huckleberry,2021-11-27 21:35:06+00:00,moonriver
+finn-finn-ftm-eol,FTM-FINN,Huckleberry,True,Huckleberry,2021-11-27 22:59:24+00:00,moonriver
+finn-finn-bnb-eol,BNB-FINN,Huckleberry,True,Huckleberry,2021-11-27 23:22:18+00:00,moonriver
+finn-finn-xrp-eol,XRP-FINN,Huckleberry,True,Huckleberry,2021-11-27 21:20:18+00:00,moonriver
+finn-wan-finn-eol,WAN-FINN,Huckleberry,True,Huckleberry,2021-11-27 22:34:54+00:00,moonriver
+finn-finn-doge-eol,DOGE-FINN,Huckleberry,True,Huckleberry,2021-11-27 22:46:42+00:00,moonriver
+finn-usdc-finn,FINN-USDC,Huckleberry,False,Huckleberry,2021-11-23 20:15:36+00:00,moonriver
+finn-dot-finn,FINN-DOT,Huckleberry,False,Huckleberry,2021-11-23 20:34:36+00:00,moonriver
+solarbeam-wbtc-wmovr,WBTC-MOVR,SolarBeam,False,SolarBeam,2021-11-19 20:35:48+00:00,moonriver
+solarbeam-eth-wmovr,ETH-MOVR,SolarBeam,False,SolarBeam,2021-11-19 20:55:12+00:00,moonriver
+solarbeam-bnb-wmovr,BNB-MOVR,SolarBeam,False,SolarBeam,2021-11-23 21:03:00+00:00,moonriver
+solarbeam-solar-eol,SOLAR,SolarBeam,True,SolarBeam,2021-11-03 12:23:42+00:00,moonriver
+solarbeam-solar-wmovr,SOLAR-MOVR,SolarBeam,False,SolarBeam,2021-11-01 16:58:30+00:00,moonriver
+solarbeam-solar-usdc,SOLAR-USDC,SolarBeam,False,SolarBeam,2021-11-01 18:31:30+00:00,moonriver
+solarbeam-wmovr-usdc,MOVR-USDC,SolarBeam,False,SolarBeam,2021-11-01 18:06:30+00:00,moonriver
+solarbeam-dai-usdc,DAI-USDC,SolarBeam,False,SolarBeam,2021-11-01 18:55:36+00:00,moonriver
+solarbeam-busd-usdc,BUSD-USDC,SolarBeam,False,SolarBeam,2021-11-01 19:13:30+00:00,moonriver
+solarbeam-eth-usdc,ETH-USDC,SolarBeam,False,SolarBeam,2021-11-01 19:23:54+00:00,moonriver
+solarbeam-bnb-busd,BNB-BUSD,SolarBeam,False,SolarBeam,2021-11-01 20:45:06+00:00,moonriver
+solarbeam-wbtc-usdc,WBTC-USDC,SolarBeam,False,SolarBeam,2021-11-01 20:59:19+00:00,moonriver
+solarbeam-usdt-usdc,USDT-USDC,SolarBeam,False,SolarBeam,2021-11-01 21:18:06+00:00,moonriver
+solarbeam-mim-usdc,MIM-USDC,SolarBeam,False,SolarBeam,2021-11-01 22:57:54+00:00,moonriver
+solarbeam-matic-wmovr-eol,MATIC-MOVR,SolarBeam,True,SolarBeam,2021-11-01 21:36:54+00:00,moonriver
+solarbeam-avax-wmovr,AVAX-MOVR,SolarBeam,False,SolarBeam,2021-11-01 21:48:36+00:00,moonriver
+solarbeam-wmovr-ftm,FTM-MOVR,SolarBeam,False,SolarBeam,2021-11-01 22:34:06+00:00,moonriver
+solarbeam-wmovr-rib-eol,RIB-MOVR,SolarBeam,True,SolarBeam,2021-11-01 17:50:06+00:00,moonriver
+solarbeam-wmovr-relay-eol,RELAY-MOVR,SolarBeam,True,SolarBeam,2021-11-01 21:59:06+00:00,moonriver
+solarbeam-pets-wmovr-eol,PETS-MOVR,SolarBeam,True,SolarBeam,2021-11-01 23:22:30+00:00,moonriver
+solarbeam-solar-rib-eol,RIB-SOLAR,SolarBeam,True,SolarBeam,2021-11-01 17:30:54+00:00,moonriver
+polygon-bifi-maxi,BIFI Maxi,Beefy.Finance,False,Beefy.Finance,2021-05-19 19:01:09+00:00,polygon
+sushi-weth-sx,ETH-SX SLP,SushiSwap,False,SushiSwap,2021-10-19 06:40:58+00:00,polygon
+sushi-jrt-eth,JRT-ETH SLP,SushiSwap,False,SushiSwap,2021-10-19 06:40:58+00:00,polygon
+quick-eth-cxeth,ETH-cxETH,QuickSwap,False,QuickSwap,2022-02-26 18:12:04+00:00,polygon
+quick-cxada-cxeth,cxADA-cxETH,QuickSwap,False,QuickSwap,2022-02-27 13:16:01+00:00,polygon
+quick-cxdoge-cxeth,cxDOGE-cxETH,QuickSwap,False,QuickSwap,2022-02-27 17:24:30+00:00,polygon
+quick-kiro-matic,KIRO-MATIC,QuickSwap,False,QuickSwap,2022-01-12 15:14:47+00:00,polygon
+quick-genesis-quick,GENESIS-QUICK,QuickSwap,False,QuickSwap,2022-02-17 09:56:01+00:00,polygon
+quick-bico-eth,BICO-ETH,QuickSwap,False,QuickSwap,2022-02-17 09:56:01+00:00,polygon
+quick-fodl-matic,FODL-MATIC,QuickSwap,False,QuickSwap,2022-02-07 12:59:31+00:00,polygon
+quick-quick-tel,QUICK-TEL,QuickSwap,False,QuickSwap,2022-02-07 13:07:35+00:00,polygon
+quick-bnb-usdc,BNB-USDC,QuickSwap,False,QuickSwap,2022-02-07 12:48:51+00:00,polygon
+quick-book-matic,BOOK-MATIC,QuickSwap,False,QuickSwap,2022-02-07 12:53:27+00:00,polygon
+sushi-eth-mana,ETH-MANA,SushiSwap,False,SushiSwap,2022-02-01 22:49:12+00:00,polygon
+quick-sand-matic-eol,SAND-MATIC,QuickSwap,True,QuickSwap,2022-01-24 08:07:30+00:00,polygon
+popsicle-ice-eth,ICE-ETH,SushiSwap (Popsicle),False,Popsicle,2022-01-19 22:12:40+00:00,polygon
+jarvis-2cad,jCAD-CADC,Curve (Jarvis),False,Other,2022-01-20 10:11:11+00:00,polygon
+quick-ustw-matic,USTw-MATIC,QuickSwap,False,QuickSwap,2022-01-11 21:49:34+00:00,polygon
+quick-psp-matic,PSP-MATIC,QuickSwap,False,QuickSwap,2022-01-10 21:08:56+00:00,polygon
+quick-gns-dai,GNS-DAI,QuickSwap,False,QuickSwap,2022-01-09 20:49:20+00:00,polygon
+jarvis-2jpy,jJPY-JPYC,Curve (Jarvis),False,Other,2022-01-02 17:23:38+00:00,polygon
+jarvis-5eur,agEUR-4EUR,Curve (Jarvis),False,Other,2021-12-28 11:35:48+00:00,polygon
+quick-tomb-mimatic-eol,TOMB-MAI,QuickSwap,True,QuickSwap,2021-12-23 17:45:02+00:00,polygon
+quick-hbar[0x]-mimatic-eol,HBAR-MAI,QuickSwap,True,QuickSwap,2021-12-23 17:47:12+00:00,polygon
+quick-mimatic-clam-eol,CLAM-MAI,QuickSwap,True,QuickSwap,2021-12-23 17:41:04+00:00,polygon
+sushi-bct-klima,BCT-KLIMA SLP,SushiSwap,False,SushiSwap,2021-12-22 01:24:56+00:00,polygon
+sushi-usdc-bct,BCT-USDC SLP,SushiSwap,False,SushiSwap,2021-12-22 01:44:22+00:00,polygon
+sushi-eth-gohm,gOHM-ETH SLP,SushiSwap,False,SushiSwap,2021-12-17 13:23:18+00:00,polygon
+sushi-usdc-tusd,TUSD-USDC SLP,SushiSwap,False,SushiSwap,2021-12-12 19:25:18+00:00,polygon
+sushi-eth2x-eth,ETH2x-ETH SLP,SushiSwap,False,SushiSwap,2021-12-16 21:21:34+00:00,polygon
+sushi-fxs-frax,FXS-FRAX SLP,SushiSwap,False,SushiSwap,2021-12-16 21:59:32+00:00,polygon
+jarvis-4eur,jEUR/PAR/EURS/EURt,Curve (Jarvis),False,Other,2021-12-13 17:55:13+00:00,polygon
+curve-poly-eurt,EURt/DAI/USDC/USDT,Curve,False,Curve,2021-11-24 10:52:34+00:00,polygon
+kyber-usdc-jeur,jEUR-USDC,Kyber (Jarvis),False,Kyber,2021-10-11 12:56:42+00:00,polygon
+curve-am3crv,DAI/USDC/USDT,Curve,False,Curve,2021-05-25 14:23:38+00:00,polygon
+quick-matic-wcro,WCRO-MATIC,QuickSwap,False,QuickSwap,2021-11-28 11:37:48+00:00,polygon
+quick-matic-mana,MANA-MATIC,QuickSwap,False,QuickSwap,2021-11-28 12:13:54+00:00,polygon
+quick-shib-matic-eol,SHIB-MATIC,QuickSwap,True,QuickSwap,2021-10-25 13:01:41+00:00,polygon
+quick-dpi-eth-eol,DPI-ETH,QuickSwap,True,QuickSwap,2021-10-25 12:59:21+00:00,polygon
+quick-ftm-matic,FTM-MATIC,QuickSwap,False,QuickSwap,2021-10-25 12:49:25+00:00,polygon
+quick-quick,QUICK,QuickSwap (DragonLair),False,QuickSwap,2021-09-01 14:08:04+00:00,polygon
+sushi-usdc-bifi,BIFI-USDC SLP,SushiSwap,False,SushiSwap,2021-06-17 16:59:23+00:00,polygon
+ape-wmatic-crystl-eol,CRYSTL-WMATIC,ApeSwap,True,ApeSwap,2021-10-12 16:24:10+00:00,polygon
+kyber-usdc-jgbp,jGBP-USDC,Kyber (Jarvis),False,Kyber,2021-10-12 12:07:23+00:00,polygon
+kyber-usdc-jchf,jCHF-USDC,Kyber (Jarvis),False,Kyber,2021-10-12 12:36:13+00:00,polygon
+curve-poly-ren,WBTC/renBTC,Curve,False,Curve,2021-07-01 10:54:53+00:00,polygon
+polysage-usdc-sage-eol,SAGE-USDC,Quickswap (PolySage),True,Other,2021-10-09 19:46:39+00:00,polygon
+polysage-wmatic-sage-eol,SAGE-MATIC,Quickswap (PolySage),True,Other,2021-10-09 19:42:13+00:00,polygon
+cafe-pbrew-matic-eol,pBREW-MATIC,CafeSwap,True,Other,2021-10-08 12:12:37+00:00,polygon
+cafe-pbrew-usdc-eol,pBREW-USDC,CafeSwap,True,Other,2021-10-08 12:17:31+00:00,polygon
+sing-usdc-sing-eol,SING-USDC,ApeSwap (Singular),True,Other,2021-10-07 14:04:22+00:00,polygon
+ape-banana-matic,BANANA-MATIC ALP,ApeSwap,False,ApeSwap,2021-06-22 05:36:31+00:00,polygon
+curve-poly-atricrypto3,aTriCrypto3,Curve,False,Curve,2021-08-27 06:28:53+00:00,polygon
+sushi-fox-eth-eol,FOX-ETH SLP,SushiSwap,True,SushiSwap,2021-10-08 13:49:53+00:00,polygon
+sushi-wmatic-ghst,GHST-MATIC SLP,SushiSwap,False,SushiSwap,2021-09-29 13:41:21+00:00,polygon
+tetu-matic-tetu-eol,TETU-MATIC,SushiSwap (TETU),True,Other,2021-09-28 08:59:49+00:00,polygon
+polywise-usdc-wise-eol,WISE-USDC,QuickSwap (Polywise),True,Other,2021-09-24 20:53:33+00:00,polygon
+polywise-wmatic-wise-eol,WISE-MATIC,QuickSwap (Polywise),True,Other,2021-09-24 19:25:54+00:00,polygon
+polyalpha-alpha-matic-eol,ALPHA-MATIC,QuickSwap (PolyAlpha),True,Other,2021-09-21 10:10:35+00:00,polygon
+polyalpha-alpha-usdc-eol,ALPHA-USDC,QuickSwap (JetSwap),True,Other,2021-09-21 10:15:57+00:00,polygon
+sandman-delirium-matic-eol,DELIRIUM-MATIC,QuickSwap (Sandman),True,Other,2021-09-20 17:13:18+00:00,polygon
+sandman-delirium-usdc-eol,DELIRIUM-USDC,QuickSwap (Sandman),True,Other,2021-09-20 17:07:22+00:00,polygon
+mai-qi-matic,QI-MATIC,QuickSwap (Mai),False,Mai,2021-09-14 12:18:48+00:00,polygon
+quick-qi-eth-eol,QI-ETH,QuickSwap,True,QuickSwap,2021-09-09 11:28:05+00:00,polygon
+quick-mai-usdt,MAI-USDT,QuickSwap,False,QuickSwap,2021-09-09 10:40:21+00:00,polygon
+quick-dai-mai,MAI-DAI,QuickSwap,False,QuickSwap,2021-09-09 10:04:37+00:00,polygon
+quick-mai-matic-eol,MAI-MATIC,QuickSwap,True,QuickSwap,2021-09-05 20:43:37+00:00,polygon
+quick-usdt-matic,USDT-MATIC,Quickswap,False,QuickSwap,2021-09-05 20:18:03+00:00,polygon
+wexpoly-usdc-wusd-eol,USDC-WUSD,WaultFinance,True,Other,2021-09-04 10:12:51+00:00,polygon
+ape-watch-matic,WATCH-MATIC,ApeSwap,False,ApeSwap,2021-09-01 06:05:50+00:00,polygon
+wexpoly-usdc-wex-eol,USDC-WEXpoly,WaultFinance,True,Other,2021-08-31 16:17:59+00:00,polygon
+sushi-axs-eth,AXS-ETH SLP,SushiSwap,False,SushiSwap,2021-08-28 16:41:18+00:00,polygon
+ironswap-ice-iron-eol,ICE-IRON,IronSwap (DFYN),True,IronFinance,2021-08-27 14:53:08+00:00,polygon
+ape-usdc-dai,USDC-DAI ALP,ApeSwap,False,ApeSwap,2021-08-27 11:43:14+00:00,polygon
+sushi-avax-weth,AVAX-ETH SLP,SushiSwap,False,SushiSwap,2021-08-26 17:49:06+00:00,polygon
+ironswap-iron,IRON/USDC/USDT/DAI,IronSwap,False,IronFinance,2021-08-25 14:37:19+00:00,polygon
+quick-eth-rendoge-eol,ETH-renDOGE,Quickswap,True,QuickSwap,2021-08-22 12:24:42+00:00,polygon
+polypup-ball-ball-eol,BALL,Polypup,True,Other,2021-08-18 03:10:07+00:00,polygon
+polypup-ball-usdc-ball-eol,BALL-USDC QLP,Polypup,True,Other,2021-08-18 04:50:45+00:00,polygon
+polypup-ball-wmatic-ball-eol,BALL-MATIC QLP,Polypup,True,Other,2021-08-18 03:51:39+00:00,polygon
+dinoswap-dfyn-route-eth-eol,ROUTE-ETH,DFyn (DinoSwap),True,DinoSwap,2021-08-17 14:37:30+00:00,polygon
+quick-usdc-quick,QUICK-USDC,Quickswap,False,QuickSwap,2021-08-17 00:02:25+00:00,polygon
+quick-wmatic-avax,AVAX-MATIC,Quickswap,False,QuickSwap,2021-08-17 00:14:23+00:00,polygon
+pearzap-pear-usdc,PEAR-USDC,WaultFinance (PearZap),True,Other,2021-08-10 14:50:22+00:00,polygon
+pearzap-pear-matic,PEAR-MATIC,WaultFinance (PearZap),True,Other,2021-08-10 15:04:48+00:00,polygon
+polygonfarm-spade-matic-eol,SPADE-MATIC,SushiSwap (PolygonFarm),True,Other,2021-08-10 10:51:22+00:00,polygon
+polygonfarm-spade-usdc-eol,SPADE-USDC,SushiSwap (PolygonFarm),True,Other,2021-08-10 10:54:44+00:00,polygon
+cometh-eth-wbtc,ETH-WBTC,Cometh,False,Cometh,2021-07-31 08:30:02+00:00,polygon
+cometh-eth-usdc,ETH-USDC,Cometh,False,Cometh,2021-08-09 14:01:07+00:00,polygon
+quick-sol-matic-eol,SOL-MATIC,QuickSwap,True,QuickSwap,2021-08-05 11:54:49+00:00,polygon
+quick-uni-eth-eol,UNI-ETH,QuickSwap,True,QuickSwap,2021-08-03 12:41:14+00:00,polygon
+quick-guard-usdc-eol,GUARD-USDC,QuickSwap,True,QuickSwap,2021-08-03 16:15:15+00:00,polygon
+dinoswap-dino-eth-eol,DINO-ETH,Quickswap (DinoSwap),True,DinoSwap,2021-08-03 09:49:53+00:00,polygon
+dinoswap-dfyn-ust-usdt-eol,UST-USDT,DFyn (DinoSwap),True,DinoSwap,2021-07-31 16:09:17+00:00,polygon
+dinoswap-dfyn-eth-dfyn-eol,DFYN-ETH,DFyn (DinoSwap),True,DinoSwap,2021-07-31 16:05:33+00:00,polygon
+quick-quick-yamp-eol,YAMP-QUICK,QuickSwap,True,QuickSwap,2021-07-30 13:58:49+00:00,polygon
+quick-quick-rendgb-eol,renDGB-QUICK,QuickSwap,True,QuickSwap,2021-07-30 14:48:47+00:00,polygon
+quick-quick-polydoge-eol,polyDOGE-QUICK,Quickswap,True,QuickSwap,2021-07-28 16:27:49+00:00,polygon
+farmhero-quick-usdc-honor-eol,HONOR-USDC QLP,FarmHero (Quickswap),True,Other,2021-07-28 04:36:44+00:00,polygon
+farmhero-wault-usdc-honor-eol,HONOR-USDC WLP,FarmHero (Wault),True,Other,2021-07-28 04:40:22+00:00,polygon
+dfyn-matic-dfyn-eol,WMATIC-DFYN,DFyn,True,Other,2021-07-30 00:19:28+00:00,polygon
+dfyn-luna-dfyn-eol,LUNA-DFYN,DFyn,True,Other,2021-07-30 00:33:28+00:00,polygon
+dfyn-uni-dfyn-eol,UNI-DFYN,DFyn,True,Other,2021-07-30 00:42:58+00:00,polygon
+dfyn-crv-dfyn-eol,CRV-DFYN,DFyn,True,Other,2021-07-30 00:44:38+00:00,polygon
+polyyeld-xyeld-quick-wmatic-xyeld-eol,xYELD-MATIC QLP,Polyyeld (L2),True,Other,2021-07-17 20:28:07+00:00,polygon
+polycracker-lith-eol,LITHIUM,PolyWantsACracker,True,Other,2021-07-27 15:04:06+00:00,polygon
+polycracker-lith-usdc-eol,LITHIUM-USDC,Quickswap (PolyWantsACracker),True,Other,2021-07-27 14:59:34+00:00,polygon
+dinoswap-xmark-usdc-eol,xMARK-USDC,SushiSwap (DinoSwap),True,DinoSwap,2021-07-25 09:20:05+00:00,polygon
+dinoswap-dino-usdc-eol,DINO-USDC,SushiSwap (DinoSwap),True,DinoSwap,2021-07-18 13:03:33+00:00,polygon
+dinoswap-usdc-mimatic-eol,MAI-USDC,Quickswap (DinoSwap),True,DinoSwap,2021-07-18 12:00:38+00:00,polygon
+dinoswap-usdc-usdt-eol,USDC-USDT,Quickswap (DinoSwap),True,DinoSwap,2021-07-18 12:28:25+00:00,polygon
+jetswap-poly-usdc-usdt,USDC-USDT,JetSwap,False,JetSwap,2021-07-09 16:16:41+00:00,polygon
+mai-usdc-mimatic,MAI-USDC,QuickSwap (Mai),False,Mai,2021-06-19 04:29:52+00:00,polygon
+polypup-usdc-bone-eol,BONE-USDC QLP,Polypup,True,Other,2021-07-01 00:14:11+00:00,polygon
+polyyeld-xyeld-xyeld-eol,xYELD,Polyyeld (L2),True,Other,2021-07-17 20:07:50+00:00,polygon
+polyyeld-xyeld-yeld-eol,YELD,Polyyeld (L2),True,Other,2021-07-17 19:53:00+00:00,polygon
+polyyeld-xyeld-quick-wmatic-yeld-eol,YELD-MATIC QLP,Polyyeld (L2),True,Other,2021-07-17 20:30:15+00:00,polygon
+quick-nexo-eth-eol,NEXO-ETH,Quickswap,True,QuickSwap,2021-07-15 11:51:02+00:00,polygon
+telxchange-quick-quick-tel-eol,TEL-QUICK QLP,Telxchange,True,Other,2021-07-14 19:11:35+00:00,polygon
+telxchange-quick-wmatic-tel,TEL-MATIC QLP,Telxchange,False,Other,2021-07-15 04:10:35+00:00,polygon
+telxchange-quick-eth-tel-eol,TEL-ETH QLP,Telxchange,True,Other,2021-07-14 23:53:37+00:00,polygon
+telxchange-quick-aave-tel,TEL-AAVE QLP,Telxchange,False,Other,2021-07-15 05:32:39+00:00,polygon
+telxchange-quick-wbtc-tel,TEL-BTC QLP,Telxchange,False,Other,2021-07-15 05:35:13+00:00,polygon
+curve-poly-atricrypto,aTriCrypto,Curve,True,Curve,2021-07-01 11:55:27+00:00,polygon
+dfyn-ice-dfyn-eol,ICE-DFYN,DFyn,True,Other,2021-07-14 13:50:00+00:00,polygon
+ironswap-ice-eth-eol,ICE-ETH,IronSwap (Firebird),True,IronFinance,2021-07-13 05:47:05+00:00,polygon
+ironswap-ice-usdc-eol,ICE-USDC,IronSwap (DFYN),True,IronFinance,2021-07-13 08:20:36+00:00,polygon
+ironswap-3usd,USDC/USDT/DAI,IronSwap,False,IronFinance,2021-07-12 14:33:07+00:00,polygon
+wexpoly-wbtc-wex-eol,WEXpoly-WBTC,WaultFinance,True,Other,2021-07-11 09:28:09+00:00,polygon
+dfyn-bifi-dfyn-eol,BIFI-DFYN,DFyn,True,Other,2021-07-10 12:12:42+00:00,polygon
+jetswap-poly-pwings-eol,pWINGS,JetSwap,True,JetSwap,2021-07-10 12:22:00+00:00,polygon
+jetswap-poly-pwings-usdc-eol,pWINGS-USDC,JetSwap,True,JetSwap,2021-07-09 15:20:34+00:00,polygon
+jetswap-poly-pwings-matic-eol,pWINGS-MATIC,JetSwap,True,JetSwap,2021-07-09 15:52:46+00:00,polygon
+mai-qi-mimatic-eol,QI-MAI,QuickSwap (Mai),True,Mai,2021-06-19 03:47:32+00:00,polygon
+quick-qi-quick-eol,QI-QUICK,QuickSwap,True,QuickSwap,2021-06-19 03:39:14+00:00,polygon
+quick-usdc-mimatic-eol,MAI-USDC,QuickSwap,True,QuickSwap,2021-06-14 00:53:17+00:00,polygon
+quick-polybunny-eth-eol,polyBUNNY-ETH,Quickswap,True,QuickSwap,2021-07-07 22:50:10+00:00,polygon
+quick-polybunny-quick-eol,polyBUNNY-QUICK,Quickswap,True,QuickSwap,2021-07-07 22:47:26+00:00,polygon
+boneswap-quick-wmatic-bone-eol,BONE-MATIC,Quickswap (BoneSwap),True,Other,2021-07-06 10:31:44+00:00,polygon
+boneswap-sushi-wmatic-bone-eol,BONE-MATIC SLP,SushiSwap (BoneSwap),True,Other,2021-07-06 11:10:31+00:00,polygon
+boneswap-ape-wmatic-bone-eol,BONE-MATIC ALP,ApeSwap (BoneSwap),True,Other,2021-07-06 11:15:59+00:00,polygon
+boneswap-quick-usdc-bone-eol,BONE-USDC,Quickswap (BoneSwap),True,Other,2021-07-06 11:36:19+00:00,polygon
+polyyeld-quick-wmatic-yeld-eol,YELD-MATIC QLP,Quickswap (Polyyeld),True,Other,2021-06-21 01:32:55+00:00,polygon
+dfyn-route-dfyn-eol,ROUTE-DFYN,DFyn,True,Other,2021-07-05 19:20:41+00:00,polygon
+dfyn-sx-dfyn-eol,SX-DFYN,DFyn,True,Other,2021-07-05 19:14:31+00:00,polygon
+dfyn-ez-dfyn-eol,EZ-DFYN,DFyn,True,Other,2021-07-05 19:21:35+00:00,polygon
+dfyn-uft-dfyn-eol,UFT-DFYN,DFyn,True,Other,2021-07-05 19:25:53+00:00,polygon
+polycat-dfyn-fish-matic-eol,FISH-MATIC,DFyn,True,Other,2021-07-01 20:20:37+00:00,polygon
+polypup-bone-eol,BONE,Polypup,True,Other,2021-06-30 22:59:54+00:00,polygon
+polypup-pup-eol,PUP,Polypup,True,Other,2021-06-25 16:54:28+00:00,polygon
+polypup-wmatic-bone-eol,BONE-MATIC QLP,Polypup,True,Other,2021-06-30 18:53:37+00:00,polygon
+polypup-usdc-pup-eol,PUP-USDC QLP,Polypup,True,Other,2021-06-30 19:55:47+00:00,polygon
+polypup-wmatic-pup-eol,PUP-MATIC QLP,Polypup,True,Other,2021-06-25 00:38:25+00:00,polygon
+ape-matic-usdt,MATIC-USDT ALP,ApeSwap,False,ApeSwap,2021-06-27 16:24:08+00:00,polygon
+ape-matic-dai,MATIC-DAI ALP,ApeSwap,False,ApeSwap,2021-06-27 16:19:52+00:00,polygon
+polypup-weth-pup-eol,PUP-ETH QLP,Polypup,True,Other,2021-06-25 00:16:39+00:00,polygon
+quick-eth-ramp-eol,RAMP-ETH,QuickSwap,True,QuickSwap,2021-06-25 04:38:01+00:00,polygon
+quick-usdc-rusd-eol,rUSD-USDC,QuickSwap,True,QuickSwap,2021-06-25 16:16:04+00:00,polygon
+polyyeld-ape-wmatic-yeld-eol,YELD-MATIC ALP,ApeSwap (Polyyeld),True,Other,2021-06-25 02:39:59+00:00,polygon
+sushi-wbtc-ibbtc,ibBTC-WBTC SLP,SushiSwap,False,SushiSwap,2021-06-22 06:34:39+00:00,polygon
+ape-eth-matic,ETH-MATIC ALP,ApeSwap,False,ApeSwap,2021-06-22 16:08:33+00:00,polygon
+ape-btc-matic,BTC-MATIC ALP,ApeSwap,False,ApeSwap,2021-06-22 15:47:41+00:00,polygon
+ape-bnb-matic,BNB-MATIC ALP,ApeSwap,False,ApeSwap,2021-06-22 15:24:09+00:00,polygon
+polyyeld-sushi-wmatic-yeld-eol,YELD-MATIC SLP,SushiSwap (Polyyeld),True,Other,2021-06-22 15:28:37+00:00,polygon
+polyyeld-quick-usdc-yeld-eol,YELD-USDC QLP,Quickswap (Polyyeld),True,Other,2021-06-21 01:38:09+00:00,polygon
+quick-pbnb-quick-eol,pBNB-QUICK QLP,QuickSwap,True,QuickSwap,2021-06-18 17:38:56+00:00,polygon
+quick-usdc-pbnb-eol,pBNB-USDC QLP,QuickSwap,True,QuickSwap,2021-06-18 03:06:22+00:00,polygon
+quick-dai-usdt,DAI-USDT,QuickSwap,False,QuickSwap,2021-06-17 06:49:00+00:00,polygon
+quick-eth-fff-eol,FFF-ETH,QuickSwap,True,QuickSwap,2021-06-15 19:42:14+00:00,polygon
+wexpoly-wbtc-usdc-eol,WBTC-USDC,WaultFinance,True,Other,2021-06-16 17:32:41+00:00,polygon
+wexpoly-wbtc-eth-eol,WBTC-ETH,WaultFinance,True,Other,2021-06-16 17:34:53+00:00,polygon
+wexpoly-matic-eth-eol,MATIC-ETH,WaultFinance,True,Other,2021-06-16 13:09:07+00:00,polygon
+wexpoly-polydoge-matic-eol,POLYDOGE-MATIC,WaultFinance,True,Other,2021-06-18 19:13:40+00:00,polygon
+wexpoly-snx-eth-eol,SNX-ETH,WaultFinance,False,Other,2021-06-18 22:06:47+00:00,polygon
+wexpoly-link-eth-eol,LINK-ETH,WaultFinance,False,Other,2021-06-18 22:30:17+00:00,polygon
+wexpoly-aave-eth-eol,AAVE-ETH,WaultFinance,False,Other,2021-06-18 23:05:00+00:00,polygon
+wexpoly-dai-eth-eol,DAI-ETH,WaultFinance,True,Other,2021-06-19 00:21:03+00:00,polygon
+wexpoly-usdc-dai-eol,USDC-DAI,WaultFinance,True,Other,2021-06-18 23:25:22+00:00,polygon
+wexpoly-matic-usdc-eol,MATIC-USDC,WaultFinance,True,Other,2021-06-16 13:17:55+00:00,polygon
+wexpoly-usdc-usdt-eol,USDC-USDT,WaultFinance,True,Other,2021-06-15 10:30:43+00:00,polygon
+wexpoly-wex-usdc-eol,WEXpoly-USDC,WaultFinance,True,Other,2021-06-15 10:21:13+00:00,polygon
+wexpoly-wex-eol,WEXpoly,WaultFinance,True,Other,2021-06-14 17:13:51+00:00,polygon
+wexpoly-wex-matic-eol,WEXpoly-MATIC,WaultFinance,True,Other,2021-06-14 16:32:23+00:00,polygon
+wexpoly-bifi-matic-eol,BIFI-MATIC,WaultFinance,True,Other,2021-06-14 16:47:13+00:00,polygon
+sushi-eth-wfil-eol,ETH-FIL SLP,SushiSwap,True,SushiSwap,2021-06-12 20:29:37+00:00,polygon
+quick-usdc-dai,USDC-DAI,QuickSwap,False,QuickSwap,2021-06-12 16:47:01+00:00,polygon
+quick-quick-uni-eol,QUICK-UNI,QuickSwap,True,QuickSwap,2021-06-12 16:45:09+00:00,polygon
+quick-link-quick-eol,LINK-QUICK,QuickSwap,True,QuickSwap,2021-06-12 16:38:47+00:00,polygon
+polycat-fish-eol,FISH,Polycat,True,Other,2021-06-09 23:12:49+00:00,polygon
+quick-usdc-eth,USDC-ETH,QuickSwap,False,QuickSwap,2021-06-03 04:19:22+00:00,polygon
+quick-dai-eth,DAI-ETH,QuickSwap,False,QuickSwap,2021-06-02 23:15:30+00:00,polygon
+quick-fff-quick-eol,FFF-QUICK,QuickSwap,True,QuickSwap,2021-06-06 21:55:33+00:00,polygon
+aave-wbtc-eol,WBTC,Aave,True,Aave,2021-05-13 10:01:17+00:00,polygon
+aave-eth-eol,ETH,Aave,True,Aave,2021-05-09 14:18:27+00:00,polygon
+quick-titan-eth-eol,TITAN-ETH,QuickSwap,True,Other,2021-06-03 14:08:39+00:00,polygon
+iron-iron-usdc-quick-eol,IRON-USDC,QuickSwap,True,Other,2021-06-03 13:32:45+00:00,polygon
+polycat-sushi-fish-matic-eol,FISH-MATIC,SushiSwap,True,Other,2021-06-02 18:25:46+00:00,polygon
+polycat-quick-fish-matic-eol,FISH-MATIC,QuickSwap,True,Other,2021-06-02 18:25:18+00:00,polygon
+sushi-grt-eth,GRT-ETH SLP,SushiSwap,False,SushiSwap,2021-06-01 02:13:20+00:00,polygon
+sushi-frax-fxs-eol,FRAX-FXS SLP,SushiSwap,True,SushiSwap,2021-06-01 02:10:42+00:00,polygon
+sushi-frax-usdc-eol,FRAX-USDC SLP,SushiSwap,True,SushiSwap,2021-06-01 02:08:02+00:00,polygon
+sushi-wmatic-woofy-eol,MATIC-WOOFY SLP,SushiSwap,True,SushiSwap,2021-06-01 01:59:04+00:00,polygon
+sushi-usdc-dai,USDC-DAI SLP,SushiSwap,False,SushiSwap,2021-05-28 04:57:56+00:00,polygon
+sushi-snx-eth-eol,SNX-ETH SLP,SushiSwap,True,SushiSwap,2021-06-01 00:42:14+00:00,polygon
+iron-titan-eol,TITAN,IronFinance,True,Other,2021-05-31 09:51:03+00:00,polygon
+iron-titan-iron-eol,TITAN-IRON,SushiSwap,True,Other,2021-05-31 09:07:59+00:00,polygon
+quick-bifi-eth-eol,BIFI-ETH,QuickSwap,True,QuickSwap,2021-05-26 18:18:47+00:00,polygon
+quick-bifi-quick-eol,BIFI-QUICK,QuickSwap,True,QuickSwap,2021-05-26 18:18:05+00:00,polygon
+quick-degen-quick-eol,DEGEN-QUICK,QuickSwap,True,QuickSwap,2021-05-27 03:59:47+00:00,polygon
+quick-cc10-quick-eol,CC10-QUICK,QuickSwap,True,QuickSwap,2021-05-27 04:01:17+00:00,polygon
+quick-defi5-quick-eol,DEFI5-QUICK,QuickSwap,True,QuickSwap,2021-05-27 04:02:47+00:00,polygon
+quick-btc-usdc,WBTC-USDC,QuickSwap,False,QuickSwap,2021-05-26 16:36:40+00:00,polygon
+iron-titan-matic-eol,TITAN-MATIC,SushiSwap,True,Other,2021-05-26 10:28:36+00:00,polygon
+iron-iron-usdc-eol,IRON-USDC,SushiSwap,True,Other,2021-05-26 11:01:52+00:00,polygon
+quick-matic-usdc,MATIC-USDC,QuickSwap,False,QuickSwap,2021-05-25 22:54:47+00:00,polygon
+quick-vision-eth-eol,VISION-ETH,QuickSwap,True,QuickSwap,2021-05-25 16:59:42+00:00,polygon
+quick-degen-eth-eol,DEGEN-ETH,QuickSwap,True,QuickSwap,2021-05-25 04:47:31+00:00,polygon
+quick-cc10-eth-eol,CC10-ETH,QuickSwap,True,QuickSwap,2021-05-25 00:46:05+00:00,polygon
+pzap-pzap-usdc-eol,PZAP-USDC,Polyzap,True,Other,2021-05-18 13:47:43+00:00,polygon
+pzap-pzap-matic-eol,PZAP-MATIC,Polyzap,True,Other,2021-05-19 12:06:06+00:00,polygon
+cometh-bifi-eth,BIFI-ETH,Cometh,False,Cometh,2021-05-17 13:59:37+00:00,polygon
+cometh-bifi-must,BIFI-MUST,Cometh,False,Cometh,2021-05-17 14:00:31+00:00,polygon
+aave-matic-eol,MATIC,Aave,True,Aave,2021-05-15 17:40:35+00:00,polygon
+aave-aave-eol,AAVE,Aave,True,Aave,2021-05-15 16:46:42+00:00,polygon
+aave-dai-eol,DAI,Aave,True,Aave,2021-05-13 10:12:17+00:00,polygon
+aave-usdc-eol,USDC,Aave,True,Aave,2021-05-09 05:52:00+00:00,polygon
+sushi-crv-eth,CRV-ETH,SushiSwap,False,SushiSwap,2021-05-14 16:47:07+00:00,polygon
+sushi-usdc-usdt,USDC-USDT,SushiSwap,False,SushiSwap,2021-05-14 17:08:37+00:00,polygon
+sushi-link-eth,LINK-ETH,SushiSwap,False,SushiSwap,2021-05-14 17:10:01+00:00,polygon
+quick-mocean-matic-eol,mOCEAN-MATIC,QuickSwap,True,QuickSwap,2021-05-11 17:48:55+00:00,polygon
+quick-any-quick-eol,ANY-QUICK,QuickSwap,True,QuickSwap,2021-05-11 20:37:41+00:00,polygon
+quick-frax-quick-eol,FRAX-QUICK,QuickSwap,True,QuickSwap,2021-05-11 21:13:19+00:00,polygon
+sushi-aave-eth,AAVE-ETH,SushiSwap,False,SushiSwap,2021-05-07 20:17:36+00:00,polygon
+sushi-eth-dai,ETH-DAI,SushiSwap,False,SushiSwap,2021-05-10 13:31:10+00:00,polygon
+sushi-btc-eth,WBTC-ETH,SushiSwap,False,SushiSwap,2021-05-10 13:58:47+00:00,polygon
+sushi-eth-usdt,ETH-USDT,SushiSwap,False,SushiSwap,2021-05-10 14:05:17+00:00,polygon
+sushi-usdc-eth,USDC-ETH,SushiSwap,False,SushiSwap,2021-05-10 14:11:49+00:00,polygon
+sushi-matic-eth,ETH-MATIC,SushiSwap,False,SushiSwap,2021-05-10 14:16:37+00:00,polygon
+cometh-azuki-eth-eol,AZUKI-ETH,Cometh,True,Cometh,2021-05-10 20:07:42+00:00,polygon
+cometh-doki-eth-eol,DOKI-ETH,Cometh,True,Cometh,2021-05-10 20:08:12+00:00,polygon
+quick-usdc-usdt,USDC-USDT,QuickSwap,False,QuickSwap,2021-04-30 23:27:19+00:00,polygon
+cometh-must-eth,MUST-ETH,Cometh,False,Cometh,2021-05-03 19:08:30+00:00,polygon
+quick-eth-btc,WBTC-ETH,QuickSwap,False,QuickSwap,2021-04-30 15:43:42+00:00,polygon
+quick-ubt-eth-eol,UBT-ETH,QuickSwap,True,QuickSwap,2021-05-03 13:31:24+00:00,polygon
+quick-defi5-eth-eol,DEFI5-ETH,QuickSwap,True,QuickSwap,2021-05-03 13:29:12+00:00,polygon
+quick-wise-eth-eol,WISE-ETH,QuickSwap,True,QuickSwap,2021-05-03 13:27:34+00:00,polygon
+quick-cel-eth-eol,CEL-ETH,QuickSwap,True,QuickSwap,2021-05-03 13:27:12+00:00,polygon
+quick-quick-eth,QUICK-ETH,QuickSwap,False,QuickSwap,2021-05-03 13:26:48+00:00,polygon
+quick-aave-eth,AAVE-ETH,QuickSwap,False,QuickSwap,2021-04-30 15:44:42+00:00,polygon
+quick-link-eth,LINK-ETH,QuickSwap,False,QuickSwap,2021-04-30 15:44:18+00:00,polygon
+krill-krill-usdc-eol,KRILL-USDC,Polywhale,True,Other,2021-04-27 19:22:10+00:00,polygon
+quick-eth-usdt,ETH-USDT,QuickSwap,False,QuickSwap,2021-04-29 17:24:21+00:00,polygon
+quick-eth-matic,ETH-MATIC,QuickSwap,False,QuickSwap,2021-04-29 17:23:47+00:00,polygon
+quick-quick-matic,QUICK-MATIC,QuickSwap,False,QuickSwap,2021-04-29 17:23:13+00:00,polygon
+cometh-eth-matic,ETH-MATIC,Cometh,False,Cometh,2021-04-27 13:16:05+00:00,polygon
+cometh-matic-must,MUST-MATIC,Cometh,False,Cometh,2021-04-27 13:15:45+00:00,polygon
+cometh-usdc-must,USDC-MUST,Cometh,False,Cometh,2021-04-27 13:14:51+00:00,polygon
