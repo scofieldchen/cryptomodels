@@ -3,7 +3,7 @@ import time
 import zoneinfo
 from abc import ABC, abstractclassmethod
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 import pandas as pd
 import requests
@@ -47,6 +47,20 @@ class Reader(ABC):
         
         raise Exception(f"Request failed, total tries = {self.total_tries}")
 
+    def _split_dates(self,
+                     start: dt.datetime,
+                     end: dt.datetime,
+                     freq: str,
+                     n: int) -> Iterator[Tuple[dt.datetime, dt.datetime]]:
+        dates = pd.date_range(start, end, freq=freq)
+        for i in range(0, len(dates), n):
+            first = dates[i]
+            try:
+                last = dates[i + n - 1]
+            except IndexError:
+                last = dates[-1]
+            yield first, last
+
 
 class BinanceReader(Reader):
     """获取Binance交易所的融资利率"""
@@ -56,24 +70,19 @@ class BinanceReader(Reader):
                      ticker: str,
                      start_date: dt.datetime,
                      end_date: dt.datetime) -> pd.DataFrame:
-        start_ts = int(start_date.timestamp() * 1000)
-        end_ts = int(end_date.timestamp() * 1000)
-        
-        # 利用startTime+limit组合，遍历获得历史数据
-        last_start_ts = start_ts
+        limit = 1000  # 每次最多请求1000条数据
         output = []
-        while last_start_ts < end_ts:
+
+        for start, end in self._split_dates(start_date, end_date, "8H", limit):
             resp = self._fetch(BinanceReader.base_url, {
                 "symbol": ticker,
-                "startTime": last_start_ts,
-                "limit": 1000
+                "startTime": int(start.timestamp() * 1000),
+                "endTime": int(end.timestamp() * 1000),
+                "limit": limit
             }).json()
-            if not resp:  # 已经穷尽历史数据，结束循环
-                break
             output.extend(resp)
-            last_start_ts = resp[-1]["fundingTime"] + 1  # 避免获得重复数据
 
-        if not output:  # 没有任何数据返回，可能参数错误
+        if not output:  # 没有数据，可能是ticker错误或没有历史数据
             raise Exception("Server return empty data for this ticker")
             
         return self.clean_data(output, start_date, end_date)
@@ -106,31 +115,20 @@ class FtxReader(Reader):
                      ticker: str,
                      start_date: dt.datetime,
                      end_date: dt.datetime) -> pd.DataFrame:
+        limit = 500  # 每次最多请求500条数据
         output = []
-        last_end_date = end_date
         
-        while last_end_date > start_date:
-            # 每次最多只能下载500个小时的数据，需要不断往后回溯
-            last_start_date = last_end_date - dt.timedelta(hours=500)
+        for start, end in self._split_dates(start_date, end_date, "H", limit):
             resp = self._fetch(FtxReader.base_url, {
                 "future": ticker,
-                "start_time": int(last_start_date.timestamp()),
-                "end_time": int(last_end_date.timestamp())
+                "start_time": int(start.timestamp()),
+                "end_time": int(end.timestamp())
             }).json()
-            
             if not resp["success"]:  # 服务器返回错误信息，一般是请求参数错误
                 raise Exception(f"{resp['error']}")
-            
-            data = resp["result"]
-            if not data:  # 无历史数据
-                break
-            
-            # 数组元素按时间顺序降序排列，最后一个元素的时间戳作为下一次请求的结束时间
-            last_end_date = dt.datetime.strptime(data[-1]["time"], "%Y-%m-%dT%H:%M:%S%z")
-            last_end_date -= dt.timedelta(minutes=1)  # 避免重复请求，或陷入死循环
-            output.extend(data)
+            output.extend(resp["result"])  # 如果时间段内无数据，返回空列表
         
-        if not output:
+        if not output:  # 没有数据，主动引发异常
             raise Exception("Server return empty data for this ticker")
         
         return self.clean_data(output, start_date, end_date)
@@ -272,8 +270,8 @@ if __name__ == "__main__":
         "STX", "WAVES", "KSM", "CRV",
         "OP", "BAL", "SUSHI"
     ]
-    start_date = "2022-02-01"  # default time zone UTC
-    end_date = "2022-09-15 23:59:00"  # default time zone UTC
+    start_date = "2022-09-01"  # default time zone UTC
+    end_date = "2022-09-18 23:59:00"  # default time zone UTC
     threadpool_workers = 3
     table_id = "cryptomodels.funding_rate"  # <dataset_name>.<table_name>
 
