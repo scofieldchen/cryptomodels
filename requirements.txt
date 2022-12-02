@@ -10,7 +10,7 @@ async-timeout==4.0.2
 attrs==22.1.0
 Babel==2.10.3
 backcall==0.2.0
-backtrader==1.9.76.123
+backtrader @ git+https://github.com/mementum/backtrader.git@0fa63ef4a35dc53cc7320813f8b15480c8f85517
 beautifulsoup4==4.11.1
 bleach==5.0.1
 cachetools==5.2.0
@@ -18,6 +18,7 @@ ccxt==1.93.76
 certifi==2022.6.15.1
 cffi==1.15.1
 charset-normalizer==2.1.1
+contourpy==1.0.6
 cryptography==38.0.1
 cycler==0.11.0
 Cython==0.29.32
@@ -26,12 +27,15 @@ db-dtypes==1.0.3
 debugpy==1.6.3
 decorator==5.1.1
 defusedxml==0.7.1
+empyrical==0.5.5
 entrypoints==0.4
 executing==1.0.0
 fastjsonschema==2.16.1
+ffn @ git+https://github.com/pmorissette/ffn.git@ee3488b6f9a03fb6cc09ef30702ba940945b468b
 fonttools==4.37.1
 frozenlist==1.3.1
 fsspec==2022.8.2
+future==0.18.2
 gcsfs==2022.8.2
 google-api-core==2.10.0
 google-auth==2.11.0
@@ -51,11 +55,13 @@ idna==3.3
 importlib-metadata==4.12.0
 inflection==0.5.1
 ipykernel==6.15.2
+ipympl==0.9.2
 ipython==8.5.0
 ipython-genutils==0.2.0
 ipywidgets==8.0.2
 jedi==0.18.1
 Jinja2==3.1.2
+joblib==1.2.0
 json5==0.9.10
 jsonschema==4.16.0
 jupyter-core==4.11.1
@@ -69,7 +75,7 @@ kiwisolver==1.4.4
 loguru==0.6.0
 lxml==4.9.1
 MarkupSafe==2.1.1
-matplotlib==3.5.3
+matplotlib==3.6.2
 matplotlib-inline==0.1.6
 mistune==2.0.4
 more-itertools==8.14.0
@@ -108,6 +114,7 @@ pyasn1-modules==0.2.8
 pycares==4.2.2
 pycparser==2.21
 pydata-google-auth==1.4.0
+pyfolio==0.9.2
 Pygments==2.13.0
 pyparsing==3.0.9
 pyrsistent==0.18.1
@@ -119,6 +126,7 @@ regex==2022.3.2
 requests==2.28.1
 requests-oauthlib==1.3.1
 rsa==4.9
+scikit-learn==1.1.3
 scipy==1.9.1
 seaborn==0.12.0
 Send2Trash==1.8.0
@@ -129,8 +137,10 @@ SQLAlchemy==1.4.41
 stack-data==0.5.0
 TA-Lib==0.4.25
 tables==3.7.0
+tabulate==0.9.0
 tenacity==8.1.0
 terminado==0.15.0
+threadpoolctl==3.1.0
 tinycss2==1.1.1
 tornado==6.2
 tqdm==4.64.1
