@@ -4,5 +4,5 @@ __pycache__
 logs
 *.log
 *.log.*
-data
+*.csv
 postgres.yaml
