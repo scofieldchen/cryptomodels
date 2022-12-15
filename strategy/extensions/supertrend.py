@@ -9,7 +9,7 @@ class SuperTrendBand(bt.Indicator):
     params = (("period", 10), ("multiplier", 3.0))
     
     def __init__(self):
-        self.atr = bt.indicators.ATR(period=self.p.period)
+        self.atr = bt.indicators.ATR(self.data, period=self.p.period)
         self.l.basic_ub = ((self.data.high + self.data.low) / 2) + (self.atr * self.p.multiplier)
         self.l.basic_lb = ((self.data.high + self.data.low) / 2) - (self.atr * self.p.multiplier)
         
@@ -39,7 +39,7 @@ class SuperTrend(bt.Indicator):
     plotinfo = dict(subplot=False)
     
     def __init__(self):
-        self.stb = SuperTrendBand(period=self.p.period, multiplier=self.p.multiplier)
+        self.stb = SuperTrendBand(self.data, period=self.p.period, multiplier=self.p.multiplier)
         
     def next(self):
         if len(self)-1 == self.p.period:
