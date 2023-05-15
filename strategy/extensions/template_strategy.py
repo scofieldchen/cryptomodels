@@ -265,6 +265,32 @@ class TemplateStrategy(bt.Strategy):
         self.orders[data].short.entry = sell_order
         self.orders[data].short.stop = stop_order
         self.orders[data].short.limit = limit_order
+    
+    def calculate_fixed_percent_order_size(self, entry_price, percent=0.95):
+        """
+        Calculate order size using percentage of account equity
+        """
+        return self.broker.get_value() * percent / entry_price
+    
+    def calculate_fixed_risk_order_size(self, entry_price, stop_price, risk_rate=0.02):
+        """
+        Calculate order size using fixed-risk method
+        """
+        return self.broker.get_value() * risk_rate / abs(entry_price - stop_price)
+    
+    def adjust_order_size(self, price, size):
+        """
+        Adjust order size by checking available cash
+        """
+        leverage = self.broker.getcommissioninfo(self.data).get_leverage()
+        available_cash = self.broker.get_cash()
+        needed_cash = price * size / leverage
+        if needed_cash >= available_cash:
+            self.log(f"Cash not enough, needed:{needed_cash:.2f} available:{available_cash:.2f}")
+            adjusted_size = available_cash * 0.998 * leverage / price
+            self.log(f"Adjust order size, {size} --> {adjusted_size}")
+            return adjusted_size
+        return size
         
     def next(self):
         raise NotImplementedError
