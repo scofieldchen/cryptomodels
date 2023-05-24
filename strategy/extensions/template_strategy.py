@@ -286,9 +286,9 @@ class TemplateStrategy(bt.Strategy):
         available_cash = self.broker.get_cash()
         needed_cash = price * size / leverage
         if needed_cash >= available_cash:
-            self.log(f"Cash not enough, needed:{needed_cash:.2f} available:{available_cash:.2f}")
+            # self.log(f"Cash not enough, needed:{needed_cash:.2f} available:{available_cash:.2f}")
             adjusted_size = available_cash * 0.998 * leverage / price
-            self.log(f"Adjust order size, {size} --> {adjusted_size}")
+            # self.log(f"Adjust order size, {size} --> {adjusted_size}")
             return adjusted_size
         return size
         
