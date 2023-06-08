@@ -60,6 +60,7 @@ class RangeFilter(bt.Indicator):
             self.l.lower_band[0] = np.nan
             self.l.upward_moves[0] = np.nan
             self.l.downward_moves[0] = np.nan
+            return
         
         # calculations start from first non-NA bar
         if self.first_valid_bar:
