@@ -54,7 +54,7 @@ class RangeFilter(bt.Indicator):
         
     def next(self):
         # set output to nan if input is nan
-        if np.isnan(self.data[0]):
+        if np.isnan([self.data[0], self.smooth_range[0]]).any():
             self.l.range_filter[0] = np.nan
             self.l.upper_band[0] = np.nan
             self.l.lower_band[0] = np.nan
