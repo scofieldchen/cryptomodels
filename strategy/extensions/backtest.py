@@ -155,12 +155,16 @@ def optimize_strategy(ticker: str,
     for opt_params in opt_params_combination:
         params = deepcopy(const_params)
         params.update(opt_params)
-        res = backtest_strategy(
-            ticker, filepath, from_date, to_date,
-            data_class, strategy_class, initial_capital, commission,
-            leverage, annualized_factor, False, **params
-        )
-        opt_params_list.append(opt_params)
-        results_list.append(res)
+        try:
+            res = backtest_strategy(
+                ticker, filepath, from_date, to_date,
+                data_class, strategy_class, initial_capital, commission,
+                leverage, annualized_factor, False, **params
+            )
+        except Exception:  # ignore invalid param combos
+            pass
+        else:
+            opt_params_list.append(opt_params)
+            results_list.append(res)
         
     return OptResult(opt_params_list, results_list)
