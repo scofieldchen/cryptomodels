@@ -25,7 +25,10 @@ class BacktestResult:
         is_winning = self.trades["pnl"] > 0
         total_profit = sum(self.trades["pnl"][is_winning])
         total_losses = sum(self.trades["pnl"][~is_winning])
-        return abs(total_profit/total_losses)
+        try:
+            return abs(total_profit/total_losses)
+        except ZeroDivisionError:
+            return float("inf")
     
     @property
     def key_stats(self) -> Dict[str, Any]:
