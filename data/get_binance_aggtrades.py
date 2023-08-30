@@ -10,6 +10,9 @@ import click
 import pandas as pd
 import requests
 import tqdm
+from requests.exceptions import ConnectionError, ConnectTimeout
+
+import utils
 
 AGGREGATED_TRADES_COLUMNS = [
     "agg_trade_id", "price", "quantity", "first_trade_id",
@@ -62,6 +65,7 @@ def get_url(asset_type: Union[str, AssetType],
         return url
 
 
+@utils.retry(ConnectionError, ConnectTimeout)
 def download(url: str, filepath: str) -> None:
     """Download large file from https
 
