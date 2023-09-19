@@ -1,12 +1,10 @@
-import numpy as np
 import backtrader as bt
+import numpy as np
 
-from extensions.candle import CryptoCandleH1
-from extensions.template_strategy import TemplateStrategy
-from extensions.backtest import backtest_strategy, optimize_strategy
-from extensions.indicators.ladder_supertrend import LadderSupertrend
 from extensions.indicators.fisher import FisherTransform
+from extensions.indicators.ladder_supertrend import LadderSupertrend
 from extensions.indicators.supertrend import SuperTrend
+from extensions.template_strategy import TemplateStrategy
 
 
 class LadderSupertrendBreakout(TemplateStrategy):

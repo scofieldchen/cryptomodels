@@ -196,7 +196,9 @@ class BacktestOperator:
         cerebro.adddata(data, name=self.ticker)
 
         # add analyzer
-        cerebro.addanalyzer(ReturnAnalyzer, _name="return_analyzer")
+        cerebro.addanalyzer(ReturnAnalyzer, _name="return_analyzer",
+                            annualized_factor=self.annualized_factor,
+                            initial_capital=self.initial_capital)
         cerebro.addanalyzer(TradeAnalyzer, _name="trade_analyzer")
 
         return cerebro
