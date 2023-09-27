@@ -13,6 +13,7 @@ DEFAULT_TRADE_STATS = {
     "losing_trades": 0,
     "winning_ratio": 0.0,
     "profit_factor": 0.0,
+    "pessimistic_return_ratio": 0.0,
     "total_pnl": 0.0,
     "total_comm": 0.0,
     "net_pnl": 0.0,
@@ -29,27 +30,26 @@ DEFAULT_TRADE_STATS = {
     "max_position_value": 0.0,
     "avg_position_value": 0.0,
     "max_position_amount": 0.0,
-    "avg_position_amount": 0.0
+    "avg_position_amount": 0.0,
 }
 
 
 class ReturnAnalyzer(Analyzer):
     """Calculate return-based metrics"""
 
-    params = (
-        ("initial_capital", 10000),
-        ("annualized_factor", 365)
-    )
+    params = (("initial_capital", 10000), ("annualized_factor", 365))
 
     def __init__(self) -> None:
         self.timereturn = TimeReturn()
-    
+
     def stop(self) -> None:
         """Generate analysis after backtest has been completed"""
         timereturn_data = self.timereturn.get_analysis()
         rets = pd.Series(timereturn_data.values(), index=timereturn_data.keys())
-        self.equity_curve = self.p.initial_capital * (1+rets).cumprod()
-        self.perf_stats = PerformanceStats(self.equity_curve, 0.0, self.p.annualized_factor)
+        self.equity_curve = self.p.initial_capital * (1 + rets).cumprod()
+        self.perf_stats = PerformanceStats(
+            self.equity_curve, 0.0, self.p.annualized_factor
+        )
 
     def get_analysis(self):
         """Return analysis results"""
@@ -69,56 +69,60 @@ class ReturnAnalyzer(Analyzer):
             "best_year": self.perf_stats.best_year,
             "worst_day": self.perf_stats.worst_day,
             "worst_month": self.perf_stats.worst_month,
-            "worst_year": self.perf_stats.worst_year
+            "worst_year": self.perf_stats.worst_year,
         }
-    
+
 
 class TradeAnalyzer(Analyzer):
     """Calculate trade-based metrics, must set cerebro.run(tradehistory=True)"""
 
     def __init__(self) -> None:
         self.trades = []
-        
+
     def notify_trade(self, trade) -> None:
         if not trade.isclosed:
             return
-        
+
         side = "long" if trade.history[0].event.size > 0 else "short"
-        entry_price = trade.history[len(trade.history)-1].status.price
-        exit_price = trade.history[len(trade.history)-1].event.price
-        
+        entry_price = trade.history[len(trade.history) - 1].status.price
+        exit_price = trade.history[len(trade.history) - 1].event.price
+
         size = value = 0.0
         for record in trade.history:
             if abs(size) < abs(record.status.size):
                 size = record.status.size
                 value = record.status.value
 
-        self.trades.append({
-            "ticker": trade.data._name,
-            "side": side,
-            "entry_price": entry_price,
-            "exit_price": exit_price,
-            "size": size,
-            "value": value,
-            "commission": trade.commission,
-            "trade_pnl": trade.pnl,
-            "net_pnl": trade.pnlcomm,
-            "entry_time": num2date(trade.dtopen),
-            "exit_time": num2date(trade.dtclose)
-        })
+        self.trades.append(
+            {
+                "ticker": trade.data._name,
+                "side": side,
+                "entry_price": entry_price,
+                "exit_price": exit_price,
+                "size": size,
+                "value": value,
+                "commission": trade.commission,
+                "trade_pnl": trade.pnl,
+                "net_pnl": trade.pnlcomm,
+                "entry_time": num2date(trade.dtopen),
+                "exit_time": num2date(trade.dtclose),
+            }
+        )
 
     def stop(self) -> None:
         self.trades_df = pd.DataFrame.from_records(self.trades)
         self.stats = calculate_trade_stats(self.trades_df)
         self.long_stats = calculate_trade_stats(self.trades_df.query("side == 'long'"))
-        self.short_stats = calculate_trade_stats(self.trades_df.query("side == 'short'"))
-    
+        self.short_stats = calculate_trade_stats(
+            self.trades_df.query("side == 'short'")
+        )
+
     def get_analysis(self) -> Dict[str, Any]:
         return {
             "trades": self.trades_df,
             "stats": self.stats,
             "long_stats": self.long_stats,
-            "short_stats": self.short_stats
+            "short_stats": self.short_stats,
         }
 
 
@@ -135,13 +139,15 @@ def calculate_trade_stats(trades: pd.DataFrame) -> Dict[str, Any]:
     winning_trades = sum(is_winning)
     losing_trades = total_trades - winning_trades
     winning_ratio = winning_trades / total_trades
-    
+
     total_profit = winning_trades_netpnl.sum()
     total_loss = losing_trades_netpnl.sum()
     try:
-        profit_factor = abs(total_profit/total_loss)
+        profit_factor = abs(total_profit / total_loss)
     except ZeroDivisionError:
         profit_factor = float("inf")
+
+    prr = calculate_prr(trades["net_pnl"])
 
     total_pnl = trades["trade_pnl"].sum()
     total_comm = trades["commission"].sum()
@@ -150,12 +156,12 @@ def calculate_trade_stats(trades: pd.DataFrame) -> Dict[str, Any]:
     avg_winning = winning_trades_netpnl.mean()
     avg_losing = losing_trades_netpnl.mean()
     try:
-        ratio_avg_win_loss = abs(avg_winning/avg_losing)
+        ratio_avg_win_loss = abs(avg_winning / avg_losing)
     except ZeroDivisionError:
         ratio_avg_win_loss = float("inf")
     largest_winning = winning_trades_netpnl.max()
     largest_losing = losing_trades_netpnl.min()
-    
+
     duration = trades["exit_time"] - trades["entry_time"]
     duration_in_days = duration.dt.total_seconds() / (3600 * 24)
 
@@ -163,33 +169,73 @@ def calculate_trade_stats(trades: pd.DataFrame) -> Dict[str, Any]:
     targets = np.where(trades["net_pnl"] < 0, -1, targets)
     longest_winning = find_largest_streak(targets, 1)
     longest_losing = find_largest_streak(targets, -1)
-    
-    stats.update({
-        "total_trades": total_trades,
-        "winning_trades": winning_trades,
-        "losing_trades": losing_trades,
-        "winning_ratio": winning_ratio,
-        "profit_factor": profit_factor,
-        "total_pnl": total_pnl,
-        "total_comm": total_comm,
-        "net_pnl": net_pnl,
-        "avg_trades": avg_trades,
-        "avg_winning": avg_winning,
-        "avg_losing": avg_losing,
-        "ratio_avg_win_loss": ratio_avg_win_loss,
-        "largest_winning": largest_winning,
-        "largest_losing": largest_losing,
-        "longest_winning_streak": longest_winning,
-        "longest_losing_streak": longest_losing,
-        "max_duration_in_days": duration_in_days.max(),
-        "avg_duration_in_days": duration_in_days.mean(),
-        "max_position_value": trades["value"].abs().max(),
-        "avg_position_value": trades["value"].abs().mean(),
-        "max_position_amount": trades["size"].abs().max(),
-        "avg_position_amount": trades["size"].abs().mean()
-    })
+
+    stats.update(
+        {
+            "total_trades": total_trades,
+            "winning_trades": winning_trades,
+            "losing_trades": losing_trades,
+            "winning_ratio": winning_ratio,
+            "profit_factor": profit_factor,
+            "pessimistic_return_ratio": prr,
+            "total_pnl": total_pnl,
+            "total_comm": total_comm,
+            "net_pnl": net_pnl,
+            "avg_trades": avg_trades,
+            "avg_winning": avg_winning,
+            "avg_losing": avg_losing,
+            "ratio_avg_win_loss": ratio_avg_win_loss,
+            "largest_winning": largest_winning,
+            "largest_losing": largest_losing,
+            "longest_winning_streak": longest_winning,
+            "longest_losing_streak": longest_losing,
+            "max_duration_in_days": duration_in_days.max(),
+            "avg_duration_in_days": duration_in_days.mean(),
+            "max_position_value": trades["value"].abs().max(),
+            "avg_position_value": trades["value"].abs().mean(),
+            "max_position_amount": trades["size"].abs().max(),
+            "avg_position_amount": trades["size"].abs().mean(),
+        }
+    )
 
     return stats
+
+
+def calculate_prr(netpnl: pd.Series) -> float:
+    """Calculate the Pessimistic Return Ratio (PRR) of a strategy. The function
+    takes into account the distribution of winning and losing trades,
+    penalizing strategies with a higher number of losing trades, and providing
+    a more conservative estimate of the strategy's performance.
+
+    Args:
+        netpnl (pd.Series): The net profit and loss of the strategy.
+
+    Returns:
+        float: The Pessimistic Return Ratio (PRR) of the strategy.
+    """
+    winning_trades = netpnl[netpnl > 0]
+    losing_trades = netpnl[netpnl < 0]
+
+    num_winning_trades = len(winning_trades)
+    num_losing_trades = len(losing_trades)
+
+    # the strategy needs to have at least 5 trades to be considered
+    if num_winning_trades < 2 or (num_winning_trades + num_losing_trades) < 5:
+        return 0
+
+    w_fac = 1 / np.sqrt(num_winning_trades)
+    l_fac = 1 / np.sqrt(num_losing_trades)
+
+    win_total = winning_trades.sum()
+    loss_total = abs(losing_trades.sum())
+
+    # remove possible outlier wins/losses
+    if num_losing_trades > 1:
+        win_total -= winning_trades.nlargest(1).mean()
+        loss_total -= losing_trades.nsmallest(1).mean()
+
+    prr = (1 - w_fac) / (1 + l_fac) * (1 + win_total) / (1 + loss_total)
+    return prr
 
 
 def find_largest_streak(nums: List[int], target: int) -> int:
