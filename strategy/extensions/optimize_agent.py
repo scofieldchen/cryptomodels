@@ -19,8 +19,8 @@ def get_backtest_summary(strat: bt.OptReturn) -> BacktestSummary:
 
 
 class SearchOptimalParameter:
-    """Implement a search algorithm to find optimal parameter values for a strategy.
-    
+    """A class that implements a search algorithm to find optimal parameter values for a strategy.
+
     First the algorithm tries to find a stable parameter interval, if it exists it picks the
     optimal parameter from the interval, if no stable parameter interval exists it uses the 
     default parameter or looks for peak performance
@@ -93,6 +93,7 @@ class SearchOptimalParameter:
         return stable_regions
 
     def search_optimal_parameter_from_plateaus(self, stable_region: Tuple[int, int]) -> Tuple[Union[int,float], float]:
+        """Searches for the optimal parameter value within a stable plateau."""
         start_idx, end_idx = stable_region
         performance_data_region = self.performance_data[start_idx:end_idx]
         optimal_param_idx = np.argmax(performance_data_region) + start_idx
@@ -101,12 +102,14 @@ class SearchOptimalParameter:
         return optimal_param, max_performance_metric
 
     def search_optimal_parameter_from_default(self) -> Tuple[Union[int,float], float]:
+        """Searches for the optimal parameter value using the default parameter."""
         param_values = np.array(self.parameter_data)
         default_param_idx = np.where(param_values == self.default_param)[0][0]
         default_performance_metric = self.performance_data[default_param_idx]
         return self.default_param, default_performance_metric
 
     def search_optimal_parameter_from_peak(self) -> Tuple[Union[int,float], float]:
+        """Searches for the optimal parameter value using the peak performance."""
         peak_performance_idx = np.argmax(self.performance_data)
         optimal_param = self.parameter_data[peak_performance_idx]
         peak_performance_metric = self.performance_data[peak_performance_idx]
@@ -139,9 +142,9 @@ class SearchOptimalParameter:
 
 
 class OptimizeAgent(BaseAgent):
-    """Public interface to optimize a strategy"""
+    """A class that provides a public interface to optimize a strategy"""
 
-    def run(self):
+    def run(self) -> None:
         """Run optimization with given parameters"""
         pass
 
@@ -153,17 +156,17 @@ class OptimizeAgent(BaseAgent):
                  peak_search: bool = False,
                  verbose: bool = False) -> OptimizeSummary:
         """Optimize a single parameter"""
-        # update strategy parameters
+        # Validate and update strategy parameters
         param.validate_parameters()
         strat_params = self.update_strat_params(**{param.name: param.scan_range})
 
-        # initialize backtest engine
+        # Initialize backtest engine
         cerebro = self.initialize_cerebro()
 
-        # add strategy
+        # Add strategy
         cerebro.optstrategy(self.strategy_class, **strat_params)
 
-        # run optimization
+        # Run optimization
         results = cerebro.run(tradehistory=True)
 
         # get backtest results
@@ -181,7 +184,7 @@ class OptimizeAgent(BaseAgent):
         )
         search_optimal_param.search()
 
-        return OptimizeSummary(
+        summary = OptimizeSummary(
             optimized_param_name=param.name,
             optimized_param_range=param.scan_range,
             backtest_results=bt_results,
@@ -190,3 +193,5 @@ class OptimizeAgent(BaseAgent):
             optimal_param_value=search_optimal_param.optimal_param_value,
             optimal_performance_metric=search_optimal_param.optimal_performance_metric
         )
+
+        return summary

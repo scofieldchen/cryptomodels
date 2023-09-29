@@ -50,27 +50,13 @@ class BaseAgent(ABC):
         return strat_params
 
     def initialize_cerebro(self) -> bt.Cerebro:
-        # backtest engine
         cerebro = bt.Cerebro()
-
-        # account settings
         cerebro.broker.set_cash(self.initial_capital)
         cerebro.broker.set_shortcash(False)
         cerebro.broker.setcommission(commission=self.commission, leverage=self.leverage)
-
-        # add datafeed
-        data = self.data_class(
-            dataname=self.filepath, fromdate=self.from_date, todate=self.to_date
-        )
+        data = self.data_class(dataname=self.filepath, fromdate=self.from_date, todate=self.to_date)
         cerebro.adddata(data, name=self.ticker)
-
-        # add analyzer
-        cerebro.addanalyzer(
-            ReturnAnalyzer,
-            _name="return_analyzer",
-            annualized_factor=self.annualized_factor,
-            initial_capital=self.initial_capital,
-        )
+        cerebro.addanalyzer(ReturnAnalyzer, _name="return_analyzer", annualized_factor=self.annualized_factor, 
+                            initial_capital=self.initial_capital)
         cerebro.addanalyzer(TradeAnalyzer, _name="trade_analyzer")
-
         return cerebro

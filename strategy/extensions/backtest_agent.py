@@ -3,24 +3,27 @@ from .data_types import BacktestSummary
 
 
 class BacktestAgent(BaseAgent):
-    """Public interface to backtest a strategy"""
+    """A class that provides a public interface to backtest a strategy"""
 
     def run(self, **kwargs) -> BacktestSummary:
-        """Run backtest with given strategy parameters, if not given, use default parameters"""
-        # update strategy parameters
+        """Runs a backtest with the given strategy parameters, or with default parameters if none are given"""
+        # Update strategy parameters
         strat_params = self.update_strat_params(**kwargs)
 
-        # initialize backtest engine
+        # Initialize backtest engine
         cerebro = self.initialize_cerebro()
 
-        # add strategy
+        # Add strategy
         cerebro.addstrategy(self.strategy_class, **strat_params)
 
-        # run strategy
-        res = cerebro.run(tradehistory=True)
+        # Run backtest
+        results = cerebro.run(tradehistory=True)
 
-        return BacktestSummary(
+        # Create a summary of the backtest results
+        summary = BacktestSummary(
             parameters=strat_params,
-            return_analyzer=res[0].analyzers.getbyname("return_analyzer"),
-            trade_analyzer=res[0].analyzers.getbyname("trade_analyzer"),
+            return_analyzer=results[0].analyzers.getbyname("return_analyzer"),
+            trade_analyzer=results[0].analyzers.getbyname("trade_analyzer"),
         )
+
+        return summary
