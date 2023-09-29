@@ -1,7 +1,15 @@
+from typing import Any, Dict
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.ticker import PercentFormatter
+
+
+def dict_to_str(d: Dict[str, Any]) -> str:
+    """Convert a dictionary to a string representation."""
+    key_value_list = [k + "=" + str(v) for k, v in d.items()]
+    return ",".join(key_value_list)
 
 
 def style_stats_table(stats_table: pd.DataFrame):

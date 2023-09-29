@@ -1,149 +1,161 @@
-import datetime as dt
 from copy import deepcopy
-from dataclasses import dataclass, field
-from enum import Enum
-from typing import Any, Dict, List, Sequence, Tuple, Type, Union
+from typing import List, Sequence, Tuple, Union
 
 import backtrader as bt
 import numpy as np
 import pandas as pd
-from backtrader import Strategy
-from backtrader.feeds import GenericCSVData
-from ffn.core import PerformanceStats
 
-from .analyzers import ReturnAnalyzer, TradeAnalyzer
-from .backtest_agent import BacktestSummary, get_backtest_summary
+from .base_agent import BaseAgent
+from .data_types import (BacktestSummary, OptimizeParameter, OptimizeSummary,
+                         StabilityType)
 
 
-class StabilityType(Enum):
-    ABSOLUTE_DEVIATION = 'absolute_deviation'
-    PERCENTAGE_DEVIATION = 'percentage_deviation'
-    STANDARD_DEVIATION = 'standard_deviation'
+def get_backtest_summary(strat: bt.OptReturn) -> BacktestSummary:
+    return BacktestSummary(
+        parameters=deepcopy(strat.params.__dict__),
+        return_analyzer=strat.analyzers.getbyname("return_analyzer"),
+        trade_analyzer=strat.analyzers.getbyname("trade_analyzer")
+    )
 
 
-@dataclass
-class OptimizeParameter:
-    """Store information about an optimized parameter."""
-    name: str
-    default: Union[int, float]
-    start: Union[int, float]
-    end: Union[int, float]
-    step: Union[int, float]
-    dtype: Type = float
-    other_params: Dict[str, Any] = field(default_factory=dict, repr=False)
-
-    @property
-    def scan_range(self) -> List[Union[int, float]]:
-        if self.dtype == int:
-            return list(range(self.start, self.end + self.step, self.step))
-        return np.arange(self.start, self.end + self.step, self.step).tolist()
+class SearchOptimalParameter:
+    """Implement a search algorithm to find optimal parameter values for a strategy.
     
-    def validate_parameters(self) -> None:
-        assert self.start <= self.end, "start must be less than or equal to end"
-        assert self.step > 0, "step must be greater than 0"
-        assert self.dtype in [int, float], "dtype must be int or float"
+    First the algorithm tries to find a stable parameter interval, if it exists it picks the
+    optimal parameter from the interval, if no stable parameter interval exists it uses the 
+    default parameter or looks for peak performance
 
+    Attributes:
+        parameter_data (Sequence[Union[int, float]]): A sequence of parameter values.
+        performance_data (Sequence[float]): A sequence of historical performance metrics.
+        stability_type (StabilityType): The type of stability threshold.
+        stability_threshold (float): The maximum difference between consecutive
+            performance metrics to consider a region as stable.
+        peak_search (bool): If True, the algorithm will look for peak performance if no stable
+            parameter interval exists.
+        default_param (Union[int, float]): The default parameter value to use if no stable
+            parameter interval exists and peak_search is False.
+        verbose (bool): If True, print out intermediate results.
+    """
+    def __init__(self,
+                 parameter_data: Sequence[Union[int, float]],
+                 performance_data: Sequence[float],
+                 stability_type: StabilityType = StabilityType.ABSOLUTE_DEVIATION,
+                 stability_threshold: float = 0.1,
+                 peak_search: bool = False,
+                 default_param: Union[int, float] = None,
+                 verbose: bool = False) -> None:
+        self.parameter_data = parameter_data
+        self.performance_data = performance_data
+        self.stability_type = stability_type
+        self.stability_threshold = stability_threshold
+        self.peak_search = peak_search
+        self.default_param = default_param
+        self.verbose = verbose
 
-@dataclass
-class OptimizeSummary:
-    """Store and analyze the results of an optimization run."""
-    optimized_param_name: str
-    optimized_param_range: List[Union[int, float]]
-    backtest_results: List[BacktestSummary] = field(repr=False)
-    
-    stable_regions: List[Tuple[int, int]] = field(default_factory=list, init=False, repr=False)
-    optimal_param_value: Union[int, float] = field(default=None, init=False, repr=False)
-    optimal_target_metric: float = field(default=0, init=False, repr=False)
+        self.stable_regions: List[Tuple[int, int]] = []
+        self.optimal_param_value: Union[int, float] = None
+        self.optimal_performance_metric: float = 0
 
-    def search_optimal_parameter(self,
-                                 target_metric_name: str = "pessimistic_return_ratio",
-                                 stability_type: StabilityType = StabilityType.PERCENTAGE_DEVIATION,
-                                 stability_threshold: float = 0.1,
-                                 use_default: bool = False,
-                                 default_value: Union[int, float] = None,
-                                 verbose: bool = False
-                                 ) -> None:
-        # get targets
-        target_metrics = [res.key_stats[target_metric_name] for res in self.backtest_results]
-        for param, metric in zip(self.optimized_param_range, target_metrics):
-            self.log(f"{self.optimized_param_name}={param}: {metric:.3f}", verbose)
-
-        # find stable parameter plateaus
-        self.stable_regions = find_stable_plateaus(target_metrics, stability_type, stability_threshold)
-
-        # If there is no stable parameter region, look for peak performance or use default values
-        # if there is a stable parameter region, determine optimal parameter
-        if self.stable_regions:
-            self.log(f"Stable regions found: {self.stable_regions}", verbose)
-            # Iterate over all stable regions, find the one that maximizes the objective function
-            # and pick the optimal parameters from that interval
-            for region in self.stable_regions:
-                optimal_param, target_metric = determine_optimal_param(
-                    self.optimized_param_range, target_metrics, region
-                )
-                if target_metric > self.optimal_target_metric:
-                    self.optimal_param_value = optimal_param
-                    self.optimal_target_metric = target_metric
-        else:
-            self.log(f"No stable regions found", verbose)
-            if use_default:
-                self.log("Using default value", verbose)
-                self.optimal_param_value = default_value
-            else:
-                self.log("Using peak performance", verbose)
-                idx = np.argmax(target_metrics)
-                self.optimal_param_value = self.optimized_param_range[idx]
-                self.optimal_target_metric = target_metrics[idx]
-
-        self.log(f"Optimal parameter: {self.optimal_param_value}", verbose)
-        self.log(f"Optimal target metric: {self.optimal_target_metric:.3f}", verbose)
-
-    def log(self, text: str, verbose: bool = False) -> None:
-        if verbose:
+    def log(self, text: str) -> None:
+        if self.verbose:
             print(text)
 
-    def plot_optimal_parameter(self):
-        pass
+    def find_stable_plateaus(self) -> List[Tuple[int, int]]:
+        """Find stable performance plateaus in the given performance data."""
+        stable_regions = []
+        start_index = 0
+        std_dev = np.std(self.performance_data)
+
+        for i in range(1, len(self.performance_data) - 1):
+            prev_diff = np.abs(self.performance_data[i] - self.performance_data[i - 1])
+            next_diff = np.abs(self.performance_data[i + 1] - self.performance_data[i])
+
+            if self.stability_type is StabilityType.ABSOLUTE_DEVIATION:
+                if prev_diff <= self.stability_threshold and next_diff <= self.stability_threshold:
+                    continue
+            elif self.stability_type is StabilityType.PERCENTAGE_DEVIATION:
+                prev_diff = np.abs((self.performance_data[i] - self.performance_data[i - 1]) / self.performance_data[i - 1])
+                next_diff = np.abs((self.performance_data[i + 1] - self.performance_data[i]) / self.performance_data[i])
+                if prev_diff <= self.stability_threshold and next_diff <= self.stability_threshold:
+                    continue
+            elif self.stability_type is StabilityType.STANDARD_DEVIATION:
+                if prev_diff <= self.stability_threshold * std_dev and next_diff <= self.stability_threshold * std_dev:
+                    continue
+            
+            if i - start_index > 1:
+                stable_regions.append((start_index, i))
+            start_index = i + 1
+
+        if len(self.performance_data) - start_index > 1:
+            stable_regions.append((start_index, len(self.performance_data) - 1))
+
+        return stable_regions
+
+    def search_optimal_parameter_from_plateaus(self, stable_region: Tuple[int, int]) -> Tuple[Union[int,float], float]:
+        start_idx, end_idx = stable_region
+        performance_data_region = self.performance_data[start_idx:end_idx]
+        optimal_param_idx = np.argmax(performance_data_region) + start_idx
+        optimal_param = self.parameter_data[optimal_param_idx]
+        max_performance_metric = np.max(performance_data_region)
+        return optimal_param, max_performance_metric
+
+    def search_optimal_parameter_from_default(self) -> Tuple[Union[int,float], float]:
+        param_values = np.array(self.parameter_data)
+        default_param_idx = np.where(param_values == self.default_param)[0][0]
+        default_performance_metric = self.performance_data[default_param_idx]
+        return self.default_param, default_performance_metric
+
+    def search_optimal_parameter_from_peak(self) -> Tuple[Union[int,float], float]:
+        peak_performance_idx = np.argmax(self.performance_data)
+        optimal_param = self.parameter_data[peak_performance_idx]
+        peak_performance_metric = self.performance_data[peak_performance_idx]
+        return optimal_param, peak_performance_metric
+
+    def search(self) -> None:
+        """Public interface to search for optimal parameter value."""
+        for param, metric in zip(self.parameter_data, self.performance_data):
+            self.log(f"{param} --> {metric:.4f}")
+
+        self.stable_regions = self.find_stable_plateaus()
+
+        if self.stable_regions:
+            self.log(f"Stable regions found: {self.stable_regions}")
+            for region in self.stable_regions:
+                param, metric = self.search_optimal_parameter_from_plateaus(region)
+                if metric > self.optimal_performance_metric:
+                    self.optimal_param_value = param
+                    self.optimal_performance_metric = metric
+        else:
+            self.log(f"No stable regions found")
+            if self.peak_search:
+                self.optimal_param_value, self.optimal_performance_metric = self.search_optimal_parameter_from_peak()
+            else:
+                self.optimal_param_value, self.optimal_performance_metric = self.search_optimal_parameter_from_default()
+            
+        self.log(f"Optimal parameter: {self.optimal_param_value}")
+        self.log(f"Optimal performance metric: {self.optimal_performance_metric:.4f}")
 
 
-class OptimizeAgent:
+
+class OptimizeAgent(BaseAgent):
     """Public interface to optimize a strategy"""
-    def __init__(
-        self,
-        ticker: str,
-        filepath: str,
-        from_date: dt.datetime,
-        to_date: dt.datetime,
-        data_class: Type[GenericCSVData],
-        strategy_class: Type[Strategy],
-        initial_capital: float = 10000.0,
-        commission: float = 0.0,
-        leverage: int = 1,
-        annualized_factor: int = 365,
-        **default_strat_params
-    ) -> None:
-        self.ticker = ticker
-        self.filepath = filepath
-        self.from_date = from_date
-        self.to_date = to_date
-        self.data_class = data_class
-        self.strategy_class = strategy_class
-        self.initial_capital = initial_capital
-        self.commission = commission
-        self.leverage = leverage
-        self.annualized_factor = annualized_factor
-        self.default_strat_params = default_strat_params
 
-    def run(self, params: List[OptimizeParameter]) -> OptimizeSummary:
+    def run(self):
         """Run optimization with given parameters"""
         pass
 
-    def optimize(self, opt_param: OptimizeParameter) -> OptimizeSummary:
+    def optimize(self,
+                 param: OptimizeParameter,
+                 target_function: str = "pessimistic_return_ratio",
+                 stability_type: StabilityType = StabilityType.PERCENTAGE_DEVIATION,
+                 stability_threshold: float = 0.1,
+                 peak_search: bool = False,
+                 verbose: bool = False) -> OptimizeSummary:
         """Optimize a single parameter"""
         # update strategy parameters
-        opt_param.validate_parameters()
-        strat_params = deepcopy(self.default_strat_params)
-        strat_params.update({opt_param.name: opt_param.scan_range})
+        param.validate_parameters()
+        strat_params = self.update_strat_params(**{param.name: param.scan_range})
 
         # initialize backtest engine
         cerebro = self.initialize_cerebro()
@@ -154,99 +166,27 @@ class OptimizeAgent:
         # run optimization
         results = cerebro.run(tradehistory=True)
 
+        # get backtest results
         bt_results = [get_backtest_summary(res[0]) for res in results]
-        return OptimizeSummary(opt_param.name, opt_param.scan_range, bt_results)
 
-    def initialize_cerebro(self) -> bt.Cerebro:
-        # backtest engine
-        cerebro = bt.Cerebro()
-
-        # account settings
-        cerebro.broker.set_cash(self.initial_capital)
-        cerebro.broker.set_shortcash(False)
-        cerebro.broker.setcommission(commission=self.commission, leverage=self.leverage)
-
-        # add datafeed
-        data = self.data_class(
-            dataname=self.filepath, fromdate=self.from_date, todate=self.to_date
+        # search optimal parameter
+        search_optimal_param = SearchOptimalParameter(
+            parameter_data=param.scan_range,
+            performance_data=[res.key_stats[target_function] for res in bt_results],
+            stability_type=stability_type,
+            stability_threshold=stability_threshold,
+            peak_search=peak_search,
+            default_param=param.default,
+            verbose=verbose
         )
-        cerebro.adddata(data, name=self.ticker)
+        search_optimal_param.search()
 
-        # add analyzers
-        cerebro.addanalyzer(
-            ReturnAnalyzer,
-            _name="return_analyzer",
-            annualized_factor=self.annualized_factor,
-            initial_capital=self.initial_capital,
+        return OptimizeSummary(
+            optimized_param_name=param.name,
+            optimized_param_range=param.scan_range,
+            backtest_results=bt_results,
+            target_function=target_function,
+            stable_regions=search_optimal_param.stable_regions,
+            optimal_param_value=search_optimal_param.optimal_param_value,
+            optimal_performance_metric=search_optimal_param.optimal_performance_metric
         )
-        cerebro.addanalyzer(TradeAnalyzer, _name="trade_analyzer")
-
-        return cerebro
-
-
-def find_stable_plateaus(performance_data: Sequence[float],
-                         stability_type: StabilityType = StabilityType.ABSOLUTE_DEVIATION,
-                         stability_threshold: float = 0.1) -> List[Tuple[int, int]]:
-    """Find stable performance plateaus in the given performance data.
-    
-    Args:
-        performance_data (Sequence[float]): A list of historical performance metrics (e.g., Sharpe ratio,
-            return, or drawdown) for different parameter values.
-        stability_type (StabilityType, optional): The type of stability threshold.
-        stability_threshold (float, optional): The maximum difference between consecutive
-            performance metrics to consider a region as stable.
-
-    Returns:
-        List[Tuple[int, int]]: A list of tuples representing the start and end indices of the stable regions
-            in the performance data.
-    """
-    stable_regions = []
-    start_index = 0
-    std_dev = np.std(performance_data)
-
-    for i in range(1, len(performance_data) - 1):
-        prev_diff = np.abs(performance_data[i] - performance_data[i - 1])
-        next_diff = np.abs(performance_data[i + 1] - performance_data[i])
-
-        if stability_type is StabilityType.ABSOLUTE_DEVIATION:
-            if prev_diff <= stability_threshold and next_diff <= stability_threshold:
-                continue
-        elif stability_type is StabilityType.PERCENTAGE_DEVIATION:
-            prev_diff = np.abs((performance_data[i] - performance_data[i - 1]) / performance_data[i - 1])
-            next_diff = np.abs((performance_data[i + 1] - performance_data[i]) / performance_data[i])
-            if prev_diff <= stability_threshold and next_diff <= stability_threshold:
-                continue
-        elif stability_type is StabilityType.STANDARD_DEVIATION:
-            if prev_diff <= stability_threshold * std_dev and next_diff <= stability_threshold * std_dev:
-                continue
-        
-        if i - start_index > 1:
-            stable_regions.append((start_index, i))
-        start_index = i + 1
-
-    if len(performance_data) - start_index > 1:
-        stable_regions.append((start_index, len(performance_data) - 1))
-
-    return stable_regions
-    
-
-def determine_optimal_param(parameter_data: Sequence[Union[int, float]],
-                            performance_data: Sequence[float],
-                            stable_region: Tuple[int, int]) -> Tuple[Union[int,float], float]:
-    """Determine optimal parameter value within a stable region.
-    
-    Args:
-        parameter_data (Sequence[Union[int, float]]): A sequence of parameter values.
-        performace_data (Sequence[float]): A sequence of historical performance metrics.
-        stable_region (Tuple[int, int]): A tuple representing the start and end indices of a stable region.
-
-    Returns:
-        Tuple[Union[int,float], float]: A tuple representing the optimal parameter value and the maximum
-            performance metric within the stable region.
-    """
-    start_idx, end_idx = stable_region
-    performance_data_region = performance_data[start_idx:end_idx]
-    optimal_param_idx = np.argmax(performance_data_region) + start_idx
-    optimal_param = parameter_data[optimal_param_idx]
-    max_performance_metric = np.max(performance_data_region)
-    return optimal_param, max_performance_metric
