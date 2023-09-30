@@ -118,7 +118,8 @@ class SearchOptimalParameter:
     def search(self) -> None:
         """Public interface to search for optimal parameter value."""
         for param, metric in zip(self.parameter_data, self.performance_data):
-            self.log(f"{param} --> {metric:.4f}")
+            format_param = f"{float(param):.2f}" if isinstance(param, float) else param
+            self.log(f"{format_param} --> {metric:.4f}")
 
         self.stable_regions = self.find_stable_plateaus()
 
@@ -158,7 +159,7 @@ class OptimizeAgent(BaseAgent):
         """Optimize a single parameter"""
         # Validate and update strategy parameters
         param.validate_parameters()
-        strat_params = self.update_strat_params(**{param.name: param.scan_range})
+        strat_params = self.update_strat_params(**param.strategy_params)
 
         # Initialize backtest engine
         cerebro = self.initialize_cerebro()

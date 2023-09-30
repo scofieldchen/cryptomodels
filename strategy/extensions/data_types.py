@@ -1,3 +1,4 @@
+from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Tuple, Type, Union
@@ -93,6 +94,12 @@ class OptimizeParameter:
             return list(range(self.start, self.end + self.step, self.step))
         return np.arange(self.start, self.end + self.step, self.step).tolist()
     
+    @property
+    def strategy_params(self) -> Dict[str, Any]:
+        params = deepcopy(self.other_params)
+        params[self.name] = self.scan_range
+        return params
+    
     def validate_parameters(self) -> None:
         assert self.start <= self.end, "start must be less than or equal to end"
         assert self.step > 0, "step must be greater than 0"
@@ -122,7 +129,7 @@ class OptimizeSummary:
 
     @property
     def equity_curves(self) -> pd.DataFrame:
-        cols = [f"{self.optimized_param_name}={str(value)}" for value in self.optimized_param_range]
+        cols = [f"{self.optimized_param_name}={value}" for value in self.optimized_param_range]
         table = pd.concat([res.equity_curve for res in self.backtest_results], axis=1)
         table.columns = cols
         return table

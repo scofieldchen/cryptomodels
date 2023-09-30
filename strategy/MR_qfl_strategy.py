@@ -210,36 +210,27 @@ class QFLMeanReversion(bt.Strategy):
     params = (
         # ------------------------ direction ------------------------ #
         ("trade_mode", "long"),  # "long", "short", "both"
+
         # ------------------------ indicators ------------------------ #
-        ("lst_ma_type", "mean"),  # ladder supertrend, ma type, 'mean','median','high'
-        ("lst_period", 10),  # ladder supertrend, lookback period
-        ("lst_multiplier", 3.0),  # ladder supertrend, volatility multiplier
-        ("fisher_period", 10),  # fisher transform, lookback period
-        ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
-        ("atr_period", 14),  # atr, lookback period
+        ("lst_ma_type", "mean"),       # ladder supertrend, ma type, 'mean','median','high'
+        ("lst_period", 10),            # ladder supertrend, lookback period
+        ("lst_multiplier", 3.0),       # ladder supertrend, volatility multiplier
+        ("fisher_period", 10),         # fisher transform, lookback period
+        ("fisher_threshold", 2.0),     # fisher transform, overbought/oversold threshold
+        ("atr_period", 14),            # atr, lookback period
+        
         # ------------------------ orders ------------------------ #
-        ("order_value", 100),  # dollar amount for base order and safety order
-        ("order_deviation", 1.0),  # order price interval in atr
-        ("max_safety_orders", 3),  # max number of safety orders
-        (
-            "take_profit_atr_mult",
-            1.0,
-        ),  # volatility multiplier to calculate take profit price
-        ("enable_stop_loss", False),  # whether to enable stop loss
-        (
-            "stop_loss_atr_mult",
-            10.0,
-        ),  # volatility multiplier to calculate stop loss price
+        ("order_value", 100),          # dollar amount for base order and safety order
+        ("order_deviation", 1.0),      # order price interval in atr
+        ("max_safety_orders", 3),      # max number of safety orders
+        ("take_profit_atr_mult", 1.0), # volatility multiplier to calculate take profit price
+        ("enable_stop_loss", False),   # whether to enable stop loss
+        ("stop_loss_atr_mult", 10.0),  # volatility multiplier to calculate stop loss price
+        
         # ------------------------ utils ------------------------ #
-        (
-            "price_precision",
-            1,
-        ),  # the order price is accurate to the number of decimal places
-        (
-            "amount_precision",
-            3,
-        ),  # the order quantity is accurate to the number of decimal places
-        ("debug", False),  # print logs to console or not
+        ("price_precision", 1),    # the order price is accurate to the number of decimal places
+        ("amount_precision", 3),   # the order quantity is accurate to the number of decimal places
+        ("debug", False)           # print logs to console or not
     )
 
     def __init__(self):

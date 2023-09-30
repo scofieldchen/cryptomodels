@@ -15,9 +15,9 @@ def dict_to_str(d: Dict[str, Any]) -> str:
 def style_stats_table(stats_table: pd.DataFrame):
     return (
         stats_table.style.format(precision=2)
-        .format("{:.1%}", subset=["total_return", "cagr", "max_drawdown", "win_rate"])
+        .format("{:.1%}", subset=["total_return", "cagr", "max_drawdown", "avg_drawdown", "win_rate"])
         .bar(
-            subset=["total_return", "sharpe", "win_rate", "profit_factor"],
+            subset=["total_return", "sharpe", "win_rate", "profit_factor", "pessimistic_return_ratio"],
             axis=0,
             cmap="viridis",
             width=80,
