@@ -166,3 +166,22 @@ class MultipleOptimizeSummary:
     optimized_summary: List[OptimizeSummary] = field(repr=False)
     optimal_params: Dict[str, Union[int, float]] = field(repr=False)
     optimal_model: BacktestSummary = field(repr=False)
+
+    @property
+    def optimized_param_names(self) -> List[str]:
+        return [param.name for param in self.optimized_params]
+    
+    def get_scan_range_by_name(self, name: str) -> List[Union[int, float]]:
+        return self.optimized_params[self.optimized_param_names.index(name)].scan_range
+    
+    def get_optimized_summary_by_name(self, name: str) -> OptimizeSummary:
+        return self.optimized_summary[self.optimized_param_names.index(name)]
+    
+    def get_stats_table_by_name(self, name: str) -> pd.DataFrame:
+        return self.get_optimized_summary_by_name(name).stats_table
+    
+    def get_equity_curves_by_name(self, name: str) -> pd.DataFrame:
+        return self.get_optimized_summary_by_name(name).equity_curves
+    
+    def plot_optimal_parameter(self, name: str, width: int = 800, height: int = 500):
+        self.get_optimized_summary_by_name(name).plot_optimal_parameter(width, height)
