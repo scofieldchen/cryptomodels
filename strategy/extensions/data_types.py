@@ -110,7 +110,7 @@ class OptimizeParameter:
 class OptimizeSummary:
     """Store and analyze the results of an optimization run."""
     optimized_param_name: str
-    optimized_param_range: List[Union[int, float]]
+    optimized_param_range: List[Union[int, float]] = field(repr=False)
     backtest_results: List[BacktestSummary] = field(repr=False)
     target_function: str = field(repr=False)
     stable_regions: List[Tuple[int, int]] = field(repr=False)
@@ -157,3 +157,12 @@ class OptimizeSummary:
         fig.update_yaxes(title_text=self.target_function)
 
         fig.show()
+
+
+@dataclass
+class MultipleOptimizeSummary:
+    """Store and analyze the results of multiple optimization runs."""
+    optimized_params: List[OptimizeParameter]
+    optimized_summary: List[OptimizeSummary] = field(repr=False)
+    optimal_params: Dict[str, Union[int, float]] = field(repr=False)
+    optimal_model: BacktestSummary = field(repr=False)

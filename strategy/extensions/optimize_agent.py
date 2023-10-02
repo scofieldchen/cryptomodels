@@ -6,8 +6,9 @@ import numpy as np
 import pandas as pd
 
 from .base_agent import BaseAgent
-from .data_types import (BacktestSummary, OptimizeParameter, OptimizeSummary,
-                         StabilityType)
+from .backtest_agent import BacktestAgent
+from .data_types import (BacktestSummary, MultipleOptimizeSummary,
+                         OptimizeParameter, OptimizeSummary, StabilityType)
 
 
 def get_backtest_summary(strat: bt.OptReturn) -> BacktestSummary:
@@ -145,9 +146,64 @@ class SearchOptimalParameter:
 class OptimizeAgent(BaseAgent):
     """A class that provides a public interface to optimize a strategy"""
 
-    def run(self) -> None:
+    def run(self,
+            params: List[OptimizeParameter],
+            target_function: str = "pessimistic_return_ratio",
+            stability_type: StabilityType = StabilityType.PERCENTAGE_DEVIATION,
+            stability_threshold: float = 0.1,
+            peak_search: bool = False,
+            verbose: bool = False) -> MultipleOptimizeSummary:
         """Run optimization with given parameters"""
-        pass
+        # Optimize one parameter at a time, get the optimal parameter and store it for the next optimization
+        optimal_params = {}
+        optimized_summary = []
+        for param in params:
+            updated_param = deepcopy(param)
+            updated_param.other_params.update(optimal_params)
+            self.log(f"Optimizing {updated_param.name}...", verbose)
+            self.log(f"Scan range: {updated_param.scan_range}", verbose)
+            self.log(f"Other parameters: {updated_param.other_params}", verbose)
+            summary = self.optimize(
+                param=updated_param,
+                target_function=target_function,
+                stability_type=stability_type,
+                stability_threshold=stability_threshold,
+                peak_search=peak_search,
+                verbose=verbose
+            )
+            optimal_params[summary.optimized_param_name] = summary.optimal_param_value
+            optimized_summary.append(summary)
+            self.log(f"Current optimal params: {optimal_params}\n", verbose)
+
+        # Test the optimal parameter combination again
+        self.log("Testing optimal parameter combination...", verbose)
+        default_strat_params = deepcopy(self.default_strat_params)
+        default_strat_params.update(optimal_params)
+        backtest_agent = BacktestAgent(
+            ticker=self.ticker,
+            filepath=self.filepath,
+            from_date=self.from_date,
+            to_date=self.to_date,
+            data_class=self.data_class,
+            strategy_class=self.strategy_class,
+            initial_capital=self.initial_capital,
+            commission=self.commission,
+            leverage=self.leverage,
+            annualized_factor=self.annualized_factor,
+            **default_strat_params
+        )
+        backtest_summary = backtest_agent.run()
+        self.log("Optimization complete!", verbose)
+
+        # Create a summary of the optimization results
+        summary = MultipleOptimizeSummary(
+            optimized_params=params,
+            optimized_summary=optimized_summary,
+            optimal_params=optimal_params,
+            optimal_model=backtest_summary
+        )
+
+        return summary
 
     def optimize(self,
                  param: OptimizeParameter,
