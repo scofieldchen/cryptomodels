@@ -110,12 +110,25 @@ class TradeAnalyzer(Analyzer):
         )
 
     def stop(self) -> None:
+        stats = deepcopy(DEFAULT_TRADE_STATS)
         self.trades_df = pd.DataFrame.from_records(self.trades)
-        self.stats = calculate_trade_stats(self.trades_df)
-        self.long_stats = calculate_trade_stats(self.trades_df.query("side == 'long'"))
-        self.short_stats = calculate_trade_stats(
-            self.trades_df.query("side == 'short'")
-        )
+        
+        if self.trades_df.empty:
+            self.stats = stats
+            self.long_stats = stats
+            self.short_stats = stats
+        else:
+            self.stats = calculate_trade_stats(self.trades_df)
+            long_trades = self.trades_df.query("side == 'long'")
+            if long_trades.empty:
+                self.long_stats = stats
+            else:
+                self.long_stats = calculate_trade_stats(long_trades)
+            short_trades = self.trades_df.query("side == 'short'")
+            if short_trades.empty:
+                self.short_stats = stats
+            else:
+                self.short_stats = calculate_trade_stats(short_trades)
 
     def get_analysis(self) -> Dict[str, Any]:
         return {
@@ -128,10 +141,6 @@ class TradeAnalyzer(Analyzer):
 
 def calculate_trade_stats(trades: pd.DataFrame) -> Dict[str, Any]:
     """Calculate trade-based metrics from trades DataFrame"""
-    stats = deepcopy(DEFAULT_TRADE_STATS)
-    if trades.empty:
-        return stats
-
     total_trades = len(trades)
     is_winning = trades["net_pnl"] > 0
     winning_trades_netpnl = trades["net_pnl"][is_winning]
@@ -170,6 +179,7 @@ def calculate_trade_stats(trades: pd.DataFrame) -> Dict[str, Any]:
     longest_winning = find_largest_streak(targets, 1)
     longest_losing = find_largest_streak(targets, -1)
 
+    stats = deepcopy(DEFAULT_TRADE_STATS)
     stats.update(
         {
             "total_trades": total_trades,
