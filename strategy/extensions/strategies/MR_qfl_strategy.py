@@ -5,13 +5,10 @@ import backtrader as bt
 import numpy as np
 import pandas as pd
 
-from extensions.indicators.fisher import FisherTransform
-from extensions.indicators.ladder_supertrend import LadderSupertrend
+from extensions.indicators import FisherTransform, LadderSupertrend
 
 
-def get_deviation_from_base_price(
-    n: int, base_deviation: float, growth_factor: float = 2.0
-) -> float:
+def get_deviation_from_base_price(n: int, base_deviation: float, growth_factor: float = 2.0) -> float:
     """Get the deviation of the nth safety order from the base order price
 
     Args:
@@ -30,9 +27,7 @@ def get_deviation_from_base_price(
     return out
 
 
-def get_safety_order_price(
-    n: int, base_deviation: float, growth_factor: float, base_price: float
-) -> float:
+def get_safety_order_price(n: int, base_deviation: float, growth_factor: float, base_price: float) -> float:
     """Get entry price of the nth safety order
 
     Args:
@@ -49,9 +44,7 @@ def get_safety_order_price(
     return base_price * (1 - deviation)
 
 
-def get_safety_order_value(
-    n: int, base_value: float, growth_factor: float = 2.0
-) -> float:
+def get_safety_order_value(n: int, base_value: float, growth_factor: float = 2.0) -> float:
     """Get safety order's notional value(usd)
 
     Args:
@@ -74,136 +67,136 @@ class OrderType(Enum):
     ACTIVE_LIQUIDATION = "active_liquidation"
 
 
-class TradeAnalyzer(bt.Analyzer):
-    """Custom analyzer to analyze trades of QFL mean reversion strategy"""
+# class TradeAnalyzer(bt.Analyzer):
+#     """Custom analyzer to analyze trades of QFL mean reversion strategy"""
 
-    def __init__(self):
-        self.output = []
+#     def __init__(self):
+#         self.output = []
 
-        # keep track of worst price since trade starts
-        self.worst_price = None
-        self.worst_price_time = None
+#         # keep track of worst price since trade starts
+#         self.worst_price = None
+#         self.worst_price_time = None
 
-        # get leverage to calculate required margin
-        self.leverage = self.strategy.broker.getcommissioninfo(self.data).get_leverage()
+#         # get leverage to calculate required margin
+#         self.leverage = self.strategy.broker.getcommissioninfo(self.data).get_leverage()
 
-    def notify_trade(self, trade):
-        if not trade.isclosed:
-            return
+#     def notify_trade(self, trade):
+#         if not trade.isclosed:
+#             return
 
-        safety_orders = self.get_safety_orders(trade)
-        entry_orders = self.get_entry_orders(trade)
-        total_value = sum(
-            [order.executed.price * order.executed.size for order in entry_orders]
-        )
-        total_amount = sum([order.executed.size for order in entry_orders])
-        try:
-            avg_entry_price = total_value / total_amount
-        except ZeroDivisionError:
-            avg_entry_price = 0.0
+#         safety_orders = self.get_safety_orders(trade)
+#         entry_orders = self.get_entry_orders(trade)
+#         total_value = sum(
+#             [order.executed.price * order.executed.size for order in entry_orders]
+#         )
+#         total_amount = sum([order.executed.size for order in entry_orders])
+#         try:
+#             avg_entry_price = total_value / total_amount
+#         except ZeroDivisionError:
+#             avg_entry_price = 0.0
 
-        self.output.append(
-            {
-                "ticker": self.data._name,
-                "side": "long" if trade.history[0].event.size > 0 else "short",
-                "entry_price": trade.history[0].event.price,
-                "exit_price": trade.history[-1].event.price,
-                "safety_orders": len(safety_orders),
-                "total_value": abs(total_value),
-                "total_amount": abs(total_amount),
-                "required_capital": abs(total_value / self.leverage),
-                "avg_entry_price": avg_entry_price,
-                "trade_pnl": trade.pnl,
-                "commission": trade.commission,
-                "net_pnl": trade.pnlcomm,
-                "worst_price": self.worst_price,
-                "worst_price_time": self.worst_price_time,
-                "entry_time": bt.num2date(trade.dtopen),
-                "exit_time": bt.num2date(trade.dtclose),
-            }
-        )
+#         self.output.append(
+#             {
+#                 "ticker": self.data._name,
+#                 "side": "long" if trade.history[0].event.size > 0 else "short",
+#                 "entry_price": trade.history[0].event.price,
+#                 "exit_price": trade.history[-1].event.price,
+#                 "safety_orders": len(safety_orders),
+#                 "total_value": abs(total_value),
+#                 "total_amount": abs(total_amount),
+#                 "required_capital": abs(total_value / self.leverage),
+#                 "avg_entry_price": avg_entry_price,
+#                 "trade_pnl": trade.pnl,
+#                 "commission": trade.commission,
+#                 "net_pnl": trade.pnlcomm,
+#                 "worst_price": self.worst_price,
+#                 "worst_price_time": self.worst_price_time,
+#                 "entry_time": bt.num2date(trade.dtopen),
+#                 "exit_time": bt.num2date(trade.dtclose),
+#             }
+#         )
 
-    def next(self):
-        pos = self.strategy.position.size
+#     def next(self):
+#         pos = self.strategy.position.size
 
-        if pos > 0:
-            if self.worst_price is None:
-                self.worst_price = self.data.low[0]
-                self.worst_price_time = self.data.datetime.datetime(0)
-            else:
-                if self.data.low[0] < self.worst_price:
-                    self.worst_price = self.data.low[0]
-                    self.worst_price_time = self.data.datetime.datetime(0)
-        elif pos < 0:
-            if self.worst_price is None:
-                self.worst_price = self.data.high[0]
-                self.worst_price_time = self.data.datetime.datetime(0)
-            else:
-                if self.data.high[0] > self.worst_price:
-                    self.worst_price = self.data.high[0]
-                    self.worst_price_time = self.data.datetime.datetime(0)
-        else:
-            self.worst_price = None
+#         if pos > 0:
+#             if self.worst_price is None:
+#                 self.worst_price = self.data.low[0]
+#                 self.worst_price_time = self.data.datetime.datetime(0)
+#             else:
+#                 if self.data.low[0] < self.worst_price:
+#                     self.worst_price = self.data.low[0]
+#                     self.worst_price_time = self.data.datetime.datetime(0)
+#         elif pos < 0:
+#             if self.worst_price is None:
+#                 self.worst_price = self.data.high[0]
+#                 self.worst_price_time = self.data.datetime.datetime(0)
+#             else:
+#                 if self.data.high[0] > self.worst_price:
+#                     self.worst_price = self.data.high[0]
+#                     self.worst_price_time = self.data.datetime.datetime(0)
+#         else:
+#             self.worst_price = None
 
-    def get_safety_orders(self, trade):
-        return [
-            x.event.order
-            for x in trade.history
-            if x.event.order.info.order_type is OrderType.SAFETY_ORDER
-        ]
+#     def get_safety_orders(self, trade):
+#         return [
+#             x.event.order
+#             for x in trade.history
+#             if x.event.order.info.order_type is OrderType.SAFETY_ORDER
+#         ]
 
-    def get_entry_orders(self, trade):
-        return [
-            x.event.order
-            for x in trade.history
-            if x.event.order.info.order_type
-            in [OrderType.BASE_ORDER, OrderType.SAFETY_ORDER]
-        ]
+#     def get_entry_orders(self, trade):
+#         return [
+#             x.event.order
+#             for x in trade.history
+#             if x.event.order.info.order_type
+#             in [OrderType.BASE_ORDER, OrderType.SAFETY_ORDER]
+#         ]
 
-    def get_analysis(self):
-        trades = pd.DataFrame.from_records(self.output)
+#     def get_analysis(self):
+#         trades = pd.DataFrame.from_records(self.output)
 
-        total = len(trades)
-        is_winning = trades["net_pnl"] > 0
-        winning = sum(is_winning)
-        losing = total - winning
-        winning_ratio = winning / total
+#         total = len(trades)
+#         is_winning = trades["net_pnl"] > 0
+#         winning = sum(is_winning)
+#         losing = total - winning
+#         winning_ratio = winning / total
 
-        total_profit = trades["net_pnl"][is_winning].sum()
-        total_loss = trades["net_pnl"][~is_winning].sum()
-        profit_factor = abs(total_profit / total_loss)
+#         total_profit = trades["net_pnl"][is_winning].sum()
+#         total_loss = trades["net_pnl"][~is_winning].sum()
+#         profit_factor = abs(total_profit / total_loss)
 
-        duration = trades["exit_time"] - trades["entry_time"]
-        duration_in_hours = duration.dt.total_seconds() / 3600
-        duration_in_days = duration_in_hours / 24
+#         duration = trades["exit_time"] - trades["entry_time"]
+#         duration_in_hours = duration.dt.total_seconds() / 3600
+#         duration_in_days = duration_in_hours / 24
 
-        deviation = trades["worst_price"] / trades["entry_price"] - 1
+#         deviation = trades["worst_price"] / trades["entry_price"] - 1
 
-        return {
-            "trades": trades,
-            "total_trades": total,
-            "winning_trades": winning,
-            "losing_trades": losing,
-            "winning_ratio": winning_ratio,
-            "profit_factor": profit_factor,
-            "max_duration_in_hours": np.max(duration_in_hours),
-            "avg_duration_in_hours": np.mean(duration_in_hours),
-            "max_duration_in_days": np.max(duration_in_days),
-            "avg_duration_in_days": np.mean(duration_in_days),
-            "max_position_value": np.max(trades["total_value"]),
-            "avg_position_value": np.mean(trades["total_value"]),
-            "max_position_amount": np.max(trades["total_amount"]),
-            "avg_position_amount": np.mean(trades["total_amount"]),
-            "max_required_capital": np.max(trades["required_capital"]),
-            "avg_required_capital": np.mean(trades["required_capital"]),
-            "total_pnl": np.sum(trades["trade_pnl"]),
-            "total_comm": np.sum(trades["commission"]),
-            "net_pnl": np.sum(trades["net_pnl"]),
-            "max_deviation": np.max(np.abs(deviation)),
-            "avg_deviation": np.mean(np.abs(deviation)),
-            "max_so_used": np.max(trades["safety_orders"]),
-            "avg_so_used": np.mean(trades["safety_orders"]),
-        }
+#         return {
+#             "trades": trades,
+#             "total_trades": total,
+#             "winning_trades": winning,
+#             "losing_trades": losing,
+#             "winning_ratio": winning_ratio,
+#             "profit_factor": profit_factor,
+#             "max_duration_in_hours": np.max(duration_in_hours),
+#             "avg_duration_in_hours": np.mean(duration_in_hours),
+#             "max_duration_in_days": np.max(duration_in_days),
+#             "avg_duration_in_days": np.mean(duration_in_days),
+#             "max_position_value": np.max(trades["total_value"]),
+#             "avg_position_value": np.mean(trades["total_value"]),
+#             "max_position_amount": np.max(trades["total_amount"]),
+#             "avg_position_amount": np.mean(trades["total_amount"]),
+#             "max_required_capital": np.max(trades["required_capital"]),
+#             "avg_required_capital": np.mean(trades["required_capital"]),
+#             "total_pnl": np.sum(trades["trade_pnl"]),
+#             "total_comm": np.sum(trades["commission"]),
+#             "net_pnl": np.sum(trades["net_pnl"]),
+#             "max_deviation": np.max(np.abs(deviation)),
+#             "avg_deviation": np.mean(np.abs(deviation)),
+#             "max_so_used": np.max(trades["safety_orders"]),
+#             "avg_so_used": np.mean(trades["safety_orders"]),
+#         }
 
 
 class QFLMeanReversion(bt.Strategy):

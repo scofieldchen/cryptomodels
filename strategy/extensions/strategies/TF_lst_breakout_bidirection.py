@@ -1,10 +1,8 @@
 import backtrader as bt
 import numpy as np
 
-from extensions.indicators.fisher import FisherTransform
-from extensions.indicators.ladder_supertrend import LadderSupertrend
-from extensions.indicators.supertrend import SuperTrend
-from extensions.template_strategy import TemplateStrategy
+from extensions.indicators import FisherTransform, LadderSupertrend, SuperTrend 
+from .template import TemplateStrategy
 
 
 class LadderSupertrendBreakout(TemplateStrategy):
