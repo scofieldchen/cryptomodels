@@ -27,6 +27,10 @@ class BacktestSummary:
     @property
     def equity_curve(self) -> pd.Series:
         return self.return_analyzer.get_analysis()["equity_curve"]
+    
+    @property
+    def final_capital(self) -> float:
+        return self.equity_curve.iloc[-1]
 
     @property
     def performance_stats(self) -> PerformanceStats:
