@@ -8,7 +8,9 @@ import pandas as pd
 from extensions.indicators import FisherTransform, LadderSupertrend
 
 
-def get_deviation_from_base_price(n: int, base_deviation: float, growth_factor: float = 2.0) -> float:
+def get_deviation_from_base_price(
+    n: int, base_deviation: float, growth_factor: float = 2.0
+) -> float:
     """Get the deviation of the nth safety order from the base order price
 
     Args:
@@ -27,7 +29,9 @@ def get_deviation_from_base_price(n: int, base_deviation: float, growth_factor: 
     return out
 
 
-def get_safety_order_price(n: int, base_deviation: float, growth_factor: float, base_price: float) -> float:
+def get_safety_order_price(
+    n: int, base_deviation: float, growth_factor: float, base_price: float
+) -> float:
     """Get entry price of the nth safety order
 
     Args:
@@ -44,7 +48,9 @@ def get_safety_order_price(n: int, base_deviation: float, growth_factor: float, 
     return base_price * (1 - deviation)
 
 
-def get_safety_order_value(n: int, base_value: float, growth_factor: float = 2.0) -> float:
+def get_safety_order_value(
+    n: int, base_value: float, growth_factor: float = 2.0
+) -> float:
     """Get safety order's notional value(usd)
 
     Args:
@@ -201,29 +207,22 @@ class OrderType(Enum):
 
 class QFLMeanReversion(bt.Strategy):
     params = (
-        # ------------------------ direction ------------------------ #
         ("trade_mode", "long"),  # "long", "short", "both"
-
-        # ------------------------ indicators ------------------------ #
-        ("lst_ma_type", "mean"),       # ladder supertrend, ma type, 'mean','median','high'
-        ("lst_period", 10),            # ladder supertrend, lookback period
-        ("lst_multiplier", 3.0),       # ladder supertrend, volatility multiplier
-        ("fisher_period", 10),         # fisher transform, lookback period
-        ("fisher_threshold", 2.0),     # fisher transform, overbought/oversold threshold
-        ("atr_period", 14),            # atr, lookback period
-        
-        # ------------------------ orders ------------------------ #
-        ("order_value", 100),          # dollar amount for base order and safety order
-        ("order_deviation", 1.0),      # order price interval in atr
-        ("max_safety_orders", 3),      # max number of safety orders
-        ("take_profit_atr_mult", 1.0), # volatility multiplier to calculate take profit price
-        ("enable_stop_loss", False),   # whether to enable stop loss
-        ("stop_loss_atr_mult", 10.0),  # volatility multiplier to calculate stop loss price
-        
-        # ------------------------ utils ------------------------ #
-        ("price_precision", 1),    # the order price is accurate to the number of decimal places
-        ("amount_precision", 3),   # the order quantity is accurate to the number of decimal places
-        ("debug", False)           # print logs to console or not
+        ("lst_ma_type", "mean"),  # ladder supertrend, ma type, 'mean','median','high'
+        ("lst_period", 10),  # ladder supertrend, lookback period
+        ("lst_multiplier", 3.0),  # ladder supertrend, volatility multiplier
+        ("fisher_period", 10),  # fisher transform, lookback period
+        ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
+        ("atr_period", 14),  # atr, lookback period
+        ("order_value", 100),  # dollar amount for base order and safety order
+        ("order_deviation", 1.0),  # order price interval in atr
+        ("max_safety_orders", 3),  # max number of safety orders
+        ("take_profit_atr_mult", 1.0),
+        ("enable_stop_loss", False),
+        ("stop_loss_atr_mult", 10.0),
+        ("price_precision", 1),
+        ("amount_precision", 3),
+        ("debug", False),
     )
 
     def __init__(self):

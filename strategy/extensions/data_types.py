@@ -1,3 +1,4 @@
+import datetime as dt
 from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import Enum
@@ -7,19 +8,32 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 from ffn.core import PerformanceStats
+from backtrader.feeds import GenericCSVData
+from backtrader import Strategy
 
 from .analyzers import ReturnAnalyzer, TradeAnalyzer
 
 
-class StabilityType(Enum):
-    ABSOLUTE_DEVIATION = 'absolute_deviation'
-    PERCENTAGE_DEVIATION = 'percentage_deviation'
-    STANDARD_DEVIATION = 'standard_deviation'
+@dataclass
+class BacktestConfig:
+    """Store configuration parameters for backtesting."""
+
+    ticker: str
+    filepath: str
+    from_date: dt.datetime
+    to_date: dt.datetime
+    data_class: Type[GenericCSVData]
+    strategy_class: Type[Strategy]
+    initial_capital: float = 10000.0
+    commission: float = 0.0
+    leverage: int = 1
+    annualized_factor: int = 365
 
 
 @dataclass
-class BacktestSummary:
+class BacktestResult:
     """Store and analyze the results of a backtest run."""
+
     parameters: Dict[str, Any]
     return_analyzer: ReturnAnalyzer = field(repr=False)
     trade_analyzer: TradeAnalyzer = field(repr=False)
@@ -27,7 +41,7 @@ class BacktestSummary:
     @property
     def equity_curve(self) -> pd.Series:
         return self.return_analyzer.get_analysis()["equity_curve"]
-    
+
     @property
     def final_capital(self) -> float:
         return self.equity_curve.iloc[-1]
@@ -79,11 +93,12 @@ class BacktestSummary:
                 pessimistic_return_ratio=trade_stats["pessimistic_return_ratio"],
             )
         )
-    
+
 
 @dataclass
-class OptimizeParameter:
-    """Store information about an optimized parameter."""
+class OptimizedParameter:
+    """Store information on a parameter to be optimized."""
+
     name: str
     default: Union[int, float]
     start: Union[int, float]
@@ -97,13 +112,13 @@ class OptimizeParameter:
         if self.dtype == int:
             return list(range(self.start, self.end + self.step, self.step))
         return np.arange(self.start, self.end + self.step, self.step).tolist()
-    
+
     @property
     def strategy_params(self) -> Dict[str, Any]:
         params = deepcopy(self.other_params)
         params[self.name] = self.scan_range
         return params
-    
+
     def validate_parameters(self) -> None:
         assert self.start <= self.end, "start must be less than or equal to end"
         assert self.step > 0, "step must be greater than 0"
@@ -111,11 +126,11 @@ class OptimizeParameter:
 
 
 @dataclass
-class OptimizeSummary:
-    """Store and analyze the results of an optimization run."""
-    optimized_param_name: str
-    optimized_param_range: List[Union[int, float]] = field(repr=False)
-    backtest_results: List[BacktestSummary] = field(repr=False)
+class ParameterOptimizationResult:
+    """Store information on the results of a single parameter optimization."""
+
+    optimized_parameter: OptimizedParameter
+    backtest_results: List[BacktestResult] = field(repr=False)
     target_function: str = field(repr=False)
     stable_regions: List[Tuple[int, int]] = field(repr=False)
     optimal_param_value: Union[int, float] = field(repr=False)
@@ -124,68 +139,85 @@ class OptimizeSummary:
     @property
     def stats_table(self) -> pd.DataFrame:
         stats = [
-            {**{self.optimized_param_name: param_value}, **bt_res.key_stats}
+            {**{self.optimized_parameter.name: param_value}, **bt_res.key_stats}
             for param_value, bt_res in zip(
-                self.optimized_param_range, self.backtest_results
+                self.optimized_parameter.scan_range, self.backtest_results
             )
         ]
         return pd.DataFrame.from_records(stats)
 
     @property
     def equity_curves(self) -> pd.DataFrame:
-        cols = [f"{self.optimized_param_name}={value}" for value in self.optimized_param_range]
+        cols = [
+            f"{self.optimized_parameter.name}={value}"
+            for value in self.optimized_parameter.scan_range
+        ]
         table = pd.concat([res.equity_curve for res in self.backtest_results], axis=1)
         table.columns = cols
         return table
-    
+
     def plot_optimal_parameter(self, width: int = 800, height: int = 500):
         # get performance data
         y = self.stats_table[self.target_function].values
 
         # plot performance data against parameter
-        fig = px.line(x=self.optimized_param_range, y=y, width=width, height=height, markers=True,
-                      title=f"{self.target_function} vs {self.optimized_param_name}")
+        fig = px.line(
+            x=self.optimized_parameter.scan_range,
+            y=y,
+            width=width,
+            height=height,
+            markers=True,
+            title=f"{self.target_function} vs {self.optimized_parameter.name}",
+        )
 
         # plot stable regions
         for start_idx, end_idx in self.stable_regions:
-            x0 = self.optimized_param_range[start_idx]
-            x1 = self.optimized_param_range[end_idx]
+            x0 = self.optimized_parameter.scan_range[start_idx]
+            x1 = self.optimized_parameter.scan_range[end_idx]
             fig.add_vrect(x0=x0, x1=x1, line_width=0, fillcolor="lime", opacity=0.4)
 
         # plot final optimal parameter
-        fig.add_vline(x=self.optimal_param_value, line_width=2, line_dash="dot", line_color="red")
-        fig.add_hline(y=self.optimal_performance_metric, line_width=2, line_dash="dot", line_color="red")
+        fig.add_vline(
+            x=self.optimal_param_value, line_width=2, line_dash="dot", line_color="red"
+        )
+        fig.add_hline(
+            y=self.optimal_performance_metric,
+            line_width=2,
+            line_dash="dot",
+            line_color="red",
+        )
 
         # update x-axis label and y-axis label
-        fig.update_xaxes(title_text=self.optimized_param_name)
+        fig.update_xaxes(title_text=self.optimized_parameter.name)
         fig.update_yaxes(title_text=self.target_function)
 
         fig.show()
 
 
-@dataclass
-class MultipleOptimizeSummary:
-    """Store and analyze the results of multiple optimization runs."""
-    optimized_params: List[OptimizeParameter]
-    optimized_summary: List[OptimizeSummary] = field(repr=False)
-    optimal_params: Dict[str, Union[int, float]] = field(repr=False)
-    optimal_model: BacktestSummary = field(repr=False)
+# @dataclass
+# class MultipleOptimizeSummary:
+#     """Store and analyze the results of multiple optimization runs."""
 
-    @property
-    def optimized_param_names(self) -> List[str]:
-        return [param.name for param in self.optimized_params]
-    
-    def get_scan_range_by_name(self, name: str) -> List[Union[int, float]]:
-        return self.optimized_params[self.optimized_param_names.index(name)].scan_range
-    
-    def get_optimized_summary_by_name(self, name: str) -> OptimizeSummary:
-        return self.optimized_summary[self.optimized_param_names.index(name)]
-    
-    def get_stats_table_by_name(self, name: str) -> pd.DataFrame:
-        return self.get_optimized_summary_by_name(name).stats_table
-    
-    def get_equity_curves_by_name(self, name: str) -> pd.DataFrame:
-        return self.get_optimized_summary_by_name(name).equity_curves
-    
-    def plot_optimal_parameter(self, name: str, width: int = 800, height: int = 500):
-        self.get_optimized_summary_by_name(name).plot_optimal_parameter(width, height)
+#     optimized_params: List[OptimizeParameter]
+#     optimized_summary: List[OptimizeSummary] = field(repr=False)
+#     optimal_params: Dict[str, Union[int, float]] = field(repr=False)
+#     optimal_model: BacktestSummary = field(repr=False)
+
+#     @property
+#     def optimized_param_names(self) -> List[str]:
+#         return [param.name for param in self.optimized_params]
+
+#     def get_scan_range_by_name(self, name: str) -> List[Union[int, float]]:
+#         return self.optimized_params[self.optimized_param_names.index(name)].scan_range
+
+#     def get_optimized_summary_by_name(self, name: str) -> OptimizeSummary:
+#         return self.optimized_summary[self.optimized_param_names.index(name)]
+
+#     def get_stats_table_by_name(self, name: str) -> pd.DataFrame:
+#         return self.get_optimized_summary_by_name(name).stats_table
+
+#     def get_equity_curves_by_name(self, name: str) -> pd.DataFrame:
+#         return self.get_optimized_summary_by_name(name).equity_curves
+
+#     def plot_optimal_parameter(self, name: str, width: int = 800, height: int = 500):
+#         self.get_optimized_summary_by_name(name).plot_optimal_parameter(width, height)
