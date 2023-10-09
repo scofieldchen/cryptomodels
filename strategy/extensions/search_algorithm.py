@@ -1,16 +1,13 @@
 from typing import List, Tuple, Union, Sequence
 import numpy as np
 
+from .utils import log
+
 
 class StabilityType:
     ABSOLUTE_DEVIATION = "absolute_deviation"
     PERCENTAGE_DEVIATION = "percentage_deviation"
     STANDARD_DEVIATION = "standard_deviation"
-
-
-def log(text: str, verbose: bool) -> None:
-    if verbose:
-        print(text)
 
 
 def find_stable_plateaus(

@@ -1,17 +1,18 @@
 import datetime as dt
 from copy import deepcopy
 from dataclasses import dataclass, field
-from enum import Enum
 from typing import Any, Dict, List, Tuple, Type, Union
 
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objs as go
 from ffn.core import PerformanceStats
 from backtrader.feeds import GenericCSVData
 from backtrader import Strategy
 
 from .analyzers import ReturnAnalyzer, TradeAnalyzer
+from .utils import plot_train_test_equity_curve
 
 
 @dataclass
@@ -22,6 +23,24 @@ class BacktestConfig:
     filepath: str
     from_date: dt.datetime
     to_date: dt.datetime
+    data_class: Type[GenericCSVData]
+    strategy_class: Type[Strategy]
+    initial_capital: float = 10000.0
+    commission: float = 0.0
+    leverage: int = 1
+    annualized_factor: int = 365
+
+
+@dataclass
+class TrainTestBacktestConfig:
+    """Store configuration parameters for train-test backtesting."""
+
+    ticker: str
+    filepath: str
+    train_from_date: dt.datetime
+    train_to_date: dt.datetime
+    test_from_date: dt.datetime
+    test_to_date: dt.datetime
     data_class: Type[GenericCSVData]
     strategy_class: Type[Strategy]
     initial_capital: float = 10000.0
@@ -92,6 +111,32 @@ class BacktestResult:
                 profit_factor=trade_stats["profit_factor"],
                 pessimistic_return_ratio=trade_stats["pessimistic_return_ratio"],
             )
+        )
+
+
+@dataclass
+class TrainTestBacktestResult:
+    """Store and analyze the results of a train-test backtest."""
+
+    train_backtest_result: BacktestResult = field(repr=False)
+    test_backtest_result: BacktestResult = field(repr=False)
+
+    @property
+    def train_test_stats_table(self) -> pd.DataFrame:
+        return pd.concat(
+            {
+                "train": self.train_backtest_result.key_stats,
+                "test": self.test_backtest_result.key_stats,
+            },
+            axis=1,
+        )
+
+    def plot_equity_curve(self, width: int = 1000, height: int = 618):
+        plot_train_test_equity_curve(
+            self.train_backtest_result.equity_curve,
+            self.test_backtest_result.equity_curve,
+            width,
+            height,
         )
 
 
@@ -194,30 +239,35 @@ class ParameterOptimizationResult:
         fig.show()
 
 
-# @dataclass
-# class MultipleOptimizeSummary:
-#     """Store and analyze the results of multiple optimization runs."""
+@dataclass
+class TrainTestParameterOptimizationResult:
+    """Store information on the results of a train-test parameter optimization."""
 
-#     optimized_params: List[OptimizeParameter]
-#     optimized_summary: List[OptimizeSummary] = field(repr=False)
-#     optimal_params: Dict[str, Union[int, float]] = field(repr=False)
-#     optimal_model: BacktestSummary = field(repr=False)
+    train_backtest_result: BacktestResult
+    train_optimization_result: ParameterOptimizationResult
+    test_backtest_result: BacktestResult
 
-#     @property
-#     def optimized_param_names(self) -> List[str]:
-#         return [param.name for param in self.optimized_params]
+    @property
+    def train_stats_table(self) -> pd.DataFrame:
+        return self.train_optimization_result.stats_table
 
-#     def get_scan_range_by_name(self, name: str) -> List[Union[int, float]]:
-#         return self.optimized_params[self.optimized_param_names.index(name)].scan_range
+    @property
+    def train_test_stats_table(self) -> pd.DataFrame:
+        return pd.concat(
+            {
+                "train": self.train_backtest_result.key_stats,
+                "test": self.test_backtest_result.key_stats,
+            },
+            axis=1,
+        )
 
-#     def get_optimized_summary_by_name(self, name: str) -> OptimizeSummary:
-#         return self.optimized_summary[self.optimized_param_names.index(name)]
+    def plot_equity_curve(self, width: int = 1000, height: int = 618):
+        plot_train_test_equity_curve(
+            train_equity_curve=self.train_backtest_result.equity_curve,
+            test_equity_curve=self.test_backtest_result.equity_curve,
+            width=width,
+            height=height,
+        )
 
-#     def get_stats_table_by_name(self, name: str) -> pd.DataFrame:
-#         return self.get_optimized_summary_by_name(name).stats_table
-
-#     def get_equity_curves_by_name(self, name: str) -> pd.DataFrame:
-#         return self.get_optimized_summary_by_name(name).equity_curves
-
-#     def plot_optimal_parameter(self, name: str, width: int = 800, height: int = 500):
-#         self.get_optimized_summary_by_name(name).plot_optimal_parameter(width, height)
+    def plot_optimal_parameter(self, width: int = 800, height: int = 500):
+        self.train_optimization_result.plot_optimal_parameter(width, height)
