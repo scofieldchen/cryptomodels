@@ -113,6 +113,87 @@ class BacktestResult:
             )
         )
 
+    def plot_maximum_adverse_excursion(self, width: int = 1000, height: int = 618):
+        trades = self.trades.copy()
+        # calculate absolute maximum drawdown in percentage
+        mdd = np.where(
+            trades["side"] == "long",
+            trades["max_adverse_price"] / trades["entry_price"] - 1,
+            trades["entry_price"] / trades["max_adverse_price"] - 1,
+        )
+        abs_mdd = np.abs(mdd)
+
+        # calculate absolute realized pnl in percentage
+        abs_pnl = trades["net_pnl"].abs() / trades["value"].abs()
+
+        # binary variable to indicate whether the trade is profitable
+        is_profitable = np.where(trades["net_pnl"] > 0, "win", "lose")
+        color_map = {"win": "green", "lose": "red"}
+        symbol_map = {"win": "triangle-up", "lose": "triangle-down"}
+
+        # MAE plot
+        # if the trade is profitable, the shape is upward triangle and the color is green
+        # if the trade is unprofitable, the shape is downward triangle and the color is red
+        fig = px.scatter(
+            x=abs_mdd,
+            y=abs_pnl,
+            color=is_profitable,
+            color_discrete_map=color_map,
+            symbol=is_profitable,
+            symbol_map=symbol_map,
+            opacity=0.7,
+        )
+        fig.update_traces(marker=dict(size=8))
+        fig.update_xaxes(title_text="Drawdown", tickformat=".0%")
+        fig.update_yaxes(title_text="Realized Profit(Loss)", tickformat=".0%")
+        fig.update_layout(
+            title="Maximum Adverse Excursion",
+            width=width,
+            height=height,
+            showlegend=False,
+        )
+        fig.show()
+
+    def plot_maximum_favorable_excursion(self, width: int = 1000, height: int = 618):
+        trades = self.trades.copy()
+        # calculate run-up in percentage
+        runup = np.where(
+            trades["side"] == "long",
+            trades["max_favorable_price"] / trades["entry_price"] - 1,
+            trades["entry_price"] / trades["max_favorable_price"] - 1,
+        )
+
+        # calculate absolute realized pnl in percentage
+        abs_pnl = trades["net_pnl"].abs() / trades["value"].abs()
+
+        # binary variable to indicate whether the trade is profitable
+        is_profitable = np.where(trades["net_pnl"] > 0, "win", "lose")
+        color_map = {"win": "green", "lose": "red"}
+        symbol_map = {"win": "triangle-up", "lose": "triangle-down"}
+
+        # MFE plot
+        # if the trade is profitable, the shape is upward triangle and the color is green
+        # if the trade is unprofitable, the shape is downward triangle and the color is red
+        fig = px.scatter(
+            x=runup,
+            y=abs_pnl,
+            color=is_profitable,
+            color_discrete_map=color_map,
+            symbol=is_profitable,
+            symbol_map=symbol_map,
+            opacity=0.7,
+        )
+        fig.update_traces(marker=dict(size=8))
+        fig.update_xaxes(title_text="Run-up", tickformat=".0%")
+        fig.update_yaxes(title_text="Realized Profit(Loss)", tickformat=".0%")
+        fig.update_layout(
+            title="Maximum Favorable Excursion",
+            width=width,
+            height=height,
+            showlegend=False,
+        )
+        fig.show()
+
 
 @dataclass
 class TrainTestBacktestResult:

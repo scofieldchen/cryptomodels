@@ -79,6 +79,9 @@ class TradeAnalyzer(Analyzer):
     def __init__(self) -> None:
         self.trades = []
 
+        self.max_adverse_price = None
+        self.max_favorable_price = None
+
     def notify_trade(self, trade) -> None:
         if not trade.isclosed:
             return
@@ -106,13 +109,51 @@ class TradeAnalyzer(Analyzer):
                 "net_pnl": trade.pnlcomm,
                 "entry_time": num2date(trade.dtopen),
                 "exit_time": num2date(trade.dtclose),
+                "max_adverse_price": self.max_adverse_price,
+                "max_favorable_price": self.max_favorable_price,
             }
         )
+
+    def next(self):
+        pos = self.strategy.position.size
+        if pos > 0:
+            self._update_long_max_adverse_price()
+            self._update_long_max_favorable_price()
+        elif pos < 0:
+            self._update_short_max_adverse_price()
+            self._update_short_max_favorable_price()
+        else:
+            self.max_adverse_price = None
+            self.max_favorable_price = None
+
+    def _update_long_max_adverse_price(self):
+        if self.max_adverse_price is None:
+            self.max_adverse_price = self.data.low[0]
+        if self.data.low[0] < self.max_adverse_price:
+            self.max_adverse_price = self.data.low[0]
+
+    def _update_short_max_adverse_price(self):
+        if self.max_adverse_price is None:
+            self.max_adverse_price = self.data.high[0]
+        if self.data.high[0] > self.max_adverse_price:
+            self.max_adverse_price = self.data.high[0]
+
+    def _update_long_max_favorable_price(self):
+        if self.max_favorable_price is None:
+            self.max_favorable_price = self.data.high[0]
+        if self.data.high[0] > self.max_favorable_price:
+            self.max_favorable_price = self.data.high[0]
+
+    def _update_short_max_favorable_price(self):
+        if self.max_favorable_price is None:
+            self.max_favorable_price = self.data.low[0]
+        if self.data.low[0] < self.max_favorable_price:
+            self.max_favorable_price = self.data.low[0]
 
     def stop(self) -> None:
         stats = deepcopy(DEFAULT_TRADE_STATS)
         self.trades_df = pd.DataFrame.from_records(self.trades)
-        
+
         if self.trades_df.empty:
             self.stats = stats
             self.long_stats = stats
