@@ -81,7 +81,7 @@ def robust_backtest_strategy(
         to_date=config.test_to_date,
         data_class=config.data_class,
         strategy_class=config.strategy_class,
-        initial_capital=train_result.final_capital,
+        initial_capital=config.initial_capital,
         commission=config.commission,
         leverage=config.leverage,
         annualized_factor=config.annualized_factor,
