@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from extensions.indicators import FisherTransform
+from extensions.indicators import TrendFilter
 
 
 def get_deviation_from_base_price(
@@ -75,6 +76,13 @@ class OrderType(Enum):
 
 class QFLMeanReversion(bt.Strategy):
     params = (
+        # ------------------- Trade mode ------------------- #
+        ("trade_mode", "long_and_short"),  # long_only, short_only, long_and_short
+        # -------------------- Trend filters -------------------- #
+        ("activate_double_ma_filter", False),
+        ("double_ma_fast_period", 50),
+        ("double_ma_slow_period", 200),
+        # -------------------- Basic signals -------------------- #
         ("fisher_period", 10),  # fisher transform, lookback period
         ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
         ("atr_period", 14),  # atr, lookback period
@@ -84,6 +92,7 @@ class QFLMeanReversion(bt.Strategy):
         ("take_profit_atr_mult", 1.0),
         ("enable_stop_loss", False),
         ("stop_loss_atr_mult", 10.0),
+        # -------------------- Other params -------------------- #
         ("price_precision", 1),
         ("amount_precision", 3),
         ("debug", False),
@@ -91,6 +100,7 @@ class QFLMeanReversion(bt.Strategy):
 
     def __init__(self):
         # clean data
+        _open = bt.If(self.data.open > 0, self.data.open, np.nan)
         high = bt.If(self.data.high > 0, self.data.high, np.nan)
         low = bt.If(self.data.low > 0, self.data.low, np.nan)
         close = bt.If(self.data.close > 0, self.data.close, np.nan)
@@ -112,6 +122,18 @@ class QFLMeanReversion(bt.Strategy):
         )
         self.atr = bt.talib.ATR(
             high, low, close, timeperiod=self.p.atr_period, plot=False
+        )
+
+        # trend filter
+        self.trend_filter = TrendFilter(
+            _open,
+            high,
+            low,
+            close,
+            activate_double_ma=self.p.activate_double_ma_filter,
+            double_ma_fast_period=self.p.double_ma_fast_period,
+            double_ma_slow_period=self.p.double_ma_slow_period,
+            plot=False,
         )
 
         # keep track of orders, clear order list when the trade has been closed
@@ -231,23 +253,38 @@ class QFLMeanReversion(bt.Strategy):
         fisher_buy = self.fisher_buy[0]
         fisher_sell = self.fisher_sell[0]
         atr = self.atr[0]
+        trend_filter = self.trend_filter[0]
 
-        has_na = np.isnan([fisher_buy, fisher_sell, atr]).any()
+        has_na = np.isnan([fisher_buy, fisher_sell, atr, trend_filter]).any()
         if close == 0 or has_na:
             return
 
         self.debug(
             f"close:{close} fisher:{fisher:.2f} fisher_signal:{fisher_signal:.2f} "
-            f"fisher_buy:{fisher_buy} fisher_sell:{fisher_sell} atr:{atr:.2f}"
+            f"fisher_buy:{fisher_buy} fisher_sell:{fisher_sell} atr:{atr:.2f} trend_filter:{trend_filter}"
         )
 
+        # Generate trade signals
         long_entry = fisher_buy
         long_exit = fisher_sell
         short_entry = fisher_sell
         short_exit = fisher_buy
+
+        # Adjust entry signals with trend filter
+        if self.p.activate_double_ma_filter:
+            self.debug("adjust entry signals with trend filter")
+            long_entry = long_entry and trend_filter > 0
+            short_entry = short_entry and trend_filter < 0
+
+        # Adjust signals with trade mode
+        if self.p.trade_mode == "long_only":
+            short_entry = short_exit = False
+        elif self.p.trade_mode == "short_only":
+            long_entry = long_exit = False
+
         pos = self.position.size
 
-        # manage long position
+        # Manage long position
         if pos == 0 and long_entry:
             self.debug("Enter long position")
             self.enter_long(close)
@@ -260,7 +297,7 @@ class QFLMeanReversion(bt.Strategy):
                     self.debug("Enter short position")
                     self.enter_short(close)
 
-        # manage short position
+        # Manage short position
         if pos == 0 and short_entry:
             self.debug("Enter short position")
             self.enter_short(close)
