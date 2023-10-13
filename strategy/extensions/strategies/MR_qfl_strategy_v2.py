@@ -254,8 +254,9 @@ class QFLMeanReversion(bt.Strategy):
         fisher_sell = self.fisher_sell[0]
         atr = self.atr[0]
         trend_filter = self.trend_filter[0]
+        prev_trend_filter = self.trend_filter[-1]
 
-        has_na = np.isnan([fisher_buy, fisher_sell, atr, trend_filter]).any()
+        has_na = np.isnan([fisher_buy, fisher_sell, atr, prev_trend_filter]).any()
         if close == 0 or has_na:
             return
 
@@ -270,11 +271,12 @@ class QFLMeanReversion(bt.Strategy):
         short_entry = fisher_sell
         short_exit = fisher_buy
 
-        # Adjust entry signals with trend filter
+        # Adjust signals with trend filter
         if self.p.activate_double_ma_filter:
-            self.debug("adjust entry signals with trend filter")
             long_entry = long_entry and trend_filter > 0
+            long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
             short_entry = short_entry and trend_filter < 0
+            short_exit = short_exit or (trend_filter > 0 and prev_trend_filter <= 0)
 
         # Adjust signals with trade mode
         if self.p.trade_mode == "long_only":
