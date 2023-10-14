@@ -79,9 +79,17 @@ class QFLMeanReversion(bt.Strategy):
         # ------------------- Trade mode ------------------- #
         ("trade_mode", "long_and_short"),  # long_only, short_only, long_and_short
         # -------------------- Trend filters -------------------- #
+        ("activate_single_ma_filter", False),
+        ("single_ma_type", "ema"),
+        ("single_ma_period", 200),
         ("activate_double_ma_filter", False),
+        ("double_ma_type", "ema"),
         ("double_ma_fast_period", 50),
         ("double_ma_slow_period", 200),
+        ("activate_lst_filter", False),
+        ("lst_ma_type", "mean"),
+        ("lst_period", 20),
+        ("lst_multiplier", 3.0),
         # -------------------- Basic signals -------------------- #
         ("fisher_period", 10),  # fisher transform, lookback period
         ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
@@ -130,9 +138,17 @@ class QFLMeanReversion(bt.Strategy):
             high,
             low,
             close,
+            activate_single_ma=self.p.activate_single_ma_filter,
+            single_ma_type=self.p.single_ma_type,
+            single_ma_period=self.p.single_ma_period,
             activate_double_ma=self.p.activate_double_ma_filter,
+            double_ma_type=self.p.double_ma_type,
             double_ma_fast_period=self.p.double_ma_fast_period,
             double_ma_slow_period=self.p.double_ma_slow_period,
+            activate_lst=self.p.activate_lst_filter,
+            lst_ma_type=self.p.lst_ma_type,
+            lst_period=self.p.lst_period,
+            lst_multiplier=self.p.lst_multiplier,
             plot=False,
         )
 
@@ -272,7 +288,7 @@ class QFLMeanReversion(bt.Strategy):
         short_exit = fisher_buy
 
         # Adjust signals with trend filter
-        if self.p.activate_double_ma_filter:
+        if self.p.activate_double_ma_filter or self.p.activate_lst_filter:
             long_entry = long_entry and trend_filter > 0
             long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
             short_entry = short_entry and trend_filter < 0

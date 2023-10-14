@@ -1,5 +1,6 @@
 import datetime as dt
 from copy import deepcopy
+from enum import Enum
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple, Type, Union
 
@@ -13,6 +14,12 @@ from backtrader import Strategy
 
 from .analyzers import ReturnAnalyzer, TradeAnalyzer
 from .utils import plot_train_test_equity_curve
+
+
+class StabilityType(Enum):
+    ABSOLUTE_DEVIATION = "absolute_deviation"
+    PERCENTAGE_DEVIATION = "percentage_deviation"
+    STANDARD_DEVIATION = "standard_deviation"
 
 
 @dataclass

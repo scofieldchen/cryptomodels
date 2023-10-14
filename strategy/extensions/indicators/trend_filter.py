@@ -1,6 +1,33 @@
 import backtrader as bt
 import numpy as np
 
+from .ladder_supertrend import LadderSupertrend
+from .hma import HMA
+from .lowpass import LowpassFilter
+from .alma import ALMA
+
+
+def calculate_ma_by_type(
+    prices,
+    period: int,
+    ma_type: str = "ema",
+    alma_offset: float = 0.85,
+    alma_sigma: float = 6.0,
+    plot: bool = False,
+):
+    if ma_type == "ema":
+        return bt.talib.EMA(prices, timeperiod=period, plot=plot)
+    elif ma_type == "hma":
+        return HMA(prices, period=period, plot=plot)
+    elif ma_type == "alma":
+        return ALMA(
+            prices, window=period, offset=alma_offset, sigma=alma_sigma, plot=plot
+        )
+    elif ma_type == "lowpass":
+        return LowpassFilter(prices, period=period, plot=plot)
+    else:
+        raise ValueError("ma_type must be one of 'ema', 'hma', 'alma', 'lowpass'")
+
 
 class TrendFilter(bt.Indicator):
     """
@@ -18,19 +45,33 @@ class TrendFilter(bt.Indicator):
 
     Params:
         * activate_single_ma: bool, activate single moving average as trend filter, default is EMA
+        * single_ma_type: str, 'ema','hma','alma','lowpass'
         * single_ma_period: int, lookback period for single moving average
+
         * activate_double_ma: bool, activate double moving average as trend filter, default is EMA
+        * double_ma_type: str, 'ema','hma','alma','lowpass'
         * double_ma_fast_period: int, lookback period for fast double moving average
         * double_ma_slow_period: int, lookback period for slow double moving average
+
+        * activate_lst: bool, activate ladder supertrend as trend filter
+        * lst_ma_type: str, 'mean','high','low','median'
+        * lst_period: int, lookback period for ladder supertrend
+        * lst_multiplier: float, volatility multiplier for ladder supertrend
     """
 
     lines = ("regime",)
     params = (
         ("activate_single_ma", False),
+        ("single_ma_type", "ema"),
         ("single_ma_period", 200),
         ("activate_double_ma", False),
+        ("double_ma_type", "ema"),
         ("double_ma_fast_period", 50),
         ("double_ma_slow_period", 200),
+        ("activate_lst", True),
+        ("lst_ma_type", "mean"),
+        ("lst_period", 20),
+        ("lst_multiplier", 3.0),
     )
     plotinfo = dict(plot=False)
 
@@ -47,22 +88,36 @@ class TrendFilter(bt.Indicator):
 
         # Single Moving Average(default EMA)
         if self.p.activate_single_ma:
-            self.single_ma = bt.talib.EMA(
-                self.close, timeperiod=self.p.single_ma_period, plot=False
+            self.single_ma = calculate_ma_by_type(
+                self.close, self.p.single_ma_period, self.p.single_ma_type
             )
             self.single_ma_filter = bt.If(self.close > self.single_ma, 1, -1)
 
         # Double Moving Average(default EMA)
         if self.p.activate_double_ma:
-            self.double_ma_fast = bt.talib.EMA(
-                self.close, timeperiod=self.p.double_ma_fast_period, plot=False
+            self.double_ma_fast = calculate_ma_by_type(
+                self.close, self.p.double_ma_fast_period, self.p.double_ma_type
             )
-            self.double_ma_slow = bt.talib.EMA(
-                self.close, timeperiod=self.p.double_ma_slow_period, plot=False
+            self.double_ma_slow = calculate_ma_by_type(
+                self.close, self.p.double_ma_slow_period, self.p.double_ma_type
             )
             self.double_ma_filter = bt.If(
                 self.double_ma_fast > self.double_ma_slow, 1, -1
             )
+
+        # Ladder Supertrend
+        if self.p.activate_lst:
+            self.lst = LadderSupertrend(
+                self.open,
+                self.high,
+                self.low,
+                self.close,
+                ma_type=self.p.lst_ma_type,
+                period=self.p.lst_period,
+                multiplier=self.p.lst_multiplier,
+                plot=False,
+            )
+            self.lst_filter = bt.If(self.close > self.lst.lines.supertrend, 1, -1)
 
     def next(self):
         # Get output of all activated trend filter indicators
@@ -71,6 +126,8 @@ class TrendFilter(bt.Indicator):
             filter_values.append(self.single_ma_filter[0])
         if self.p.activate_double_ma:
             filter_values.append(self.double_ma_filter[0])
+        if self.p.activate_lst:
+            filter_values.append(self.lst_filter[0])
 
         # Check if there is nan
         if np.isnan(filter_values).any():
