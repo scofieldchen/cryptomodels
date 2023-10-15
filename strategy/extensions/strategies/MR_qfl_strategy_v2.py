@@ -90,6 +90,12 @@ class QFLMeanReversion(bt.Strategy):
         ("lst_ma_type", "mean"),
         ("lst_period", 20),
         ("lst_multiplier", 3.0),
+        ("activate_supertrend", False),
+        ("supertrend_period", 10),
+        ("supertrend_multiplier", 3.0),
+        ("activate_alphatrend", False),
+        ("alphatrend_period", 14),
+        ("alphatrend_multiplier", 3.0),
         # -------------------- Basic signals -------------------- #
         ("fisher_period", 10),  # fisher transform, lookback period
         ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
@@ -149,6 +155,12 @@ class QFLMeanReversion(bt.Strategy):
             lst_ma_type=self.p.lst_ma_type,
             lst_period=self.p.lst_period,
             lst_multiplier=self.p.lst_multiplier,
+            activate_supertrend=self.p.activate_supertrend,
+            supertrend_period=self.p.supertrend_period,
+            supertrend_multiplier=self.p.supertrend_multiplier,
+            activate_alphatrend=self.p.activate_alphatrend,
+            alphatrend_period=self.p.alphatrend_period,
+            alphatrend_multiplier=self.p.alphatrend_multiplier,
             plot=False,
         )
 
@@ -292,6 +304,8 @@ class QFLMeanReversion(bt.Strategy):
             self.p.activate_single_ma_filter
             or self.p.activate_double_ma_filter
             or self.p.activate_lst_filter
+            or self.p.activate_supertrend
+            or self.p.activate_alphatrend
         ):
             long_entry = long_entry and trend_filter > 0
             long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
