@@ -288,7 +288,11 @@ class QFLMeanReversion(bt.Strategy):
         short_exit = fisher_buy
 
         # Adjust signals with trend filter
-        if self.p.activate_double_ma_filter or self.p.activate_lst_filter:
+        if (
+            self.p.activate_single_ma_filter
+            or self.p.activate_double_ma_filter
+            or self.p.activate_lst_filter
+        ):
             long_entry = long_entry and trend_filter > 0
             long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
             short_entry = short_entry and trend_filter < 0

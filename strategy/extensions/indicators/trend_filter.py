@@ -1,10 +1,12 @@
 import backtrader as bt
 import numpy as np
 
-from .ladder_supertrend import LadderSupertrend
-from .hma import HMA
-from .lowpass import LowpassFilter
 from .alma import ALMA
+from .alpha_trend import AlphaTrend
+from .hma import HMA
+from .ladder_supertrend import LadderSupertrend
+from .lowpass import LowpassFilter
+from .supertrend import SuperTrend
 
 
 def calculate_ma_by_type(
@@ -57,6 +59,14 @@ class TrendFilter(bt.Indicator):
         * lst_ma_type: str, 'mean','high','low','median'
         * lst_period: int, lookback period for ladder supertrend
         * lst_multiplier: float, volatility multiplier for ladder supertrend
+
+        * activate_supertrend: bool, activate supertrend as trend filter
+        * supertrend_period: int, lookback period for supertrend
+        * supertrend_multiplier: float, volatility multiplier for supertrend
+
+        * activate_alphatrend: bool, activate alphatrend as trend filter
+        * alphatrend_period: int, lookback period for alphatrend
+        * alphatrend_multiplier: float, volatility multiplier for alphatrend
     """
 
     lines = ("regime",)
@@ -72,6 +82,12 @@ class TrendFilter(bt.Indicator):
         ("lst_ma_type", "mean"),
         ("lst_period", 20),
         ("lst_multiplier", 3.0),
+        ("activate_supertrend", False),
+        ("supertrend_period", 10),
+        ("supertrend_multiplier", 3.0),
+        ("activate_alphatrend", False),
+        ("alphatrend_period", 14),
+        ("alphatrend_multiplier", 3.0),
     )
     plotinfo = dict(plot=False)
 
@@ -119,6 +135,31 @@ class TrendFilter(bt.Indicator):
             )
             self.lst_filter = bt.If(self.close > self.lst.lines.supertrend, 1, -1)
 
+        # Supertrend
+        if self.p.activate_supertrend:
+            self.st = SuperTrend(
+                self.high,
+                self.low,
+                self.close,
+                period=self.p.supertrend_period,
+                multiplier=self.p.supertrend_multiplier,
+                plot=False,
+            )
+            self.st_filter = bt.If(self.close > self.st.lines.supertrend, 1, -1)
+
+        # Alpha Trend
+        if self.p.activate_alphatrend:
+            self.at = AlphaTrend(
+                self.high,
+                self.low,
+                self.close,
+                period=self.p.alphatrend_period,
+                multiplier=self.p.alphatrend_multiplier,
+                plot=False,
+            )
+            self.at_filter = bt.If(self.at.lines.upward_moves > 0, 1, 0)
+            self.at_filter = bt.If(self.at.lines.downward_moves > 0, -1, self.at_filter)
+
     def next(self):
         # Get output of all activated trend filter indicators
         filter_values = []
@@ -128,6 +169,10 @@ class TrendFilter(bt.Indicator):
             filter_values.append(self.double_ma_filter[0])
         if self.p.activate_lst:
             filter_values.append(self.lst_filter[0])
+        if self.p.activate_supertrend:
+            filter_values.append(self.st_filter[0])
+        if self.p.activate_alphatrend:
+            filter_values.append(self.at_filter[0])
 
         # Check if there is nan
         if np.isnan(filter_values).any():
