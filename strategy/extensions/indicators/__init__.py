@@ -2,6 +2,7 @@ from .agg_median import AggregateMedian
 from .agma import AdaptiveGaussianMovingAverage
 from .alma import ALMA
 from .alpha_trend import AlphaTrend
+from .detrend_price import DetrendPriceReversion
 from .dmacd import DMACD
 from .fisher import FisherTransform
 from .fractal import FractalBand

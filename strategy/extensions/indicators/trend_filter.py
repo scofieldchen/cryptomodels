@@ -1,8 +1,11 @@
+import math
+
 import backtrader as bt
 import numpy as np
 
 from .alma import ALMA
 from .alpha_trend import AlphaTrend
+from .detrend_price import DetrendPriceReversion
 from .hma import HMA
 from .ladder_supertrend import LadderSupertrend
 from .lowpass import LowpassFilter
@@ -67,6 +70,11 @@ class TrendFilter(bt.Indicator):
         * activate_alphatrend: bool, activate alphatrend as trend filter
         * alphatrend_period: int, lookback period for alphatrend
         * alphatrend_multiplier: float, volatility multiplier for alphatrend
+
+        * activate_detrend_price: bool, activate detrend price reversion as trend filter
+        * detrend_price_period: int, lookback period for detrend price reversion
+        * detrend_price_smooth_period: int, lookback period for smoothing detrend price
+        * detrend_price_fisher_period: int, lookback period for Fischer Transform
     """
 
     lines = ("regime",)
@@ -78,7 +86,7 @@ class TrendFilter(bt.Indicator):
         ("double_ma_type", "ema"),
         ("double_ma_fast_period", 50),
         ("double_ma_slow_period", 200),
-        ("activate_lst", True),
+        ("activate_lst", False),
         ("lst_ma_type", "mean"),
         ("lst_period", 20),
         ("lst_multiplier", 3.0),
@@ -88,6 +96,10 @@ class TrendFilter(bt.Indicator):
         ("activate_alphatrend", False),
         ("alphatrend_period", 14),
         ("alphatrend_multiplier", 3.0),
+        ("activate_detrend_price", False),
+        ("detrend_price_period", 100),
+        ("detrend_price_smooth_period", 100),
+        ("detrend_price_fisher_period", 10),
     )
     plotinfo = dict(plot=False)
 
@@ -160,6 +172,17 @@ class TrendFilter(bt.Indicator):
             self.at_filter = bt.If(self.at.lines.upward_moves > 0, 1, 0)
             self.at_filter = bt.If(self.at.lines.downward_moves > 0, -1, self.at_filter)
 
+        # Detrend Price Reversion
+        if self.p.activate_detrend_price:
+            self.dpr = DetrendPriceReversion(
+                self.close,
+                period=self.p.detrend_price_period,
+                smooth_period=self.p.detrend_price_smooth_period,
+                fisher_period=self.p.detrend_price_fisher_period,
+                plot=False,
+            )
+            self.dpr_filter = self.dpr.lines.regime
+
     def next(self):
         # Get output of all activated trend filter indicators
         filter_values = []
@@ -173,6 +196,8 @@ class TrendFilter(bt.Indicator):
             filter_values.append(self.st_filter[0])
         if self.p.activate_alphatrend:
             filter_values.append(self.at_filter[0])
+        if self.p.activate_detrend_price:
+            filter_values.append(self.dpr_filter[0])
 
         # Check if there is nan
         if np.isnan(filter_values).any():
@@ -184,9 +209,9 @@ class TrendFilter(bt.Indicator):
         # If all activated trend filter indicators are in downtrend then regime is -1
         # Else regime is 0
         if filter_values:
-            if all(filter_value == 1 for filter_value in filter_values):
+            if all(math.isclose(filter_value, 1) for filter_value in filter_values):
                 self.l.regime[0] = 1
-            elif all(filter_value == -1 for filter_value in filter_values):
+            elif all(math.isclose(filter_value, -1) for filter_value in filter_values):
                 self.l.regime[0] = -1
             else:
                 self.l.regime[0] = 0
