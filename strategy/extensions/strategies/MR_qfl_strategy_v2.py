@@ -90,12 +90,16 @@ class QFLMeanReversion(bt.Strategy):
         ("lst_ma_type", "mean"),
         ("lst_period", 20),
         ("lst_multiplier", 3.0),
-        ("activate_supertrend", False),
+        ("activate_supertrend_filter", False),
         ("supertrend_period", 10),
         ("supertrend_multiplier", 3.0),
-        ("activate_alphatrend", False),
+        ("activate_alphatrend_filter", False),
         ("alphatrend_period", 14),
         ("alphatrend_multiplier", 3.0),
+        ("activate_detrend_price_filter", False),
+        ("detrend_price_period", 100),
+        ("detrend_price_smooth_period", 100),
+        ("detrend_price_fisher_period", 10),
         # -------------------- Basic signals -------------------- #
         ("fisher_period", 10),  # fisher transform, lookback period
         ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
@@ -155,12 +159,16 @@ class QFLMeanReversion(bt.Strategy):
             lst_ma_type=self.p.lst_ma_type,
             lst_period=self.p.lst_period,
             lst_multiplier=self.p.lst_multiplier,
-            activate_supertrend=self.p.activate_supertrend,
+            activate_supertrend=self.p.activate_supertrend_filter,
             supertrend_period=self.p.supertrend_period,
             supertrend_multiplier=self.p.supertrend_multiplier,
-            activate_alphatrend=self.p.activate_alphatrend,
+            activate_alphatrend=self.p.activate_alphatrend_filter,
             alphatrend_period=self.p.alphatrend_period,
             alphatrend_multiplier=self.p.alphatrend_multiplier,
+            activate_detrend_price=self.p.activate_detrend_price_filter,
+            detrend_price_period=self.p.detrend_price_period,
+            detrend_price_smooth_period=self.p.detrend_price_smooth_period,
+            detrend_price_fisher_period=self.p.detrend_price_fisher_period,
             plot=False,
         )
 
@@ -304,8 +312,9 @@ class QFLMeanReversion(bt.Strategy):
             self.p.activate_single_ma_filter
             or self.p.activate_double_ma_filter
             or self.p.activate_lst_filter
-            or self.p.activate_supertrend
-            or self.p.activate_alphatrend
+            or self.p.activate_supertrend_filter
+            or self.p.activate_alphatrend_filter
+            or self.p.activate_detrend_price_filter
         ):
             long_entry = long_entry and trend_filter > 0
             long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
