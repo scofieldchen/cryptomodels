@@ -7,6 +7,7 @@ import pandas as pd
 
 from extensions.indicators import FisherTransform
 from extensions.indicators import TrendFilter
+from extensions.indicators import IntradayHourFilter
 
 
 def get_deviation_from_base_price(
@@ -100,6 +101,10 @@ class QFLMeanReversion(bt.Strategy):
         ("detrend_price_period", 100),
         ("detrend_price_smooth_period", 100),
         ("detrend_price_fisher_period", 10),
+        # -------------------- Time filters -------------------- #
+        ("activate_time_filter", False),
+        ("start_hour", 0),
+        ("hours", 8),
         # -------------------- Basic signals -------------------- #
         ("fisher_period", 10),  # fisher transform, lookback period
         ("fisher_threshold", 2.0),  # fisher transform, overbought/oversold threshold
@@ -170,6 +175,11 @@ class QFLMeanReversion(bt.Strategy):
             detrend_price_smooth_period=self.p.detrend_price_smooth_period,
             detrend_price_fisher_period=self.p.detrend_price_fisher_period,
             plot=False,
+        )
+
+        # time filter
+        self.time_filter = IntradayHourFilter(
+            self.data, start_hour=self.p.start_hour, hours=self.p.hours, plot=False
         )
 
         # keep track of orders, clear order list when the trade has been closed
@@ -291,14 +301,18 @@ class QFLMeanReversion(bt.Strategy):
         atr = self.atr[0]
         trend_filter = self.trend_filter[0]
         prev_trend_filter = self.trend_filter[-1]
+        time_filter = self.time_filter[0]
 
-        has_na = np.isnan([fisher_buy, fisher_sell, atr, prev_trend_filter]).any()
+        has_na = np.isnan(
+            [fisher_buy, fisher_sell, atr, prev_trend_filter, time_filter]
+        ).any()
         if close == 0 or has_na:
             return
 
         self.debug(
             f"close:{close} fisher:{fisher:.2f} fisher_signal:{fisher_signal:.2f} "
-            f"fisher_buy:{fisher_buy} fisher_sell:{fisher_sell} atr:{atr:.2f} trend_filter:{trend_filter}"
+            f"fisher_buy:{fisher_buy} fisher_sell:{fisher_sell} trend_filter:{trend_filter} "
+            f"time_filter:{time_filter}"
         )
 
         # Generate trade signals
@@ -320,6 +334,11 @@ class QFLMeanReversion(bt.Strategy):
             long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
             short_entry = short_entry and trend_filter < 0
             short_exit = short_exit or (trend_filter > 0 and prev_trend_filter <= 0)
+
+        # Adjust signals with time filter(only affect entry signals)
+        if self.p.activate_time_filter:
+            long_entry = long_entry and time_filter > 0
+            short_entry = short_entry and time_filter > 0
 
         # Adjust signals with trade mode
         if self.p.trade_mode == "long_only":

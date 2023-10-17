@@ -19,3 +19,4 @@ from .squeeze_index import SqueezeIndex
 from .super_smoother import SuperSmoother
 from .supertrend import SuperTrend
 from .trend_filter import TrendFilter
+from .time_filter import IntradayHourFilter
