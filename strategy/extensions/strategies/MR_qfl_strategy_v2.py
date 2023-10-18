@@ -3,11 +3,7 @@ from enum import Enum
 
 import backtrader as bt
 import numpy as np
-import pandas as pd
-
-from extensions.indicators import FisherTransform
-from extensions.indicators import TrendFilter
-from extensions.indicators import IntradayHourFilter
+from extensions.indicators import FisherTransform, IntradayHourFilter, TrendFilter
 
 
 def get_deviation_from_base_price(
@@ -113,8 +109,10 @@ class QFLMeanReversion(bt.Strategy):
         ("order_deviation", 1.0),  # order price interval in atr
         ("max_safety_orders", 3),  # max number of safety orders
         ("take_profit_atr_mult", 1.0),
+        # -------------------- Risk management -------------------- #
         ("enable_stop_loss", False),
-        ("stop_loss_atr_mult", 10.0),
+        ("stop_loss_type", "percent"),  # percent or atr
+        ("stop_loss_distance", 3.0),  # 3.0 means 3% or 3*ATR depends on stop type
         # -------------------- Other params -------------------- #
         ("price_precision", 1),
         ("amount_precision", 3),
@@ -249,15 +247,9 @@ class QFLMeanReversion(bt.Strategy):
                 # update stop loss price
                 if order.info.order_type is OrderType.BASE_ORDER:
                     if order.isbuy():
-                        self.stop_loss_price = (
-                            self.base_order.executed.price
-                            - self.p.stop_loss_atr_mult * self.atr[0]
-                        )
+                        self.update_long_stop_loss_price()
                     else:
-                        self.stop_loss_price = (
-                            self.base_order.executed.price
-                            + self.p.stop_loss_atr_mult * self.atr[0]
-                        )
+                        self.update_short_stop_loss_price()
 
         if order.status in [order.Canceled, order.Margin, order.Rejected]:
             if self.p.debug:
@@ -504,3 +496,23 @@ class QFLMeanReversion(bt.Strategy):
         order.addinfo(msg=msg, ticker=self.data._name, order_type=order_type)
         self.exit_order = order
         self.cancel_orders()
+
+    def update_long_stop_loss_price(self):
+        if self.p.stop_loss_type == "percent":
+            self.stop_loss_price = self.base_order.executed.price * (
+                1 - self.p.stop_loss_distance / 100
+            )
+        elif self.p.stop_loss_type == "atr":
+            self.stop_loss_price = (
+                self.base_order.executed.price - self.p.stop_loss_distance * self.atr[0]
+            )
+
+    def update_short_stop_loss_price(self):
+        if self.p.stop_loss_type == "percent":
+            self.stop_loss_price = self.base_order.executed.price * (
+                1 + self.p.stop_loss_distance / 100
+            )
+        elif self.p.stop_loss_type == "atr":
+            self.stop_loss_price = (
+                self.base_order.executed.price + self.p.stop_loss_distance * self.atr[0]
+            )
