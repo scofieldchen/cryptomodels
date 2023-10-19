@@ -60,32 +60,10 @@ def robust_backtest_strategy(
     config: TrainTestBacktestConfig, **kwargs
 ) -> TrainTestBacktestResult:
     """Run backtest on training set, then test on test set"""
-    train_config = BacktestConfig(
-        ticker=config.ticker,
-        filepath=config.filepath,
-        from_date=config.train_from_date,
-        to_date=config.train_to_date,
-        data_class=config.data_class,
-        strategy_class=config.strategy_class,
-        initial_capital=config.initial_capital,
-        commission=config.commission,
-        leverage=config.leverage,
-        annualized_factor=config.annualized_factor,
-    )
+    train_config = config.train_config
     train_result = backtest_strategy(train_config, **kwargs)
 
-    test_config = BacktestConfig(
-        ticker=config.ticker,
-        filepath=config.filepath,
-        from_date=config.test_from_date,
-        to_date=config.test_to_date,
-        data_class=config.data_class,
-        strategy_class=config.strategy_class,
-        initial_capital=config.initial_capital,
-        commission=config.commission,
-        leverage=config.leverage,
-        annualized_factor=config.annualized_factor,
-    )
+    test_config = config.test_config
     test_result = backtest_strategy(test_config, **kwargs)
 
     return TrainTestBacktestResult(

@@ -55,6 +55,36 @@ class TrainTestBacktestConfig:
     leverage: int = 1
     annualized_factor: int = 365
 
+    @property
+    def train_config(self) -> BacktestConfig:
+        return BacktestConfig(
+            ticker=self.ticker,
+            filepath=self.filepath,
+            from_date=self.train_from_date,
+            to_date=self.train_to_date,
+            data_class=self.data_class,
+            strategy_class=self.strategy_class,
+            initial_capital=self.initial_capital,
+            commission=self.commission,
+            leverage=self.leverage,
+            annualized_factor=self.annualized_factor,
+        )
+
+    @property
+    def test_config(self) -> BacktestConfig:
+        return BacktestConfig(
+            ticker=self.ticker,
+            filepath=self.filepath,
+            from_date=self.test_from_date,
+            to_date=self.test_to_date,
+            data_class=self.data_class,
+            strategy_class=self.strategy_class,
+            initial_capital=self.initial_capital,
+            commission=self.commission,
+            leverage=self.leverage,
+            annualized_factor=self.annualized_factor,
+        )
+
 
 @dataclass
 class BacktestResult:

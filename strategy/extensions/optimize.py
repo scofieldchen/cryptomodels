@@ -71,20 +71,8 @@ def robust_optimize_parameter(
     """Optimize single parameter on training set, find optimal parameter, then test on test set"""
     # Run optimization on training set
     log("Optimizing on training set...", verbose)
-    train_config = BacktestConfig(
-        ticker=config.ticker,
-        filepath=config.filepath,
-        from_date=config.train_from_date,
-        to_date=config.train_to_date,
-        data_class=config.data_class,
-        strategy_class=config.strategy_class,
-        initial_capital=config.initial_capital,
-        commission=config.commission,
-        leverage=config.leverage,
-        annualized_factor=config.annualized_factor,
-    )
     train_optres = optimize_parameter(
-        train_config,
+        config.train_config,
         param,
         target_function=target_function,
         stability_type=stability_type,
