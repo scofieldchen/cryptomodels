@@ -1,4 +1,5 @@
 import datetime as dt
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import List
 
@@ -8,6 +9,7 @@ import plotly.express as px
 from backtrader import Strategy
 from backtrader.feeds import GenericCSVData
 from sklearn.model_selection import TimeSeriesSplit
+from tabulate import tabulate
 
 from extensions.backtest import robust_backtest_strategy
 from extensions.data_types import (
@@ -75,6 +77,32 @@ class WFAConfig:
                 )
 
         return split_configs
+
+    def check_splits(self) -> None:
+        """Check train/test splits details"""
+        split_configs = self.get_train_test_splits()
+        for i, split_config in enumerate(split_configs):
+            print(f"Split {i+1}")
+            print(
+                f"  Train: {split_config.train_from_date} - {split_config.train_to_date}, {(split_config.train_to_date - split_config.train_from_date).days} days"
+            )
+            print(
+                f"  Test: {split_config.test_from_date} - {split_config.test_to_date}, {(split_config.test_to_date - split_config.test_from_date).days} days"
+            )
+
+
+TABLE_FORMATTER = {
+    "start_date": lambda x: x,
+    "end_date": lambda x: x,
+    "total_return": lambda x: f"{x:.2%}",
+    "sharpe": lambda x: f"{x:.2f}",
+    "cagr": lambda x: f"{x:.2%}",
+    "max_drawdown": lambda x: f"{x:.2%}",
+    "total_trades": lambda x: f"{x:.1f}",
+    "win_rate": lambda x: f"{x:.2%}",
+    "profit_factor": lambda x: f"{x:.2f}",
+    "pessimistic_return_ratio": lambda x: f"{x:.2%}",
+}
 
 
 @dataclass
@@ -224,6 +252,57 @@ class WFAResult:
             fig.add_vline(x=date, line_dash="dot", line_color="green", line_width=2)
         fig.show()
 
+    def summary_report(self) -> str:
+        """Show summary report"""
+        table_optimal_params = tabulate(
+            self.optimal_parameters, headers="keys", tablefmt="rounded_grid"
+        )
+
+        table_train_performance = self.train_performance.transform(TABLE_FORMATTER)
+        table_train_performance = tabulate(
+            table_train_performance, headers="keys", tablefmt="rounded_grid"
+        )
+
+        table_formatter = deepcopy(TABLE_FORMATTER)
+        table_formatter.update({"wfe": lambda x: f"{x:.2%}"})
+        table_test_performance = self.test_performance.transform(table_formatter)
+        table_test_performance = tabulate(
+            table_test_performance, headers="keys", tablefmt="rounded_grid"
+        )
+
+        table_formatter.pop("start_date")
+        table_formatter.pop("end_date")
+        table_test_summary = self.test_performance_summary.transform(table_formatter)
+        table_test_summary = tabulate(
+            table_test_summary, headers="keys", tablefmt="rounded_grid"
+        )
+
+        return f"""Walk Forward Analysis Result
+=================================
+Ticker: {self.split_configs[0].ticker}
+Timeframe: {self.split_configs[0].data_class.__name__}
+Strategy: {self.split_configs[0].strategy_class.__name__}
+Splits: {len(self.optimal_parameters)}
+
+Optimal Parameters
+------------------
+{table_optimal_params}
+
+Training Performance
+--------------------
+{table_train_performance}
+
+Testing Performance
+-------------------
+{table_test_performance}
+
+Testing Performance Summary
+---------------------------
+{table_test_summary}
+
+Overall Walk Forward Efficiency: {self.overal_wfe:.2%}
+"""
+
 
 def optimize_strategy(
     config: TrainTestBacktestConfig,
@@ -298,4 +377,8 @@ def run_wfa(
         log(f"Round {i} complete.", verbose=verbose)
         log("-" * 30 + "\n", verbose=verbose)
 
-    return wfa_results
+    return WFAResult(
+        split_configs=split_configs,
+        split_results=wfa_results,
+        optimized_param_names=[p.name for p in params],
+    )
