@@ -3,7 +3,7 @@ from enum import Enum
 
 import backtrader as bt
 import numpy as np
-from extensions.indicators import FisherTransform, IntradayHourFilter, TrendFilter
+from extensions.indicators import FisherTransform, IntradayHourFilter
 
 
 def get_deviation_from_base_price(
@@ -75,28 +75,6 @@ class QFLMeanReversion(bt.Strategy):
     params = (
         # ------------------- Trade mode ------------------- #
         ("trade_mode", "long_and_short"),  # long_only, short_only, long_and_short
-        # -------------------- Trend filters -------------------- #
-        ("activate_single_ma_filter", False),
-        ("single_ma_type", "ema"),
-        ("single_ma_period", 200),
-        ("activate_double_ma_filter", False),
-        ("double_ma_type", "ema"),
-        ("double_ma_fast_period", 50),
-        ("double_ma_slow_period", 200),
-        ("activate_lst_filter", False),
-        ("lst_ma_type", "mean"),
-        ("lst_period", 20),
-        ("lst_multiplier", 3.0),
-        ("activate_supertrend_filter", False),
-        ("supertrend_period", 10),
-        ("supertrend_multiplier", 3.0),
-        ("activate_alphatrend_filter", False),
-        ("alphatrend_period", 14),
-        ("alphatrend_multiplier", 3.0),
-        ("activate_detrend_price_filter", False),
-        ("detrend_price_period", 100),
-        ("detrend_price_smooth_period", 100),
-        ("detrend_price_fisher_period", 10),
         # -------------------- Time filters -------------------- #
         ("activate_time_filter", False),
         ("start_hour", 0),
@@ -121,7 +99,6 @@ class QFLMeanReversion(bt.Strategy):
 
     def __init__(self):
         # clean data
-        _open = bt.If(self.data.open > 0, self.data.open, np.nan)
         high = bt.If(self.data.high > 0, self.data.high, np.nan)
         low = bt.If(self.data.low > 0, self.data.low, np.nan)
         close = bt.If(self.data.close > 0, self.data.close, np.nan)
@@ -143,36 +120,6 @@ class QFLMeanReversion(bt.Strategy):
         )
         self.atr = bt.talib.ATR(
             high, low, close, timeperiod=self.p.atr_period, plot=False
-        )
-
-        # trend filter
-        self.trend_filter = TrendFilter(
-            _open,
-            high,
-            low,
-            close,
-            activate_single_ma=self.p.activate_single_ma_filter,
-            single_ma_type=self.p.single_ma_type,
-            single_ma_period=self.p.single_ma_period,
-            activate_double_ma=self.p.activate_double_ma_filter,
-            double_ma_type=self.p.double_ma_type,
-            double_ma_fast_period=self.p.double_ma_fast_period,
-            double_ma_slow_period=self.p.double_ma_slow_period,
-            activate_lst=self.p.activate_lst_filter,
-            lst_ma_type=self.p.lst_ma_type,
-            lst_period=self.p.lst_period,
-            lst_multiplier=self.p.lst_multiplier,
-            activate_supertrend=self.p.activate_supertrend_filter,
-            supertrend_period=self.p.supertrend_period,
-            supertrend_multiplier=self.p.supertrend_multiplier,
-            activate_alphatrend=self.p.activate_alphatrend_filter,
-            alphatrend_period=self.p.alphatrend_period,
-            alphatrend_multiplier=self.p.alphatrend_multiplier,
-            activate_detrend_price=self.p.activate_detrend_price_filter,
-            detrend_price_period=self.p.detrend_price_period,
-            detrend_price_smooth_period=self.p.detrend_price_smooth_period,
-            detrend_price_fisher_period=self.p.detrend_price_fisher_period,
-            plot=False,
         )
 
         # time filter
@@ -291,20 +238,15 @@ class QFLMeanReversion(bt.Strategy):
         fisher_buy = self.fisher_buy[0]
         fisher_sell = self.fisher_sell[0]
         atr = self.atr[0]
-        trend_filter = self.trend_filter[0]
-        prev_trend_filter = self.trend_filter[-1]
         time_filter = self.time_filter[0]
 
-        has_na = np.isnan(
-            [fisher_buy, fisher_sell, atr, prev_trend_filter, time_filter]
-        ).any()
+        has_na = np.isnan([fisher_buy, fisher_sell, atr, time_filter]).any()
         if close == 0 or has_na:
             return
 
         self.debug(
             f"close:{close} fisher:{fisher:.2f} fisher_signal:{fisher_signal:.2f} "
-            f"fisher_buy:{fisher_buy} fisher_sell:{fisher_sell} trend_filter:{trend_filter} "
-            f"time_filter:{time_filter}"
+            f"fisher_buy:{fisher_buy} fisher_sell:{fisher_sell} time_filter:{time_filter}"
         )
 
         # Generate trade signals
@@ -312,20 +254,6 @@ class QFLMeanReversion(bt.Strategy):
         long_exit = fisher_sell
         short_entry = fisher_sell
         short_exit = fisher_buy
-
-        # Adjust signals with trend filter
-        if (
-            self.p.activate_single_ma_filter
-            or self.p.activate_double_ma_filter
-            or self.p.activate_lst_filter
-            or self.p.activate_supertrend_filter
-            or self.p.activate_alphatrend_filter
-            or self.p.activate_detrend_price_filter
-        ):
-            long_entry = long_entry and trend_filter > 0
-            long_exit = long_exit or (trend_filter < 0 and prev_trend_filter >= 0)
-            short_entry = short_entry and trend_filter < 0
-            short_exit = short_exit or (trend_filter > 0 and prev_trend_filter <= 0)
 
         # Adjust signals with time filter(only affect entry signals)
         if self.p.activate_time_filter:

@@ -312,17 +312,29 @@ def optimize_strategy(
     stability_threshold: float = 0.1,
     peak_search: bool = False,
     verbose: bool = False,
-    **const_params,
+    **kwargs,
 ) -> TrainTestBacktestResult:
-    """Optimize strategy parameters using train/test backtesting."""
+    """Optimize strategy parameters using train/test backtesting.
+
+    Args:
+        config (TrainTestBacktestConfig): Train/test backtesting config.
+        params (List[OptimizedParameter]): List of parameters to optimize.
+        target_function (str, optional): Target function to optimize. Defaults to "pessimistic_return_ratio".
+        stability_type (StabilityType, optional): Stability type. Defaults to StabilityType.PERCENTAGE_DEVIATION.
+        stability_threshold (float, optional): Stability threshold. Defaults to 0.1.
+        peak_search (bool, optional): Whether to use peak search. Defaults to False.
+        verbose (bool, optional): Whether to print logs. Defaults to False.
+        kwargs: Other parameters for the strategy class
+
+    Returns:
+        TrainTestBacktestResult: Result of the optimization.
+    """
     # Keep track of optimal parameters
-    optimal_params = {**const_params}
+    optimal_params = {**kwargs}
 
     # Optimize one parameter at a time, using the optimal result of the previous parameter for each optimization
     for param in params:
         log(f"Optimize {param.name}...", verbose=verbose)
-        param.validate_parameters()
-        param.other_params.update(optimal_params)
         res = optimize_parameter(
             config=config.train_config,
             param=param,
@@ -331,6 +343,7 @@ def optimize_strategy(
             stability_threshold=stability_threshold,
             peak_search=peak_search,
             verbose=verbose,
+            **optimal_params,
         )
         optimal_params.update({param.name: res.optimal_param_value})
         log(f"Optimize {param.name} complete.", verbose=verbose)
@@ -352,16 +365,30 @@ def run_wfa(
     stability_threshold: float = 0.1,
     peak_search: bool = False,
     verbose: bool = False,
-    **const_params,
+    **kwargs,
 ) -> WFAResult:
-    """Run walk forward analysis."""
+    """Run walk forward analysis.
+
+    Args:
+        config (WFAConfig): Walk forward analysis config.
+        params (List[OptimizedParameter]): List of parameters to optimize.
+        target_function (str, optional): Target function to optimize. Defaults to "pessimistic_return_ratio".
+        stability_type (StabilityType, optional): Stability type. Defaults to StabilityType.PERCENTAGE_DEVIATION.
+        stability_threshold (float, optional): Stability threshold. Defaults to 0.1.
+        peak_search (bool, optional): Whether to use peak search. Defaults to False.
+        verbose (bool, optional): Whether to print logs. Defaults to False.
+        kwargs: Other parameters for the strategy class
+
+    Returns:
+        WFAResult: Result of the walk forward analysis.
+    """
     # Get train/test splits
     split_configs = config.get_train_test_splits()
 
     # Run multiple optimization/backtests
     wfa_results = []
     for i, train_test_config in enumerate(split_configs):
-        log(f"Round: {i}", verbose=verbose)
+        log(f"Round: {i+1}", verbose=verbose)
         log("-" * 30, verbose=verbose)
         res = optimize_strategy(
             config=train_test_config,
@@ -371,10 +398,10 @@ def run_wfa(
             stability_threshold=stability_threshold,
             peak_search=peak_search,
             verbose=verbose,
-            **const_params,
+            **kwargs,
         )
         wfa_results.append(res)
-        log(f"Round {i} complete.", verbose=verbose)
+        log(f"Round {i+1} complete.", verbose=verbose)
         log("-" * 30 + "\n", verbose=verbose)
 
     return WFAResult(

@@ -268,19 +268,12 @@ class OptimizedParameter:
     end: Union[int, float]
     step: Union[int, float]
     dtype: Type = float
-    other_params: Dict[str, Any] = field(default_factory=dict, repr=False)
 
     @property
     def scan_range(self) -> List[Union[int, float]]:
         if self.dtype == int:
             return list(range(self.start, self.end + self.step, self.step))
         return np.arange(self.start, self.end + self.step, self.step).tolist()
-
-    @property
-    def strategy_params(self) -> Dict[str, Any]:
-        params = deepcopy(self.other_params)
-        params[self.name] = self.scan_range
-        return params
 
     def validate_parameters(self) -> None:
         assert self.start <= self.end, "start must be less than or equal to end"
