@@ -238,10 +238,10 @@ def main():
         "ZRXUSDT",
     ]
 
-    asset_type = AssetType.SPOT
+    asset_type = AssetType.PERP
     granularity = Granularity.KLINE_1_MINUTE
 
-    start_date = dt.datetime(2017, 1, 1)
+    start_date = dt.datetime(2019, 7, 1)
     end_date = dt.datetime(2023, 9, 30)
     partition = PartitionInterval.MONTHLY
     dates = pd.date_range(start_date, end_date, freq="MS").tolist()
