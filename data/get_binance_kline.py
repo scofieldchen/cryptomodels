@@ -1,34 +1,55 @@
 """
-Download data from binance historical center
+Download klines from binance historical center
 """
 import datetime as dt
-import itertools
 import os
-import time
+import sys
 import zipfile
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from enum import Enum
 from io import BytesIO
-from typing import List, Union
+from typing import List
 
-import click
 import pandas as pd
 import requests
 from loguru import logger
+from requests.exceptions import ConnectionError, ConnectTimeout
 
-FUTURES_KLINE_COLUMNS = [
-    "open_time", "open", "high", "low", "close", 
-    "volume", "close_time", "quote_volume", "count",
-    "taker_buy_volume", "taker_buy_quote_volume", "ignore"
+import utils
+
+logger.remove()
+logger.add(
+    sys.stderr,
+    format="{time:YYYY-MM-DD HH:mm:ss} | {level: <6} | {message}",
+    level="INFO",
+)
+
+KLINE_FIELDS = [
+    "open_time",  # Kline Open time in unix time format
+    "open",  # Open price
+    "high",  # High price
+    "low",  # Low price
+    "close",  # Close price
+    "volume",  # Base asset volume
+    "close_time",  # Kline close time in unix time format
+    "quote_volume",  # Quote asset volume
+    "count",  # Number of trades
+    "taker_buy_volume",  # Taker buy base asset volume during this period
+    "taker_buy_quote_volume",  # Taker buy quote asset volume during this period
+    "ignore",  # Ignore
 ]
 
 
-class GeneratedInterval(str, Enum):
+class AssetType(Enum):
+    SPOT = "spot"
+    PERP = "perp"
+
+
+class PartitionInterval(Enum):
     DAILY = "daily"
     MONTHLY = "monthly"
 
 
-class Granularity(str, Enum):
+class Granularity(Enum):
     KLINE_1_SECOND = "1s"
     KLINE_1_MINUTE = "1m"
     KLINE_3_MINUTE = "3m"
@@ -59,12 +80,65 @@ def create_directory(dirname: str) -> None:
         logger.info(f"Create output directory: {dirname}")
 
 
+def get_spot_daily_url(ticker: str, granularity: Granularity, date: dt.datetime) -> str:
+    base_url = "https://data.binance.vision/data/spot/daily/klines"
+    url = f"{base_url}/{ticker.upper()}/{granularity.value}/{ticker.upper()}-{granularity.value}-{date:%Y-%m-%d}.zip"
+    return url
+
+
+def get_spot_monthly_url(
+    ticker: str, granularity: Granularity, date: dt.datetime
+) -> str:
+    base_url = "https://data.binance.vision/data/spot/monthly/klines"
+    url = f"{base_url}/{ticker.upper()}/{granularity.value}/{ticker.upper()}-{granularity.value}-{date:%Y-%m}.zip"
+    return url
+
+
+def get_perp_daily_url(ticker: str, granularity: Granularity, date: dt.datetime) -> str:
+    base_url = "https://data.binance.vision/data/futures/um/daily/klines"
+    url = f"{base_url}/{ticker.upper()}/{granularity.value}/{ticker.upper()}-{granularity.value}-{date:%Y-%m-%d}.zip"
+    return url
+
+
+def get_perp_monthly_url(
+    ticker: str, granularity: Granularity, date: dt.datetime
+) -> str:
+    base_url = "https://data.binance.vision/data/futures/um/monthly/klines"
+    url = f"{base_url}/{ticker.upper()}/{granularity.value}/{ticker.upper()}-{granularity.value}-{date:%Y-%m}.zip"
+    return url
+
+
+GET_URLS = {
+    (AssetType.SPOT, PartitionInterval.DAILY): get_spot_daily_url,
+    (AssetType.SPOT, PartitionInterval.MONTHLY): get_spot_monthly_url,
+    (AssetType.PERP, PartitionInterval.DAILY): get_perp_daily_url,
+    (AssetType.PERP, PartitionInterval.MONTHLY): get_perp_monthly_url,
+}
+
+
+def get_url(
+    ticker: str,
+    granularity: Granularity,
+    date: dt.datetime,
+    asset_type: AssetType,
+    partition: PartitionInterval,
+) -> str:
+    """Get url for downloading data"""
+    try:
+        get_url_func = GET_URLS[(asset_type, partition)]
+    except KeyError:
+        raise ValueError(f"Invalid asset_type {asset_type} and partition {partition}")
+    else:
+        return get_url_func(ticker, granularity, date)
+
+
+@utils.retry(ConnectionError, ConnectTimeout)
 def get_zipfile(url: str, columns: List[str]) -> pd.DataFrame:
     """Get zipfile into dataframe
 
     Args:
-        url (str): remote file address
-        columns (List[str]): file headers
+        url (str): url of zipfile
+        columns (List[str]): column names of dataframe
 
     Returns:
         pd.DataFrame
@@ -84,123 +158,100 @@ def get_zipfile(url: str, columns: List[str]) -> pd.DataFrame:
                 return pd.read_csv(csv_file)
 
 
-def get_futures_kline(ticker: str,
-                      interval: Union[str, GeneratedInterval],
-                      granularity: Union[str, Granularity],
-                      date: dt.datetime) -> pd.DataFrame:
-    """Get historical klines of USDT-settled futures
-
-    Args:
-        ticker (str): name of currency pair, 'BTCUSDT', 'ETHUSDT'
-        interval (Union[str, GeneratedInterval]): data partition format
-        granularity (Union[str, Granularity]): kline interval
-        date (dt.datetime): which day/month to get data
-
-    Returns:
-        pd.DataFrame
-    """
-    if interval == "daily":
-        url = f"https://data.binance.vision/data/futures/um/daily/klines/{ticker}/{granularity.value}/{ticker}-{granularity.value}-{date:%Y-%m-%d}.zip"
-    else:
-        url = f"https://data.binance.vision/data/futures/um/monthly/klines/{ticker}/{granularity.value}/{ticker}-{granularity.value}-{date:%Y-%m}.zip"
-
-    df = get_zipfile(url, FUTURES_KLINE_COLUMNS)
+def get_klines(
+    ticker: str,
+    granularity: Granularity,
+    date: dt.datetime,
+    asset_type: AssetType,
+    partition: PartitionInterval,
+) -> pd.DataFrame:
+    """Get kline data from online store"""
+    url = get_url(ticker, granularity, date, asset_type, partition)
+    df = get_zipfile(url, KLINE_FIELDS)
     return (
         df.drop(columns=["close_time", "ignore"])
-          .assign(open_time=lambda x: pd.to_datetime(x["open_time"], unit="ms", utc=True))
+        .assign(open_time=lambda x: pd.to_datetime(x["open_time"], unit="ms", utc=True))
+        .set_index("open_time")
     )
 
 
-def download_futures_kline(ticker: str,
-                           interval: Union[str, GeneratedInterval],
-                           granularity: Union[str, Granularity],
-                           date: dt.datetime,
-                           output_dir: str,
-                           file_format: str) -> None:
-    """Get kline data from online store, save them to local files
-
-    Args:
-        ticker (str): name of currency pair, 'BTCUSDT', 'ETHUSDT'
-        interval (str, GeneratedInterval): data partition format
-        granularity (str, Granularity): kline interval
-        date (dt.datetime): which day/month to get data
-        output_dir (str): output directory
-        file_format (str): how to store data, one of ('csv', 'parquet')
-    """
-    date_format = "%Y%m%d" if interval == "daily" else "%Y%m"
-    date_str = date.strftime(date_format)
-    try:
-        df = get_futures_kline(ticker, interval, granularity, date)
-        filename = f"{ticker.lower()}_{date_str}_{granularity}.{file_format}"
-        filepath = os.path.join(output_dir, filename)
-        if file_format == "csv":
-            df.to_csv(filepath, index=False)
-        elif file_format == "parquet":
-            df.to_parquet(filepath, index=False)
-    except Exception as e:
-        logger.error(f"{ticker}: download failed, error={e}")
-    else:
-        logger.info(f"{ticker}-{date_str}: download success!")
+def download_klines(
+    tickers: List[str],
+    granularity: Granularity,
+    dates: List[dt.datetime],
+    asset_type: AssetType,
+    partition: PartitionInterval,
+    output_dir: str,
+) -> None:
+    """Download klines for multiple tickers and dates"""
+    for ticker in tickers:
+        for date in dates:
+            date_str = (
+                date.strftime("%Y%m%d")
+                if partition is PartitionInterval.DAILY
+                else date.strftime("%Y%m")
+            )
+            filename = (
+                f"{ticker.lower()}_{asset_type.value}_{granularity.value}_{date_str}"
+            )
+            try:
+                df = get_klines(ticker, granularity, date, asset_type, partition)
+                filepath = os.path.join(output_dir, f"{filename}.csv")
+                df.to_csv(filepath, index=True)
+            except Exception as e:
+                logger.error(f"{filename}: {e}")
+            else:
+                logger.info(f"{filename}: download success!")
 
 
-def download_all_futures_kline(tickers: List[str],
-                               interval: Union[str, GeneratedInterval],
-                               granularity: Union[str, Granularity],
-                               date_range: List[dt.datetime],
-                               output_dir: str,
-                               download_threads: int,
-                               file_format: str) -> None:
-    t0 = time.time()    
-    with ThreadPoolExecutor(max_workers=download_threads) as executor:
-        futures = []
-        for ticker, date in itertools.product(tickers, date_range):
-            futures.append(executor.submit(
-                download_futures_kline,
-                ticker=ticker, interval=interval, granularity=granularity,
-                date=date, output_dir=output_dir,file_format=file_format
-            ))
-        for future in as_completed(futures):
-            future.result()
-    
-    elapsed = time.time() - t0
-    logger.info(f"Tasks finished in {elapsed:.1f} seconds")
-    
+def main():
+    tickers = [
+        "AAVEUSDT",
+        "ADAUSDT",
+        "ALGOUSDT",
+        "ATOMUSDT",
+        "AVAXUSDT",
+        "BANDUSDT",
+        "BCHUSDT",
+        "BNBUSDT",
+        "BTCUSDT",
+        "COMPUSDT",
+        "CRVUSDT",
+        "DOGEUSDT",
+        "DOTUSDT",
+        "DYDXUSDT",
+        "EOSUSDT",
+        "ETCUSDT",
+        "ETHUSDT",
+        "FTMUSDT",
+        "LINKUSDT",
+        "LTCUSDT",
+        "MATICUSDT",
+        "RUNEUSDT",
+        "SOLUSDT",
+        "SUSHIUSDT",
+        "TRBUSDT",
+        "UNIUSDT",
+        "WAVESUSDT",
+        "XLMUSDT",
+        "XRPUSDT",
+        "ZRXUSDT",
+    ]
 
-@click.command()
-@click.option("-t", "--tickers", required=True, type=str,
-              help="Names of currency pairs, seperated by commas if multiple pairs are provided, 'btcusdt,ethusdt,adausdt'")
-@click.option("-i", "--interval", type=click.Choice(GeneratedInterval), default="daily", show_default=True,
-              help="Data partition format")
-@click.option("-g", "--granularity", type=click.Choice(Granularity), default="1h", show_default=True,
-              help="Kline interval")
-@click.option("-s", "--start-date", type=click.DateTime(["%Y-%m-%d"]), default=str(dt.date.today()), show_default=True,
-              help="Start date to download data")
-@click.option("-e", "--end-date", type=click.DateTime(["%Y-%m-%d"]), default=str(dt.date.today()), show_default=True,
-              help="End date to download data")
-@click.option("-o", "--output-dir", type=str, required=True,
-              help="Output directory, auto create if not exists")
-@click.option("--threads", type=int, default=1, show_default=True,
-              help="How many threads to use")
-@click.option("--file-format", type=click.Choice(["csv", "parquet"]), default="csv", show_default=True,
-              help="How to store data")
-def main(tickers, interval, granularity, start_date,
-         end_date, output_dir, threads, file_format):
-    """Download futures kline from binance online datacenter"""
-    # clean tickers str
-    tickers = [x.strip().upper() for x in tickers.split(",")]
+    asset_type = AssetType.SPOT
+    granularity = Granularity.KLINE_1_MINUTE
 
-    # generate date range
-    freq = "D" if interval == "daily" else "MS"
-    date_range = pd.date_range(start_date, end_date, freq=freq)
-    if date_range.empty:
-        raise ValueError(f"Invalid date range, please specify correct start_date and end_date")
+    start_date = dt.datetime(2017, 1, 1)
+    end_date = dt.datetime(2023, 9, 30)
+    partition = PartitionInterval.MONTHLY
+    dates = pd.date_range(start_date, end_date, freq="MS").tolist()
 
-    # validate output directory
-    create_directory(output_dir)
+    output_directory = "/users/scofield/cryptomodels/data/ohlcv/raw/binance"
+    create_directory(output_directory)
 
-    # download data
-    download_all_futures_kline(tickers, interval, granularity, date_range,
-                               output_dir, threads, file_format)
+    download_klines(
+        tickers, granularity, dates, asset_type, partition, output_directory
+    )
 
 
 if __name__ == "__main__":
