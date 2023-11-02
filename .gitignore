@@ -9,3 +9,4 @@ logs
 postgres.yaml
 *.parquet
 *.sqlite
+.DS_Store
