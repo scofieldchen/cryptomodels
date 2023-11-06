@@ -2,6 +2,7 @@ from .agg_median import AggregateMedian
 from .agma import AdaptiveGaussianMovingAverage
 from .alma import ALMA
 from .alpha_trend import AlphaTrend
+from .bandpass import BandpassFilter
 from .detrend_price import DetrendPriceReversion
 from .dmacd import DMACD
 from .fisher import FisherTransform
@@ -18,5 +19,6 @@ from .roofing import RoofingFilterRSI, RoofingFilterStoch
 from .squeeze_index import SqueezeIndex
 from .super_smoother import SuperSmoother
 from .supertrend import SuperTrend
-from .trend_filter import TrendFilter
 from .time_filter import IntradayHourFilter
+from .trend_filter import TrendFilter
+from .volume_range_filter import VolumeRangeFilter
