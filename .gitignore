@@ -10,3 +10,4 @@ postgres.yaml
 *.parquet
 *.sqlite
 .DS_Store
+.env
